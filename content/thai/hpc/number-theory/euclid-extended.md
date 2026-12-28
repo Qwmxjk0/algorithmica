@@ -100,4 +100,4 @@ int inverse(int a) {
 **แบบฝึกหัด.** ลองปรับเทคนิคเดียวกันสำหรับ [binary GCD](/hpc/algorithms/gcd/#หรม-แบบไบนาร) (แม้จะไม่ได้ performance speedup เว้นแต่คุณจะ optimize เก่งกว่าผู้เขียน)
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Extended Euclidean Algorithm” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/euclid-extended.md
+แปลจากบทความภาษาอังกฤษ “Extended Euclidean Algorithm” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/euclid-extended.md

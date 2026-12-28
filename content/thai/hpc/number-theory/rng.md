@@ -11,4 +11,4 @@ draft: true
 อีกแนวทางคือใช้ฟังก์ชันแฮชแบบวนซ้ำหรือตัวสร้างแบบเข้ารหัส เพื่อให้ได้ลำดับที่คาดเดาได้ยากขึ้น การเลือกอัลกอริทึมขึ้นกับว่าต้องการความเร็ว ความสามารถในการทำซ้ำ ความปลอดภัย หรือคุณสมบัติทางสถิติ
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “Random Number Generation” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/rng.md
+แปลและขยายจากบทความภาษาอังกฤษ “Random Number Generation” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/rng.md

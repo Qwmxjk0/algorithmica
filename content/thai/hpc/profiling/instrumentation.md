@@ -82,6 +82,6 @@ void query() {
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Instrumentation](https://en.algorithmica.org/hpc/profiling/instrumentation) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Instrumentation](https://en.algorithmica.org/hpc/profiling/instrumentation) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/profiling/instrumentation.md

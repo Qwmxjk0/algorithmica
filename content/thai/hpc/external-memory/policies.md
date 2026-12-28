@@ -56,4 +56,4 @@ main idea ของ proof คือพิจารณา worst case scenario ส
 เป็นแบบฝึกหัด ลองคิดเกี่ยวกับ ways เพื่อ implement other caching strategies
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Eviction Policies” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/policies.md
+แปลจากบทความภาษาอังกฤษ “Eviction Policies” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/policies.md

@@ -109,4 +109,4 @@ u64 inverse(u64 a) {
 สังเกตว่าประสิทธิภาพขึ้นไม่เพียงกับ binary length ของ $n$ แต่ยังกับจำนวน binary 1s ด้วย หาก $n$ เป็น $2^{30}$ จะใช้เวลาน้อยกว่าโดยประมาณ 20ns เพราะไม่ต้องทำการ off-path multiplications
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Binary Exponentiation” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/exponentiation.md
+แปลจากบทความภาษาอังกฤษ “Binary Exponentiation” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/exponentiation.md

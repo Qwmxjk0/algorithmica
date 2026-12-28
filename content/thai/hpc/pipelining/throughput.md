@@ -94,6 +94,6 @@ The delightful answer is that it happens completely automatically, there is noth
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Throughput Computing](https://en.algorithmica.org/hpc/pipelining/throughput) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Throughput Computing](https://en.algorithmica.org/hpc/pipelining/throughput) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/pipelining/throughput.md

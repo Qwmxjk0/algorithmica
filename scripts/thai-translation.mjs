@@ -240,7 +240,12 @@ function verify(rows) {
     if (!text.includes(row.baseUrl) && !text.includes(sourceUrl)) {
       errors.push(`NO EXACT SOURCE URL: ${row.target}`);
     }
-    if (!/CC BY/i.test(text)) errors.push(`NO LICENSE: ${row.target}`);
+    const hasRightsNotice = row.language === 'russian'
+      ? /CC BY-SA/i.test(text)
+      : /\[สถานะสิทธิ์และเครดิต\]\(\/rights\/\)/.test(text);
+    if (!hasRightsNotice) {
+      errors.push(`NO RIGHTS NOTICE: ${row.target}`);
+    }
     const prose = proseForCheck(text);
     if (/[\u3400-\u9fff]/.test(prose)) errors.push(`CHINESE CHARACTER: ${row.target}`);
     if (/[\u0400-\u04ff]/.test(prose)) errors.push(`CYRILLIC CHARACTER: ${row.target}`);

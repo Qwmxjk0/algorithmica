@@ -11,4 +11,4 @@ draft: true
 ตัวอย่างคลาสสิกคือการประมาณความถี่ขององค์ประกอบในสตรีม การสุ่มตัวอย่างแบบ reservoir และการประมาณค่าผ่านการเลือกตำแหน่งแบบสุ่ม เทคนิคเหล่านี้ต้องกำหนดความน่าจะเป็นของความผิดพลาดและขนาดตัวอย่างให้เหมาะสมก่อนเริ่มประมวลผล
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “Sublinear Algorithms” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/sublinear.md
+แปลและขยายจากบทความภาษาอังกฤษ “Sublinear Algorithms” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/sublinear.md

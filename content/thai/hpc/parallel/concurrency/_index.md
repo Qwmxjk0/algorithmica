@@ -11,6 +11,6 @@ Concurrency อยู่รอบตัวเรา คุณอาจฟัง�
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Concurrency](https://en.algorithmica.org/hpc/parallel/concurrency/) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Concurrency](https://en.algorithmica.org/hpc/parallel/concurrency/) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/parallel/concurrency/_index.md

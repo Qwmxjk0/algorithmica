@@ -198,6 +198,6 @@ int mask = _mm256_movemask_ps((__m256) x)
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Intrinsics and Vector Types](https://en.algorithmica.org/hpc/simd/intrinsics) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Intrinsics and Vector Types](https://en.algorithmica.org/hpc/simd/intrinsics) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/simd/intrinsics.md

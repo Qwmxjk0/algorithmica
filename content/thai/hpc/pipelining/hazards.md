@@ -26,6 +26,6 @@ Different hazards มี penalties ต่างกัน:
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Pipeline Hazards](https://en.algorithmica.org/hpc/pipelining/hazards) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Pipeline Hazards](https://en.algorithmica.org/hpc/pipelining/hazards) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/pipelining/hazards.md

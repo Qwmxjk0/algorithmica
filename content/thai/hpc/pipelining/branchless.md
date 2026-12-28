@@ -241,6 +241,6 @@ When we can iterate in small batches, [autovectorization](/hpc/simd/auto-vectori
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Branchless Programming](https://en.algorithmica.org/hpc/pipelining/branchless) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Branchless Programming](https://en.algorithmica.org/hpc/pipelining/branchless) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/pipelining/branchless.md

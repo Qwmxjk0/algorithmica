@@ -94,4 +94,4 @@ RSA ใช้หลักการ asymmetric cryptography ที่กล่า
 Timing information, power consumption, electromagnetic leaks หรือแม้แต่เสียง สามารถ provide extra source of information
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “Cryptography” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/cryptography.md
+แปลและขยายจากบทความภาษาอังกฤษ “Cryptography” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/cryptography.md

@@ -60,4 +60,4 @@ general technique นี้เรียกว่า *tree contraction* และ
 same approach สามารถ apply กับ parallel algorithms และเรจะ cover ตัวนั้นมากลึกขึ้นใน part II
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “List Ranking” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/list-ranking.md
+แปลจากบทความภาษาอังกฤษ “List Ranking” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/list-ranking.md

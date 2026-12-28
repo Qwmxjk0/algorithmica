@@ -289,4 +289,4 @@ int inverse(int _a) {
 **แบบฝึกหัด.** Implement efficient *modular* [matrix multiplication](/hpc/algorithms/matmul).
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Montgomery Multiplication” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/montgomery.md
+แปลจากบทความภาษาอังกฤษ “Montgomery Multiplication” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/montgomery.md

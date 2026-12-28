@@ -399,4 +399,4 @@ Thanks to [Danila Kutenin](https://danlark.org/) จาก Google สำหร�
 <!-- One interesting use case is *rope*, also known as *cord*, which is used for wrapping strings in a tree to support mass operations. For example, editing a very large text file. Which is the topic. -->
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Search Trees” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/b-tree.md
+แปลจากบทความภาษาอังกฤษ “Search Trees” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/b-tree.md

@@ -20,4 +20,4 @@ $$
 สามารถลดโอกาสนี้ได้ด้วยการเพิ่ม $m$ หรือ $k$ แต่ต้องแลกกับหน่วยความจำและเวลาในการคำนวณ hash Counting Bloom filter เก็บตัวนับแทนบิตเพื่อรองรับการลบ ส่วน Quotient filter และ Cuckoo filter พยายามลดหน่วยความจำหรือเพิ่มความเร็วในการค้นหา
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “Probabilistic Filters” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/filters.md
+แปลและขยายจากบทความภาษาอังกฤษ “Probabilistic Filters” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/filters.md

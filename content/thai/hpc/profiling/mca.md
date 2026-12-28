@@ -81,6 +81,6 @@ Resource pressure by instruction:
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Machine Code Analyzers](https://en.algorithmica.org/hpc/profiling/mca) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Machine Code Analyzers](https://en.algorithmica.org/hpc/profiling/mca) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/profiling/mca.md

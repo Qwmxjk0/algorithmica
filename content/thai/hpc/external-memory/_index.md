@@ -30,4 +30,4 @@ mov DWORD PTR [rdx], eax
 สิ่งนี้กระตุ้นการสร้าง cost model ใหม่ เรียกว่า *external memory model* ซึ่ง primitive operations เพียงอย่างเดียวคือ block reads และ writes และทุกอย่างอื่นมี zero cost ตราบใดที่มัน involves เฉพาะ data ที่เก็บใน limited-sized local memory มัน spawned exciting new field ของ *external memory algorithms* ซึ่งเราจะศึกษาในบทนี้
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “External Memory” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/_index.md
+แปลจากบทความภาษาอังกฤษ “External Memory” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/_index.md

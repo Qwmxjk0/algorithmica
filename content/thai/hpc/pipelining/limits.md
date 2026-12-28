@@ -54,6 +54,6 @@ vmovdqa YMMWORD PTR [rax], ymm0
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Theoretical Performance Limits](https://en.algorithmica.org/hpc/pipelining/limits) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Theoretical Performance Limits](https://en.algorithmica.org/hpc/pipelining/limits) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/pipelining/limits.md

@@ -298,4 +298,4 @@ BLAS ใช้ประมาณ 0.12 วินาที
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Why Go Beyond Big O?](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/slides/01-intro/_index.md) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Why Go Beyond Big O?](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/slides/01-intro/_index.md) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)

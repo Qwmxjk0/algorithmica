@@ -99,4 +99,4 @@ Folding@home: $3 \cdot 10^{18}$
 
 ## ที่มาของเนื้อหา
 
-ที่มาของเนื้อหา: บทความต้นฉบับภาษาอังกฤษ [Modern Hardware](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/complexity/hardware.md) — Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+ที่มาของเนื้อหา: บทความต้นฉบับภาษาอังกฤษ [Modern Hardware](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/complexity/hardware.md) — Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)

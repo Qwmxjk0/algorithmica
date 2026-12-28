@@ -8,7 +8,9 @@ If you happen to speak Russian, please also read the [contributing guidelines](h
 
 ## ภาษาไทย
 
-เวอร์ชันภาษาไทยอยู่ที่ [th.algorithmica.org](https://th.algorithmica.org/) และสามารถร่วมเขียนได้ตาม [คู่มือสำหรับผู้ร่วมเขียน](content/thai/contributing.md)
+ฉบับภาษาไทยอิสระดูแลโดย [Qwmxjk0](https://github.com/Qwmxjk0) และเผยแพร่ที่ [GitHub Pages](https://qwmxjk0.github.io/algorithmica/) และสามารถร่วมเขียนได้ตาม [คู่มือสำหรับผู้ร่วมเขียน](content/thai/contributing.md)
+
+เนื้อหาต้นฉบับเป็นผลงานของ Sergey Slotin และผู้ร่วมเขียน Algorithmica ฉบับไทยนี้ไม่ใช่การรับรองอย่างเป็นทางการจากต้นฉบับ ดู [สถานะสิทธิ์และเครดิต](content/thai/rights.md) และ [ข้อความติดตามผู้เขียน](docs/PERMISSION_FOLLOWUP.md) สำหรับขอบเขตที่ยังต้องยืนยัน
 
 ### Loop สำหรับแปลและตรวจทั้งเล่ม
 

@@ -11,4 +11,4 @@ draft: true
 ในระบบจัดเก็บข้อมูลแบบกระจาย รหัส Reed–Solomon และรหัสเออร์เรอร์คอร์เรกชันอื่น ๆ มีบทบาทสำคัญ เพราะสามารถกู้ข้อมูลจากโหนดหรือดิสก์ที่ไม่พร้อมใช้งานได้ การเลือกพารามิเตอร์ต้องสมดุลระหว่างค่าใช้จ่ายของรหัส ความสามารถในการแก้ไข และต้นทุนในการเข้ารหัสและถอดรหัส
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Error Correction” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/error-correction.md
+แปลจากบทความภาษาอังกฤษ “Error Correction” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/error-correction.md
