@@ -1,7 +1,7 @@
 <menu id='menu'>
   {{ $home := relURL "/" }}
   {{ $path := "" }}
-  {{ with .File }}{{ $path = .Path }}{{ end }}
+  {{ with .File }}{{ $path = replace .Path "\\" "/" }}{{ end }}
   <div class='left'>
     <a>
       <img src='{{ $home }}icons/bars-solid.svg'
