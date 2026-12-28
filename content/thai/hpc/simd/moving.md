@@ -41,7 +41,7 @@ for (int i = 0; i < n; i += 8) {
 
 สังเกตว่า performance difference เกิดจาก cache system ไม่ใช่ instructions เอง บน most modern architectures intrinsics `loadu` / `storeu` ควรเร็วเท่ากับ `load` / `store` เมื่อในทั้งสองกรณี blocks span เพียงหนึ่ง cache line ข้อได้เปรียบของ latter คือพวกมันสามารถ act เป็น free run time assertions ว่าทุก reads และ writes aligned
 
-สิ่งนี้ทำให้สำคัญที่ต้อง properly [align](/hpc/cpu-cache/alignment) arrays และข้อมูลอื่นตอน allocation และยังเป็นหนึ่งเหตุผลที่ compilers ไม่ always [auto-vectorize](../auto-vectorization) Efficient สำหรับ most purposes เราเพียงต้อง guarantee ว่า any 32-byte SIMD block จะไม่ cross cache line boundary และเราสามารถ specify alignment นี้ด้วย specifier `alignas`:
+สิ่งนี้ทำให้สำคัญที่ต้อง properly [align](/hpc/cpu-cache/alignment) arrays และข้อมูลอื่นตอน allocation และยังเป็นหนึ่งเหตุผลที่ compilers ไม่ always [auto-vectorize](/hpc/simd/auto-vectorization) Efficient สำหรับ most purposes เราเพียงต้อง guarantee ว่า any 32-byte SIMD block จะไม่ cross cache line boundary และเราสามารถ specify alignment นี้ด้วย specifier `alignas`:
 
 <!--
 
@@ -58,13 +58,13 @@ for (int i = 0; i < n; i += 8) {
 }
 ```
 
-[built-in vector types](../intrinsics) มี corresponding alignment requirements อยู่แล้วและ assume aligned memory reads และ writes — ดังนั้นคุณ always safe เมื่อ allocating array ของ `v8si` แต่เมื่อ converting จาก `int*` คุณต้องแน่ใจว่า aligned
+[built-in vector types](/hpc/simd/intrinsics) มี corresponding alignment requirements อยู่แล้วและ assume aligned memory reads และ writes — ดังนั้นคุณ always safe เมื่อ allocating array ของ `v8si` แต่เมื่อ converting จาก `int*` คุณต้องแน่ใจว่า aligned
 
-คล้าย scalar case มี arithmetic instructions มากที่ take memory addresses เป็น operands — [vector addition](/hpc/simd/intrinsics) เป็น example — แม้คุณไม่สามารถใช้ explicit เป็น intrinsic และต้องพึ่ง compiler มี instructions อื่นอีกสองสามที่อ่าน SIMD block จาก memory โดยเฉพาะ [non-temporal](/hpc/cpu-cache/bandwidth#bypassing-the-cache) load และ store operations ที่ไม่ lift accessed data ใน cache hierarchy
+คล้าย scalar case มี arithmetic instructions มากที่ take memory addresses เป็น operands — [vector addition](/hpc/simd/intrinsics) เป็น example — แม้คุณไม่สามารถใช้ explicit เป็น intrinsic และต้องพึ่ง compiler มี instructions อื่นอีกสองสามที่อ่าน SIMD block จาก memory โดยเฉพาะ [non-temporal](/hpc/cpu-cache/bandwidth/#การขาม-cache) load และ store operations ที่ไม่ lift accessed data ใน cache hierarchy
 
 ### Register Aliasing
 
-SIMD extension แรก MMX เริ่มค่อนข้างเล็ก มันใช้เพียง 64-bit vectors ซึ่ง conveniently aliased ไป mantissa part ของ [80-bit float](/hpc/arithmetic/ieee-754) เพื่อให้ไม่มีความจำเป็น introduce separate set ของ registers ขณะที่ vector size เติบโตกับ extensions ต่อ ๆ ไป same [register aliasing](/hpc/architecture/assembly#instructions-and-registers) mechanism ที่ใช้ใน general-purpose registers ถูกนำมาใช้สำหรับ vector registers เพื่อรักษา backward compatibility: `xmm0` เป็น first half (128 bits) ของ `ymm0`, `xmm1` เป็น first half ของ `ymm1` และต่อ ๆ đi
+SIMD extension แรก MMX เริ่มค่อนข้างเล็ก มันใช้เพียง 64-bit vectors ซึ่ง conveniently aliased ไป mantissa part ของ [80-bit float](/hpc/arithmetic/ieee-754) เพื่อให้ไม่มีความจำเป็น introduce separate set ของ registers ขณะที่ vector size เติบโตกับ extensions ต่อ ๆ ไป same [register aliasing](/hpc/architecture/assembly/#คำสงและรจสเตอร) mechanism ที่ใช้ใน general-purpose registers ถูกนำมาใช้สำหรับ vector registers เพื่อรักษา backward compatibility: `xmm0` เป็น first half (128 bits) ของ `ymm0`, `xmm1` เป็น first half ของ `ymm1` และต่อ ๆ đi
 
 Feature นี้ รวม fact ว่า vector registers อยู่ใน FPU ทำให้ moving data ระหว่างพวกเขาและ general-purpose registers ค่อนข้างซับซ้อน
 
@@ -116,7 +116,7 @@ Takeaway: moving scalar data ไปและจาก vector registers ช้า
 __m256 iota = _mm256_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7);
 ```
 
-"r" ที่นี่หมายถึง "reversed" — จาก [the CPU point of view](/hpc/arithmetic/integer#integer-types) ไม่ใช่สำหรับ humans ยังมี `_mm256_set_epi32` (without "r") ที่ fills values จาก opposite direction ทั้งสองส่วนใหญ่ใช้เพื่อสร้าง compile-time consเข้ register ด้วย block load หาก use case ของคุณคือ filling vector ด้วย zeros ใช้ `_mm256_setzero_si256` แทน: มัน `xor`-s register กับตัวเอง
+"r" ที่นี่หมายถึง "reversed" — จาก [the CPU point of view](/hpc/arithmetic/integer/#ประเภทรหสจำลองจำนวนเตม) ไม่ใช่สำหรับ humans ยังมี `_mm256_set_epi32` (without "r") ที่ fills values จาก opposite direction ทั้งสองส่วนใหญ่ใช้เพื่อสร้าง compile-time consเข้ register ด้วย block load หาก use case ของคุณคือ filling vector ด้วย zeros ใช้ `_mm256_setzero_si256` แทน: มัน `xor`-s register กับตัวเอง
 
 ใน built-in vector types คุณเพียงใช้ normal braced initialization:
 
@@ -172,6 +172,8 @@ Later SIMD extensions เพิ่ม special "gather" และ "scatter instru
 
 Gather มีตั้ง AVX2 และ various scatter instructions มีตั้ง AVX512
 
+![](../img/gather-scatter.png)
+
 เราจะดูว่า they สามารถทำงานเร็วกว่า scalar reads หรือไม่ ก่อนอื่นเราสร้าง array ขนาด $N$ และ $Q$ random read queries:
 
 ```c++
@@ -207,6 +209,8 @@ for (int i = 0; i < Q; i += 8) {
 
 พวกเขา perform ประมาณเดียวกัน เว้นเมื่อ array fit into L1 cache:
 
+![](../img/gather.svg)
+
 วัตถุประสงค์ของ `gather` และ `scatter` ไม่ใช่เพื่อทำ memory operations เร็วกว่า แต่เพื่อได้ data เข้ registers เพื่อทำการ heavy computations บนพวกเขา สำหรับ anything costlier กว่าการบวกหนึ่งครั้ง พวกเขามีข้อได้เปรียบมาก
 
 การขาด (fast) gather และ scatter instructions ทำให้ SIMD programming บน CPUs ค่อนข้างต่างจาก proper parallel computing environments ที่รองรับ independent memory access คุณต้อง always engineer รอบมันและ employ วิธีต่าง ๆ ในการจัด data ของคุณ sequentially เพื่อให้ load เข้ registers
@@ -214,11 +218,5 @@ for (int i = 0; i < Q; i += 8) {
 ## ที่มา
 
 บทความต้นฉบับภาษาอังกฤษ: [Moving Data](https://en.algorithmica.org/hpc/simd/moving) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/gather-scatter.png)
-
-![](../img/gather.svg)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/simd/moving.md

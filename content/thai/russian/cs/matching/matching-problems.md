@@ -70,10 +70,10 @@ $$
 ### การจับคู่ที่มีน้ำหนักน้อยที่สุด
 สมมติว่าโหนดในฝั่งซ้ายมีน้ำหนัก และเราต้องการหาการจับคู่แบบสูงสุดที่มีน้ำหนักรวมน้อยที่สุด
 
-จากการพิสูจน์พบว่าเราสามารถเรียงโหนดในฝั่งซ้ายตามน้ำหนัก แล้วลองเพิ่มโหนดเข้าสู่การจับคู่ตามลำดับนั้นด้วยอัลกอริทึมของคูห์นแบบมาตรฐาน เพื่อพิสูจน์ข้อเท็จจริงนี้ ผู้อ่านสามารถอ่านเพิ่มเติมเกี่ยวกับ [อัลกอริทึมแบบโลภของราโด–เอ็ดมอนด์ส](/cs/combinatorial-optimization/matroid) ซึ่งการดัดแปลงอัลกอริทึมของคูห์นในลักษณะนี้เป็นกรณีพิเศษของอัลกอริทึมนั้น
+จากการพิสูจน์พบว่าเราสามารถเรียงโหนดในฝั่งซ้ายตามน้ำหนัก แล้วลองเพิ่มโหนดเข้าสู่การจับคู่ตามลำดับนั้นด้วยอัลกอริทึมของคูห์นแบบมาตรฐาน เพื่อพิสูจน์ข้อเท็จจริงนี้ ผู้อ่านสามารถอ่านเพิ่มเติมเกี่ยวกับ [อัลกอริทึมแบบโลภของราโด–เอ็ดมอนด์ส](/russian/cs/combinatorial-optimization/matroid) ซึ่งการดัดแปลงอัลกอริทึมของคูห์นในลักษณะนี้เป็นกรณีพิเศษของอัลกอริทึมนั้น
 
-ปัญหาแบบเดียวกัน แต่เมื่อ *ขอบ* มีน้ำหนัก สามารถแก้ได้ง่ายที่สุดด้วยการแปลงไปเป็นการหา [การไหลต้นทุนต่ำสุด](/cs/flows/mincost-maxflow)
+ปัญหาแบบเดียวกัน แต่เมื่อ *ขอบ* มีน้ำหนัก สามารถแก้ได้ง่ายที่สุดด้วยการแปลงไปเป็นการหา [การไหลต้นทุนต่ำสุด](/russian/cs/flows/mincost-maxflow)
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/matching/matching-problems.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/matching/matching-problems.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/matching/matching-problems.md

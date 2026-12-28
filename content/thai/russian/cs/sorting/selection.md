@@ -16,6 +16,6 @@ void selection_sort(int *a, int n) {
 }
 ```
 
-หลักฐานเกี่ยวกับความถูกต้องและเวลาที่ใช้ในการทำงานจะคล้ายกับ [การเรียงลำดับแบบฟอง (bubble sort)](../bubble): หลังจากวนซ้ำแต่ละครั้งใน $O(n)$ ครั้ง เราจะใช้เวลา $O(n)$ เพื่อให้ได้ prefix ที่เรียงลำดับแล้ว (องค์ประกอบ $k$ แรก) ดังนั้นเราจะเรียงลำดับอาร์เรย์ทั้งหมดได้ภายใน $O(n^2)$ การดำเนินการ
+หลักฐานเกี่ยวกับความถูกต้องและเวลาที่ใช้ในการทำงานจะคล้ายกับ [การเรียงลำดับแบบฟอง (bubble sort)](/russian/cs/sorting/bubble): หลังจากวนซ้ำแต่ละครั้งใน $O(n)$ ครั้ง เราจะใช้เวลา $O(n)$ เพื่อให้ได้ prefix ที่เรียงลำดับแล้ว (องค์ประกอบ $k$ แรก) ดังนั้นเราจะเรียงลำดับอาร์เรย์ทั้งหมดได้ภายใน $O(n^2)$ การดำเนินการ
 
 ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/selection.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

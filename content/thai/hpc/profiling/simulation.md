@@ -16,7 +16,7 @@ valgrind --tool=cachegrind --branch-sim=yes ./run
 #       also simulate branch prediction ^   ^ any command, not necessarily one process
 ```
 
-มัน instruments binaries ที่เกี่ยวข้องทั้งหมด รันพวกมัน และส่งออก summary คล้าย [perf stat](../events):
+มัน instruments binaries ที่เกี่ยวข้องทั้งหมด รันพวกมัน และส่งออก summary คล้าย [perf stat](/hpc/profiling/events):
 
 ```
 I   refs:      483,664,426
@@ -40,7 +40,7 @@ Mispredicts:    19,922,564  (19,921,919 cond +        645 ind)
 Mispred rate:         22.0% (      22.5%     +        0.0%   )
 ```
 
-เราให้ Cachegrind code ตัวอย่างเดียวกับ [ส่วนก่อนหน้า](../events): สร้าง array ของล้าน random integers เรียงลำดับ แล้วทำ ล้าน binary searches Cachegrind แสดงตัวเลขประมาณเดียวกับ perf ยกเว้นตัวเลขที่ perf วัด memory reads และ branches สูงกว่าเล็กน้อยเนื่องจาก [speculative execution](/hpc/pipelining): พวกมันเกิดจริงในฮาร์ดแวร์และจึงเพิ่ม hardware counters แต่ถูก discard และไม่ impact actual performance ดังนั้น simulation จึง ignore
+เราให้ Cachegrind code ตัวอย่างเดียวกับ [ส่วนก่อนหน้า](/hpc/profiling/events): สร้าง array ของล้าน random integers เรียงลำดับ แล้วทำ ล้าน binary searches Cachegrind แสดงตัวเลขประมาณเดียวกับ perf ยกเว้นตัวเลขที่ perf วัด memory reads และ branches สูงกว่าเล็กน้อยเนื่องจาก [speculative execution](/hpc/pipelining): พวกมันเกิดจริงในฮาร์ดแวร์และจึงเพิ่ม hardware counters แต่ถูก discard และไม่ impact actual performance ดังนั้น simulation จึง ignore
 
 Cachegrind modell เฉพาะ first (`D1` สำหรับ data, `I1` สำหรับ instructions) และ last (`LL`, unified) levels ของ cache ซึ่ง characteristics ถูก infer จากระบบ มันไม่จำกัดคุณใด ๆ เมื่อคุณยังตั้งค่าจาก command line เช่น เพื่อ modell L2 cache: `--LL=<size>,<associativity>,<line size>`
 
@@ -103,7 +103,7 @@ Dr         D1mr      DLmr Bc         Bcm
          .         .    .          .         .  }
 ```
 
-โชคร้าย Cachegrind ติดตามเฉพาะ memory accesses และ branches เมื่อ bottleneck เกิดจากสิ่งอื่น เราต้อง [อื่น simulation tools](../mca)
+โชคร้าย Cachegrind ติดตามเฉพาะ memory accesses และ branches เมื่อ bottleneck เกิดจากสิ่งอื่น เราต้อง [อื่น simulation tools](/hpc/profiling/mca)
 
 ## ที่มา
 

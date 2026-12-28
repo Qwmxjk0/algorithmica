@@ -3,9 +3,11 @@ title: List Ranking
 weight: 5
 ---
 
-ในส่วนนี้ เราจะ apply [external sorting](../external-memory/sorting) และ [joining](../external-memory/sorting#joining) เพื่อ solve ปัญหาที่ seems useless บน surface แต่จริง ๆ แล้วเป็น key primitive ใช้ใน large number ของ external memory และ parallel algorithms
+ในส่วนนี้ เราจะ apply [external sorting](/hpc/external-memory/sorting) และ [joining](/hpc/external-memory/sorting/#joining) เพื่อ solve ปัญหาที่ seems useless บน surface แต่จริง ๆ แล้วเป็น key primitive ใช้ใน large number ของ external memory และ parallel algorithms
 
 **ปัญหา.** ให้ singly-linked list คำนวณ *rank* ของแต่ละ element ซึ่งเท่ากับระยะห่างจาก *last* element
+
+![ตัวอย่าง input และ output ของ list ranking](../img/list-ranking.png)
 
 ปัญหานี้สามารถ solve trivially ใน RAM model: คุณแค่ traverse entire list ด้วย counter แต่ pointer jumping นี้ยังคงไม่ work ดีใน external memory setting เพราะ list nodes ถูกเก็บ arbitrarily และใน worst case การอ่านแต่ละ new node อาจ require reading new block
 
@@ -59,7 +61,3 @@ same approach สามารถ apply กับ parallel algorithms และ�
 
 ## ที่มาและใบอนุญาต
 แปลจากบทความภาษาอังกฤษ “List Ranking” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/list-ranking.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/list-ranking.png)

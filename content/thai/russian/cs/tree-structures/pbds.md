@@ -5,8 +5,8 @@ draft: true
 สำหรับโครงสร้างต่อไปนี้ จำเป็นต้องใช้ไลบรารีดังต่อไปนี้
 
 ``` C++
-#include <ext/pb_ds/assoc_container.hpp> // Общий файл.
-#include <ext/pb_ds/tree_policy.hpp> // Содержит класс tree_order_statistics_node_update
+#include <ext/pb_ds/assoc_container.hpp> // ไฟล์ทั่วไป
+#include <ext/pb_ds/tree_policy.hpp> // มีคลาส tree_order_statistics_node_update
 ```
 
 และ
@@ -21,17 +21,17 @@ using namespace __gnu_pbds;
 
 ``` C++
 template<
-typename Key, // Тип ключа
-typename Mapped, // Тип ассоциированных с ключём данных
-typename Cmp_Fn = std::less<Key>, // Функтор сравнения, должен соответствовать оператору <
-typename Tag = rb_tree_tag, // Метка, обозначающая тип дерева
+typename Key, // ชนิดของคีย์
+typename Mapped, // ชนิดของข้อมูลที่เชื่อมกับคีย์
+typename Cmp_Fn = std::less<Key>, // ฟังก์ทอร์เปรียบเทียบ ต้องสอดคล้องกับตัวดำเนินการ <
+typename Tag = rb_tree_tag, // แท็กที่ระบุชนิดของต้นไม้
 template<
 typename Const_Node_Iterator,
 typename Node_Iterator,
 typename Cmp_Fn_,
 typename Allocator_>
-class Node_Update = null_node_update, // Метка обновления вершин
-typename Allocator = std::allocator<char> > // Аллокатор
+class Node_Update = null_node_update, // แท็กสำหรับการอัปเดตโหนด
+typename Allocator = std::allocator<char> > // ตัวจัดสรรหน่วยความจำ
 class tree;
 ```
 `Tag` และ `Node_Update` ไม่มีอยู่ใน `map` มาตรฐาน
@@ -57,6 +57,4 @@ ordered_set;
 $k$ องค์ประกอบตามอันดับเชิงสถิตินั้น ส่วนฟังก์ชันที่สองแสดงจำนวนองค์ประกอบใน
 เซตที่มีค่าน้อยกว่า element ของเราอย่างเคร่งครัด
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/tree-structures/pbds.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
-ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/tree-structures/pbds.md
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/tree-structures/pbds.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

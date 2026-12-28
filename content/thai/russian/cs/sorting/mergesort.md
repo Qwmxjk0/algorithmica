@@ -202,6 +202,6 @@ An = n(C\\log n - C + A) \< Cn\\log n$
 
 เมื่อ $C \> A$ เรายังสามารถเลือกค่าคงที่เหล่านั้นได้ จึงพิสูจน์ได้ว่าเวลาที่ใช้ในการเรียงลำดับแบบเรียงรวมมีขอบเขตบนเป็น $n\\log n$
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/sorting/mergesort.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/mergesort.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/mergesort.md

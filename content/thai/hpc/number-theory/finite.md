@@ -12,6 +12,8 @@ draft: true
 
 operation นี้ associative ดังนั้นเราสามารถใช้ binary exponentiation คำนวณ $n$-th power ใน $O(n \log n)$ เวลา
 
+![](../img/permutation.png)
+
 โดยทั่วไป นี่เรียกว่า *permutation group* และ *groups* คือ sets ของ elements ที่มี operation นิยามบนมัน
 
 ### Roots of unity
@@ -32,9 +34,23 @@ $$
 a + bi = r \cdot ( \cos \phi + i \sin \phi )
 $$
 
-)
+![](../img/complex-plane.png)
 
- เรียกว่า generating root of unity การยกกำลังมันเป็น 1st, 2nd และอื่น ๆ จะ generate ลำดับของ roots ที่จะ cycle หลัง $n$ iterations
+เหตุผลที่ representation นี้มีประโยชน์คือ หากเราต้องคูณ complex numbers สองจำนวน เราเพียงคูณ moduli และบวก arguments
+
+$(cos a + i sin a) \cdot (cos b + i sin b) = e^{i (a+b)}$
+
+เมื่อเราคูณ complex numbers ที่อยู่บน unit circle พวกมันจะ wrap รอบเหมือน integer remainders แต่ยังมีจำนวนไม่สิ้นสุด ดังนั้นความคล้ายคลึงกันจึงไม่ชัดเจน ให้พิจารณาว่าจะมี $n$-th roots of one กี่จำนวน เหล่านี้คือจุดที่เมื่อยกกำลัง $n$ แล้วได้ 1 มี $n$ จำนวนพอดี และเว้นระยะอย่างเท่าๆ กัน นั่นคือ numbers ของ form
+
+$$
+w_k = e^{i \tau \frac{k}{n}}
+$$
+
+where $\tau$ means $2 \pi$ (a [modern notation](https://tauday.com/tau-manifesto)).
+
+![](../img/roots.png)
+
+เรียกว่า generating root of unity การยกกำลังมันเป็น 1st, 2nd และอื่น ๆ จะ generate ลำดับของ roots ที่จะ cycle หลัง $n$ iterations
 
 $$
 w_n = e^{i \tau \frac{n}{n}} = e^{i \tau} = e^{i \cdot 0} = w_0 = 1
@@ -86,11 +102,3 @@ field เฉพาะนี้เป็นรากฐานของ many crypt
 
 ## ที่มาและใบอนุญาต
 แปลและขยายจากบทความภาษาอังกฤษ “Finite Fields” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/finite.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/permutation.png)
-
-![](../img/complex-plane.png)
-
-![](../img/roots.png)

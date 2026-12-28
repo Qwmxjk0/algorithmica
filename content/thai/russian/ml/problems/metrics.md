@@ -4,7 +4,7 @@ title: เมตริกการจำแนกประเภท
 
 ข้อผิดพลาดในการจำแนกประเภทมี **False Positive** และ **False Negative** ในสถิติ ข้อผิดพลาดแบบแรกเรียกว่า type I error และแบบหลังเรียกว่า type II error
 
-../img/errors.png
+![](../img/errors.png)
 
 ## Accuracy
 
@@ -46,8 +46,10 @@ F P R &=\frac{F P}{F P+T N}
 \end{aligned}$$
 
 ::: center
-![](../img/errors.png)
+![เส้นโค้ง ROC แทนไฟล์ต้นฉบับ `tickets/pictures/curve.png` ที่ไม่มีอยู่](https://upload.wikimedia.org/wikipedia/commons/d/de/ROC_curve.svg)
 :::
+
+ที่มาของภาพ: [Masato8686819 / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ROC_curve.svg) ภายใต้ CC BY-SA 3.0 — ไฟล์ต้นฉบับในพื้นที่ `tickets/pictures/curve.png` ไม่มีอยู่ จึงใช้เส้นโค้ง ROC จากภายนอกแทน
 
 ## LogLoss
 

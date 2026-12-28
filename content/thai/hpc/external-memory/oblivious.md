@@ -3,12 +3,12 @@ title: Cache-Oblivious Algorithms
 weight: 7
 ---
 
-ในบริบทของ [external memory model](../external-memory/model) มีสอง types ของ efficient algorithms:
+ในบริบทของ [external memory model](/hpc/external-memory/model) มีสอง types ของ efficient algorithms:
 
 - *Cache-aware* algorithms ที่ efficient สำหรับ *known* $B$ และ $M$.
 - *Cache-oblivious* algorithms ที่ efficient สำหรับ *any* $B$ และ $M$.
 
-สำหรับตัวอย่าง [external merge sorting](../external-memory/sorting) เป็น cache-aware แต่ไม่ cache-oblivious algorithm: เราต้องรู้ memory characteristics ของ system นั่นคือ ratio ของ available memory ไป block size เพื่อ find right $k$ เพื่อ perform $k$-way merge sort
+สำหรับตัวอย่าง [external merge sorting](/hpc/external-memory/sorting) เป็น cache-aware แต่ไม่ cache-oblivious algorithm: เราต้องรู้ memory characteristics ของ system นั่นคือ ratio ของ available memory ไป block size เพื่อ find right $k$ เพื่อ perform $k$-way merge sort
 
 Cache-oblivious algorithms มีความน่าสนใจเพราะพวกมัน automatically กลายเป็น optimal สำหรับทุก memory levels ใน cache hierarchy และไม่เพียงหนึ่งที่พวกมันถูก tuned เฉพาะ ในบทความนี้เราพิจารณา some of their applications ใน matrix calculations
 

@@ -185,6 +185,6 @@ mkfifo fifo
 
 ผู้เขียนเคยเขียน [โปรแกรมที่มีความสามารถมากกว่า](https://github.com/sslotin/jay) สำหรับทดสอบโปรแกรมแก้ปัญหา ซึ่งมีฟีเจอร์ทั้งหมดนี้ แต่ได้ทิ้งโครงการไป หากมีใครต้องการพัฒนาโครงการต่อหรือเริ่มเขียนโปรแกรมของตัวเอง ก็แจ้งมาได้เลย
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/programming/stress-test.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/programming/stress-test.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/programming/stress-test.md

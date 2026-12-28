@@ -5,7 +5,7 @@ authors:
 date: 2021-02-20
 weight: 2
 ---
-ต้นไม้เฟนวิค (Fenwick tree) หรือต้นไม้ดัชนีไบนารี (ภาษาอังกฤษ: *binary indexed tree*) เป็นโครงสร้างข้อมูลที่ในหลายโจทย์สามารถใช้แทน [ต้นไม้ช่วงข้อมูล](/cs/segment-tree) ได้ โดยทำงานเร็วกว่า 3–4 เท่า ใช้หน่วยความจำขั้นต่ำสุด (เท่ากับอาร์เรย์ที่มีความยาวเท่ากัน) เขียนโค้ดได้เร็วกว่า และขยายไปสู่มิติที่สูงขึ้นได้ง่ายกว่า
+ต้นไม้เฟนวิค (Fenwick tree) หรือต้นไม้ดัชนีไบนารี (ภาษาอังกฤษ: *binary indexed tree*) เป็นโครงสร้างข้อมูลที่ในหลายโจทย์สามารถใช้แทน [ต้นไม้ช่วงข้อมูล](/russian/cs/segment-tree) ได้ โดยทำงานเร็วกว่า 3–4 เท่า ใช้หน่วยความจำขั้นต่ำสุด (เท่ากับอาร์เรย์ที่มีความยาวเท่ากัน) เขียนโค้ดได้เร็วกว่า และขยายไปสู่มิติที่สูงขึ้นได้ง่ายกว่า
 
 ## นิยาม
 
@@ -155,6 +155,6 @@ $$
 \end{aligned}
 $$
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/range-queries/fenwick.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/range-queries/fenwick.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/range-queries/fenwick.md

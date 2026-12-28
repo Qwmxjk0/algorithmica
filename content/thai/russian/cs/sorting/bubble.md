@@ -29,6 +29,6 @@ for (int i = 0; i < 5; i++)
 **การวิเคราะห์เชิงอสมทตา.** เนื่องจากมีลูปซ้อนกันสองลูป แต่ละลูปทำงานได้ไม่เกิน $O(n)$ รอบ และภายในแต่ละรอบจะมีการเปรียบเทียบและ `swap` ซึ่งใช้เวลา $O(1)$ ดังนั้นเวลาในการทำงานทั้งหมดจึงไม่เกิน $O(n^2)$.
 **แบบฝึกหัด.** สามารถทำให้อัลกอริทึมทำงานเร็วขึ้นเล็กน้อย (ไม่รวมการเปลี่ยนแปลงเชิงอสมทตา) ควรปรับขอบเขตของลูป `for` ทั้งสองอย่างไร เพื่อหลีกเลี่ยงการทำงานที่ไม่จำเป็น?
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/sorting/bubble.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/bubble.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/bubble.md

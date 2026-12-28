@@ -3,7 +3,7 @@ title: Binary Exponentiation
 weight: 2
 ---
 
-ใน modular arithmetic (และ computational algebra โดยทั่วไป) มักต้องยกจำนวนขึ้นกำลัง $n$ — เพื่อทำ [modular division](../number-theory/modular/#modular-division), [primality tests](../number-theory/modular/#fermats-theorem), หรือคำนวณค่าทาง combinatorics — และมักต้องการใช้น้อยกว่า $\Theta(n)$ การดำเนินการ
+ใน modular arithmetic (และ computational algebra โดยทั่วไป) มักต้องยกจำนวนขึ้นกำลัง $n$ — เพื่อทำ [modular division](/hpc/number-theory/modular/#modular-division), [primality tests](/hpc/number-theory/modular/#fermats-theorem), หรือคำนวณค่าทาง combinatorics — และมักต้องการใช้น้อยกว่า $\Theta(n)$ การดำเนินการ
 
 *Binary exponentiation* หรือ *exponentiation by squaring* เป็นวิธีคำนวณกำลัง $n$ ด้วย $O(\log n)$ การคูณ โดยอาศัยข้อสังเกต:
 
@@ -46,7 +46,7 @@ u64 binpow(u64 a, u64 n) {
 }
 ```
 
-ในการวัดประสิทธิภาพ เราใช้ $n = m - 2$ เพื่อคำนวณ [multiplicative inverse](../number-theory/modular/#modular-division) ของ $a$ modulo $m$:
+ในการวัดประสิทธิภาพ เราใช้ $n = m - 2$ เพื่อคำนวณ [multiplicative inverse](/hpc/number-theory/modular/#modular-division) ของ $a$ modulo $m$:
 
 ```c++
 u64 inverse(u64 a) {
@@ -56,9 +56,9 @@ u64 inverse(u64 a) {
 
 เราใช้ $m = 10^9+7$ ซึ่งเป็น modulo ที่นิยมใน competitive programming เพื่อคำนวณ checksums ใน combinatorial problems เพราะเป็น prime (อนุญาต inverse ผ่าน binary exponentiation), มีขนาดเพียงพอ, การบวกไม่ overflow `int`, การคูณไม่ overflow `long long` และพิมพ์ง่ายเป็น `1e9 + 7`
 
-เนื่องจากใช้เป็น compile-time constant คอมไพเลอร์จึง optimize modulo โดย [แทนที่ด้วยการคูณ](/hpc/arithmetic/division/) (แม้ไม่ใช่ compile-time constant ก็ยังถูกกว่าเมื่อคำนวณ magic constants ด้วยมือครั้งเดียวแล้วใช้ fast reduction)
+เนื่องจากใช้เป็น compile-time constant คอมไพเลอร์จึง optimize modulo โดย [แทนที่ด้วยการคูณ](/hpc/arithmetic/division) (แม้ไม่ใช่ compile-time constant ก็ยังถูกกว่าเมื่อคำนวณ magic constants ด้วยมือครั้งเดียวแล้วใช้ fast reduction)
 
-เส้นทาง execution — และดังนั้น running time — ขึ้นกับค่าของ $n$ สำหรับค่า $n$ นี้ implementation พื้นฐานใช้เวลาประมาณ 330ns ต่อการเรียก เนื่องจาก recursion เพิ่ม [overhead](/hpc/architecture/functions/) จึงสมเหตุสมผลที่จะ unroll implementation เป็น iterative procedure
+เส้นทาง execution — และดังนั้น running time — ขึ้นกับค่าของ $n$ สำหรับค่า $n$ นี้ implementation พื้นฐานใช้เวลาประมาณ 330ns ต่อการเรียก เนื่องจาก recursion เพิ่ม [overhead](/hpc/architecture/functions) จึงสมเหตุสมผลที่จะ unroll implementation เป็น iterative procedure
 
 ### Iterative Implementation
 
@@ -87,7 +87,7 @@ u64 binpow(u64 a, u64 n) {
 
 Implementation แบบ iterative ใช้เวลาประมาณ 180ns ต่อการเรียก การคำนวณหนัก ๆ เหมือนเดิม การปรับปรุง mainly มาจาก reduced dependency chain: `a = a * a % M` ต้องเสร็จก่อนที่ loop จะดำเนินการต่อ และตอนนี้สามารถทำงานพร้อมกันกับ `r = res * a % M`
 
-ประสิทธิภาพยังได้ประโยชน์จากการที่ $n$ เป็นค่าคงที่ [ทำให้ทุก branches ทำนายได้](/hpc/pipelining/branching/) และให้ scheduler รู้ล่วงหน้าว่าต้องประมวลผลอะไร อย่างไรก็ตาม compiler ไม่ใช้ประโยชน์จากเรื่องนี้และไม่ unroll loop `while(n) n >>= 1` เราสามารถเขียนใหม่เป็น `for` loop ที่ทำคงที่ 30 iterations:
+ประสิทธิภาพยังได้ประโยชน์จากการที่ $n$ เป็นค่าคงที่ [ทำให้ทุก branches ทำนายได้](/hpc/pipelining/branching) และให้ scheduler รู้ล่วงหน้าว่าต้องประมวลผลอะไร อย่างไรก็ตาม compiler ไม่ใช้ประโยชน์จากเรื่องนี้และไม่ unroll loop `while(n) n >>= 1` เราสามารถเขียนใหม่เป็น `for` loop ที่ทำคงที่ 30 iterations:
 
 ```c++
 u64 inverse(u64 a) {

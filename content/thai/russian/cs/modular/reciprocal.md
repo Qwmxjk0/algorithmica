@@ -66,7 +66,7 @@ int inv(int x) {
 ในกรณีที่โมดูลัสเป็นจำนวนประกอบ ตามทฤษฎีบทของออยเลอร์ จำเป็นต้องยก $a$ ขึ้นกำลัง $(\phi(m)-1)$ ซึ่งต้องอาศัยการแยกตัวประกอบ
 ## การแก้สมการด้วยอัลกอริทึมยุคลิดแบบขยาย
 
-[อัลกอริทึมยุคลิดแบบขยาย](../extended-euclid) สามารถนำมาใช้แก้สมการในจำนวนเต็มซึ่งมีรูปแบบดังต่อไปนี้
+[อัลกอริทึมยุคลิดแบบขยาย](/russian/cs/modular/extended-euclid) สามารถนำมาใช้แก้สมการในจำนวนเต็มซึ่งมีรูปแบบดังต่อไปนี้
 
 $$ Ax + By = 1 $$
 
@@ -177,8 +177,8 @@ for (int i = maxn - 1; i >= 1; i--)
 
 จริงแล้ว $10^9 + 9$ ก็มีคุณสมบัติครบถ้วนเช่นกัน และบางครั้งก็นำมาใช้ด้วย
 
-บางครั้งอาจพบ $998244353$ ซึ่งมีคุณสมบัติครบทุกข้อ ยกเว้นข้อแรก อย่างไรก็ตาม ยังมีการนำไปใช้ในรูปแบบหนึ่งของ [การแปลงฟูริเยร์อย่างรวดเร็ว](/cs/algebra/fft) บางครั้งยังมีการเพิ่มลงในโจทย์ที่ไม่เกี่ยวข้องกับหัวข้อนี้ด้วย เพื่อไม่ให้ผู้แข่งขันทราบหัวข้อนี้
+บางครั้งอาจพบ $998244353$ ซึ่งมีคุณสมบัติครบทุกข้อ ยกเว้นข้อแรก อย่างไรก็ตาม ยังมีการนำไปใช้ในรูปแบบหนึ่งของ [การแปลงฟูริเยร์อย่างรวดเร็ว](/russian/cs/algebra/fft) บางครั้งยังมีการเพิ่มลงในโจทย์ที่ไม่เกี่ยวข้องกับหัวข้อนี้ด้วย เพื่อไม่ให้ผู้แข่งขันทราบหัวข้อนี้
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/modular/reciprocal.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/modular/reciprocal.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/modular/reciprocal.md

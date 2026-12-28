@@ -3,7 +3,7 @@ title: เวลาแฝงของหน่วยความจำ
 weight: 2
 ---
 
-แม้ว่า [bandwidth](../bandwidth) จะเป็นแนวคิดที่ซับซ้อนกว่า แต่ latency กลับสังเกตและวัดได้ง่ายกว่า: เพียงดำเนินการคำขออ่านหรือเขียนอิสระจำนวนมากอย่างต่อเนื่อง และ scheduler ที่สามารถเข้าถึงคำขอเหล่านั้นได้ล่วงหน้า sẽ จัดลำดับใหม่และทำงานซ้อนกัน ทำให้ latency ของคำขอเหล่านั้นถูกซ่อนไว้ และเพิ่ม total throughput ให้สูงสุด
+แม้ว่า [bandwidth](/hpc/cpu-cache/bandwidth) จะเป็นแนวคิดที่ซับซ้อนกว่า แต่ latency กลับสังเกตและวัดได้ง่ายกว่า: เพียงดำเนินการคำขออ่านหรือเขียนอิสระจำนวนมากอย่างต่อเนื่อง และ scheduler ที่สามารถเข้าถึงคำขอเหล่านั้นได้ล่วงหน้า sẽ จัดลำดับใหม่และทำงานซ้อนกัน ทำให้ latency ของคำขอเหล่านั้นถูกซ่อนไว้ และเพิ่ม total throughput ให้สูงสุด
 
 เพื่อวัด *latency* เราจำเป็นต้องออกแบบการทดลองที่ CPU ไม่สามารถ “โกง” ได้ด้วยการรู้ตำแหน่งของหน่วยความจำที่เราจะร้องขอไว้ล่วงหน้า วิธีหนึ่งในการรับประกันสิ่งนี้คือ สร้างการสลับตำแหน่งแบบสุ่มขนาด $N$ ที่สอดคล้องกับ cycle หนึ่งรอบ แล้ววนทำตามการสลับตำแหน่งนั้นซ้ำ ๆ:
 
@@ -29,7 +29,11 @@ for (int t = 0; t < K; t++)
 
 รูปแบบประสิทธิภาพแบบนี้เป็นที่รู้จักในชื่อ *pointer chasing* และพบได้บ่อยในโครงสร้างข้อมูล โดยเฉพาะในภาษาระดับสูงที่ใช้ object ใน heap จำนวนมากและ pointer ไปยัง object เหล่านั้น ซึ่งจำเป็นสำหรับ dynamic typing
 
+![](../img/latency-throughput.svg)
+
 เมื่อพูดถึง latency การใช้หน่วย cycles หรือ nanoseconds จะสมเหตุสมผลกว่าหน่วย throughput ดังนั้นเราจึงreplace กราฟนี้ด้วยค่าส่วนกลับ:
+
+![](../img/permutation-latency.svg)
 
 ### Theoretical Latency
 
@@ -65,7 +69,7 @@ $$
 
 เพื่อให้ได้ตัวเลข latency จริง เราสามารถนำสูตรแรกมาใช้ซ้ำ ๆ เพื่อหาค่า $l_1$ ต่อด้วย $l_2$ และดำเนินการเช่นนี้เรื่อย ๆ หรืออาจเพียงดูค่าตรงช่วงก่อน cliff — ซึ่งควรมีค่าภายใน 10-15% ของ latency จริง
 
-มีวิธีวัด latency ที่ตรงไปตรงมามากกว่า รวมถึงการใช้ [non-temporal reads](../bandwidth) แต่เกณฑ์มาตรฐานนี้สะท้อนรูปแบบการเข้าถึงข้อมูลในทางปฏิบัติมากกว่า
+มีวิธีวัด latency ที่ตรงไปตรงมามากกว่า รวมถึงการใช้ [non-temporal reads](/hpc/cpu-cache/bandwidth) แต่เกณฑ์มาตรฐานนี้สะท้อนรูปแบบการเข้าถึงข้อมูลในทางปฏิบัติมากกว่า
 
 <!--
 
@@ -78,18 +82,16 @@ E[L] \approx \frac{s_{k} \cdot l_{k} + (N - s_k) \cdot l_{k+1}}{N}
 
 เช่นเดียวกับ bandwidth ค่า latency ของ CPU caches ทุกตัวจะปรับตามความถี่สัญญาณนาฬิกาในสัดส่วนที่เท่ากัน ในขณะที่ RAM ไม่เป็นเช่นนั้น เราสามารถสังเกตความแตกต่างนี้ได้เช่นกันเมื่อเปลี่ยนความถี่โดยเปิดใช้งาน turbo boost
 
- และ [RAM-specific timings](../mlp) ซึ่งเราจะกล่าวถึงในภายหลัง
+![](../img/permutation-boost.svg)
+
+กราฟจะชัดเจนขึ้นหากเราแสดงเป็น relative speedup:
+
+![](../img/permutation-boost-speedup.svg)
+
+เราคาดว่าอัตราจะเป็น 2x สำหรับอาร์เรย์ที่พอดีกับ CPU cache ทั้งหมด และเกือบเท่ากันสำหรับอาร์เรย์ใน RAM แต่สิ่งนี้ไม่เป็นอย่างนั้นทั้งหมด เนื่องจาก
+
+Memory latency is also slightly affected by some details of the [virtual memory implementation](/hpc/cpu-cache/paging) and [RAM-specific timings](/hpc/cpu-cache/mlp), which we will discuss later.
 
 ## ที่มาของเนื้อหา
 
 ที่มาของเนื้อหา: บทความต้นฉบับภาษาอังกฤษ [Memory Latency](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/cpu-cache/latency.md) — Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/latency-throughput.svg)
-
-![](../img/permutation-latency.svg)
-
-![](../img/permutation-boost.svg)
-
-![](../img/permutation-boost-speedup.svg)

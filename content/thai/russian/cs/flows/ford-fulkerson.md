@@ -219,7 +219,7 @@ int main() {
 }
 ```
 
-[สรุปเนื้อหา](สรุปเนื้อหา "wikilink") [หมวดหมู่:การไหลในเครือข่าย]
+[สรุปเนื้อหา](https://github.com/algorithmica-org/algorithmica/search?q=%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%AB%E0%B8%B2) [หมวดหมู่:การไหลในเครือข่าย]
 (การไหลในเครือข่าย "wikilink")
 
 แปลจากต้นฉบับภาษารัสเซียของ Algorithmica (Sergey Slotin / Algorithmica) ตามสัญญาอนุญาต CC BY-SA 4.0 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica

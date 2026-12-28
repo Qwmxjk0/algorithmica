@@ -8,7 +8,7 @@ ignoreIndexing: true
 
 ตลอดหนังสือเล่มนี้ เราจะใชทฤษฎีความน่าจะเป็นอย่าง extensive ทั้งเพื่อออกแบบอัลกอริทึมที่เร็วขึ้นและประเมินพวกมัน ส่วนนี้เป็นการทบทวนสถิติสั้น ๆ สำหรับวิทยาศาสตร์คอมพิวเตอร์
 
-ถูกออกแบบเพื่อพาคุณจากคำนิยามของ random variables ไปถึง statistical significance และการ modelling โดยไม่ทิ้ง proofs ใด ๆ ไว้ใช้เวลาประมาณ 40 นาที
+ถูกออกแบบเพื่อพาคุณจากนิยามของตัวแปรสุ่มไปสู่นัยสำคัญทางสถิติและการสร้างแบบจำลอง โดยไม่ละเลยการพิสูจน์ ในเวลาประมาณ 40 นาที
 
 ## Basics
 
@@ -18,13 +18,13 @@ ignoreIndexing: true
 2. $\forall x \in X, 0 \leq P \leq 1$
 3. $\sum_{x \in X} P(x) = 1$
 
-ตัวอย่างเช่น พิจารณา random variable $X$ ที่มี $k$ discrete states (เช่น result ของการทอยลูกเต๋า) เราสามารถวาง *uniform distribution* บน $X$ — กล่าวคือ ทำให้ states แต่ละรัฐมีโอกาสเท่ากัน — โดยตั้ง probability distribution เป็น:
+ตัวอย่างเช่น พิจารณาตัวแปรสุ่ม $X$ ที่มีสถานะไม่ต่อเนื่อง $k$ สถานะ (เช่น ผลของการทอยลูกเต๋า) เราสามารถกำหนด *การแจกแจงสม่ำเสมอ* บน $X$ — กล่าวคือ ทำให้แต่ละสถานะมีโอกาสเท่ากัน — โดยกำหนดการแจกแจงความน่าจะเป็นเป็น:
 
 $$
 P(x=x_i) = \frac{1}{k}
 $$
 
-Random variables สามารถใช้เพื่อ derive random variables อื่นได้ **Event** คือ subset ของ sample space และตัวมันเองเป็น random variable ที่มีสอง states บอกว่า event เกิดหรือไม่ โดย former มี probability เท่ากับ cumulative probabilities ของ events ใน subset ของมัน
+เราสามารถใช้ตัวแปรสุ่มเพื่อสร้างตัวแปรสุ่มอื่นได้ **เหตุการณ์** คือเซตย่อยของ sample space และตัวมันเองก็เป็นตัวแปรสุ่มที่มีสองสถานะ บอกว่าเหตุการณ์เกิดขึ้นหรือไม่ โดยเหตุการณ์ที่เกิดขึ้นมีความน่าจะเป็นเท่ากับผลรวมความน่าจะเป็นของเหตุการณ์ในเซตย่อยนั้น
 
 ตัวอย่างเช่น probability ของการได้ 4 หรือมากกว่าบนลูกเต๋า 6 หน้า:
 
@@ -34,19 +34,21 @@ $$
 
 **Joint probability** ของสองเหตุการณ์หรือมากกว่า คือ probability ของการเกิดพร้อมกัน สอง random variables $X$ และ $Y$ เรียกว่า **independent** หาก $p(x, y) = p(x) p(y)$ สำหรับทุก $x \in X$ และ $y \in Y$ และ **correlated** มิฉะนั้น
 
-ตัวอย่างเช่นผลลัพธ์ของการทอยลูกเต๋าหนึ่งลูกแล้วทอยอีกครั้งถือว่า independent ขณะที่ความสูงและน้ำหนักตัวของมนุษย์เป็น correlated สังเกตว่า correlation ไม่ได้หมายถึง causation ในทั้งสองทาง
+ตัวอย่างเช่น ผลลัพธ์ของการทอยลูกเต๋าหนึ่งลูกแล้วทอยอีกครั้งถือว่าเป็นอิสระกัน ขณะที่ความสูงและน้ำหนักตัวของมนุษย์มีความสัมพันธ์กัน สังเกตว่า correlation ไม่จำเป็นต้องหมายถึง causation ไม่ว่าทางใดทางหนึ่ง
 
 **Observation** คือค่าของ random variable ที่ถูก observed (เกิดขึ้นจริง) **Sample** คือ collection ของ independent observations ของ random variable **Statistic** คือ quantity ใด ๆ ที่คำนวณจาก sample เช่น mean หรือ median
 
-Sample space ของตัวแปรไม่จำเป็นต้อง finite หรือแม้ discrete แต่ในกรณีนี้เราต้องปรับ definition ของ probability distribution ตัวอย่างเช่นเมื่อเราพick หมายเลข uniformly ระหว่าง $0$ และ $1$ แต่ละ real-valued outcome มี probability $0$ ที่จะถูกเลือก (จาก infinite set ของตัวเลข) ดังนั้นแทน probability function เรา define *probability density* ซึ่งใช้คำนวณ probability ของตัวเลขที่อยู่ใน range เฉพาะ:
+Sample space ของตัวแปรไม่จำเป็นต้องเป็นเซตจำกัดหรือแม้แต่ไม่ต่อเนื่อง แต่ในกรณีนี้เราต้องปรับนิยามของ probability distribution ตัวอย่างเช่นเมื่อเราเลือกหมายเลขอย่างสม่ำเสมอระหว่าง $0$ และ $1$ แต่ละผลลัพธ์ที่เป็นค่าจริงมีความน่าจะเป็น $0$ ที่จะถูกเลือก (จากเซตตัวเลขอนันต์) ดังนั้นแทน probability function เราจึงกำหนด *probability density* ซึ่งใช้คำนวณความน่าจะเป็นของตัวเลขในช่วงเฉพาะ:
 
-Probability density function ควรมี requirements คล้ายกัน แต่ใน continuous case:
+![Probability density function](../architecture/img/pdf.png)
+
+Probability density function ควรมีข้อกำหนดคล้ายกัน แต่ในกรณีต่อเนื่อง:
 
 $$
 p(a \leq x \leq b) = \int_{a}{b} p(x) \\; dx
 $$
 
-เพื่อ simplicity เราจะพิจารณาเฉพาะ finite sample spaces แต่ most statements สามารถ extend ไป general case
+เพื่อ simplicity เราจะพิจารณาเฉพาะ finite sample spaces แต่ส่วนใหญ่ของ statements สามารถ extend ไปยัง general case
 
 ## Expectation
 
@@ -58,7 +60,7 @@ $$
 
 ตัวอย่างเช่น expected value ของการทอยลูกเต๋าคือ $E[X] = \sum_{i=1}^k i \cdot \frac{1}{k} = \frac{k \cdot (k + 1)}{2} \frac{1}{k} = \frac{k+1}{2} = 3.5$ ซึ่งจะใกล้เคียงกับตัวเลขที่เห็นจาก sample ที่เพียงพอ
 
-Expectation มี linearity หมายความว่า $E[X+Y] = E[X] + E[Y]$ และ $E[aX] = a E[X]$ หาก $a$ เป็น constant คุณสมบัติหลัง trivial เพราะ $E[aX] = \sum a x_i p_i = a \sum a x_i p_i = a E[X]$ ขณะที่ former น้อยกว่า obvious:
+Expectation มี linearity หมายความว่า $E[X+Y] = E[X] + E[Y]$ และ $E[aX] = a E[X]$ หาก $a$ เป็นค่าคงที่ คุณสมบัติหลัง trivial เพราะ $E[aX] = \sum a x_i p_i = a \sum a x_i p_i = a E[X]$ ขณะที่ former ไม่ได้ชัดเจนเท่า:
 
 $$
 \begin{aligned}
@@ -70,13 +72,13 @@ E[X+Y]  & = \sum_{x, y} (x+y) p(x, y)
 \end{aligned}
 $$
 
-นี่สำคัญเพราะช่วยให้คุณคำนวณ means ของ values ที่ अन्यथा very convoluted to derive
+นี่สำคัญเพราะช่วยให้คุณคำนวณ means ของค่าที่ปกติจะค่อนข้างซับซ้อนในการ derive
 
 ### Stable Points of a Permutation
 
-ตัวอย่างเช่นพิจารณา random permutation ของ length $n$ ที่ draw uniformally จาก all $n!$ possible permutations จำนวนที่คาดหวังของ *stable points* คือเท่าใด กล่าวคือ indices $i$ ที่ $p_i = i$
+ตัวอย่างเช่นพิจารณา random permutation ของความยาว $n$ ที่สุ่มอย่างสม่ำเสมอจาก all $n!$ possible permutations จำนวนที่คาดหวังของ *stable points* คือเท่าใด กล่าวคือ indices $i$ ที่ $p_i = i$
 
-แทนที่จะไปทาง combinatorics เมื่อนับจำนวน permutations ที่มี $0$, $1$, $2$… $n$ stable points และคำนวณ weighted sum เราทำแบบนี้ สร้าง $n$ *indicators* $I_k$ ที่สอดคล้อง stable points บนแต่ละ possible position กล่าวคือ $n$ random variables ที่เท่ากับ $1$ หาก $p_i=i$ และ $0$ มิฉะนั้น จากนั้น expected number ของ stable points อาจ express เป็น:
+แทนที่จะใช้ combinatorics โดยนับจำนวน permutations ที่มี $0$, $1$, $2$… $n$ stable points และคำนวณ weighted sum เราทำแบบนี้ สร้าง $n$ *indicators* $I_k$ ที่สอดคล้อง stable points บนแต่ละ possible position กล่าวคือ $n$ random variables ที่เท่ากับ $1$ หาก $p_i=i$ และ $0$ มิฉะนั้น จากนั้น expected number ของ stable points อาจ express เป็น:
 
 $$
 E[X]
@@ -88,14 +90,14 @@ E[X]
 = 1
 $$
 
-แม้ค่า indications จะ highly correlated (พิจารณา $n=2$ ที่ทั้งสอง indicators เป็น $1$ หรือไม่มีเลย) Expected value ของแต่ละมันคำนวณง่ายเพราะเท่ากับ probability ของ single corresponding event ($E[I_k] = 1 \cdot P(p_i=i) + 0 \cdot P(p_i \neq i) = P(p_i=i) = \frac{1}{n}$) และเราสามารถบวกทั้งหมดด้วย linearity of expectation
+แม้ค่า indicators จะ highly correlated (พิจารณา $n=2$ ที่ทั้งสอง indicators เป็น $1$ หรือไม่มีเลย) Expected value ของแต่ละตัวคำนวณง่ายเพราะเท่ากับ probability ของ single corresponding event ($E[I_k] = 1 \cdot P(p_i=i) + 0 \cdot P(p_i \neq i) = P(p_i=i) = \frac{1}{n}$) และเราสามารถบวกทั้งหมดด้วย linearity of expectation
 
 ### Running Time of Quicksort
 
 Quicksort เป็น popular algorithm สำหรับ sorting sequence of elements ที่ทำงานดังนี้:
 
 1. เลือก random element $p$ จาก array (เรียกว่า *pivot*)
-2. Partition array เป็นสองโดยใช้ predicate $a_i > p$: array แรกจะมี all elements not exceeding $p$ และ array ที่สองจะมี all element larger than $p$
+2. Partition array เป็นสองโดยใช้ predicate $a_i > p$: array แรกจะมี all elements not exceeding $p$ และ array ที่สองจะมี all elements larger than $p$
 3. Sort แต่ละ partitioned array recursively
 4. Combine results เป็น single array โดย concatinating sorted arrays
 
@@ -123,7 +125,7 @@ Transition สุดท้ายเป็นจริงเพราะเป็
 
 1. เลือก random element $p$ จาก array
 2. Partition array เป็นสอง arrays $L$ และ $R$ ด้วย predicate $a_i > p$
-3. *If there are at least $k$ elemets ใน first array ให้ recursively search สำหรับ $k$-th element ในนั้น มิฉะนั้น recursively search ใน right array สำหรับ $(k-|L|)$-th element*
+3. *หากมีอย่างน้อย $k$ elements ใน first array ให้ recursively search สำหรับ $k$-th element ในนั้น มิฉะนั้น recursively search ใน right array สำหรับ $(k-|L|)$-th element*
 
 เหตุใดจึงทำงานใน linear time?
 
@@ -171,7 +173,9 @@ Birthday problem considers case เมื่อมี groups เพียงพ�
 
 Concrete example คือ probability ว่าในกลุ่มของ $n$ randomly chosen people บาง pair จะมี same birthday ในกลุ่มของ $23$ people มีมากกว่า 50% chance ที่อย่างน้อยสองคนจะ share birthday และในกลุ่มของ $70$ มีอย่างน้อย 99.9% chance ผลลัพธ์นี้ seemingly counterintuitive เมื่อมีเพียง 23 individuals และ 366 days ให้คิด แต่คุณจริง ๆ ต้องพิจารณาว่า birthday comparisons ทำระหว่าง every possible pair ของ individuals ดังนั้นมี $23 \times 22 / 2 = 253$ pairs ให้พิจารณาซึ่งมากกว่าครึ่งหนึ่งของจำนวนวันในปี
 
-$ เป็น probability ของ *not* having birthday collision กล่าวคือ $f(n, m) = 1 - g(n, m)$ โดย $g(n, m)$ เป็น probability of collision ที่เราจริง ๆ want ตอนนี้พิจารณากลุ่มของ $n-1$ random people ที่มี distinct birthdays และ probability ที่การเพิ่ม $n$-th person ให้ group จะไม่ cause collision ซึ่งเหมือนกับไม่ pick any ของ $(n-1)$ birthdays ที่ถูก take แล้ว:
+![Birthday problem](../architecture/img/birthday.png)
+
+โดยทั่วไป ให้ $f(n, m)$ เป็น probability ของ *not* having a birthday collision นั่นคือ $f(n, m) = 1 - g(n, m)$ โดย $g(n, m)$ คือ probability ของ collision ที่เราสนใจ พิจารณากลุ่มของ $n-1$ random people ที่มี birthdays ต่างกัน และ probability ที่เพิ่มคนที่ $n$ เข้ากลุ่มแล้วจะไม่เกิด collision ซึ่งเหมือนกับไม่เลือก birthdays ใด ๆ ใน $(n-1)$ birthdays ที่มีอยู่แล้ว:
 
 $$
 f(n, m) = f(n-1,m) \cdot (1 - \frac{n-1}{m})
@@ -300,7 +304,7 @@ $$
 - 75% ของ results จะอยู่ภายใน $2 \cdot \sigma$,
 - 99% ของ results จะอยู่ภายใน $10 \cdot \sigma$ และต่อ ๆ ไป
 
-สิ่งนี้ follows โดยตรงจาก Markov's inequality เมื่อApplied กับ random variable $(X-\mu)^2$ และ $a=(k\sigma)^2$:
+สิ่งนี้ follows โดยตรงจาก Markov's inequality เมื่อ applied กับ random variable $(X-\mu)^2$ และ $a=(k\sigma)^2$:
 
 $$
 P(|X-\mu| \geq k \sigma) = P((X-\mu)^2 \geq (k\sigma)^2) \leq \frac{E((X-\mu)^2)}{(k \sigma)^2} = \frac{\sigma^2}{k^2\sigma^2} = \frac{1}{k^2}
@@ -316,13 +320,60 @@ Bound ค่อนข้าง loose: มักเป็นกรณีที่
 
 แทนสิ่งนี้เราสามารถ pick สองสาม points ของ square แบบสุ่มและตรวจแต่ละว่า covered โดย circle ใดด้วย simple $(x-x_i)^2 + (y-y_i)^2 \leq r_i^2$ predicate จากนั้น ratio ของ covered points จะเป็น estimate ของ real answer และ result จะค่อนข้างใกล้เคียงเมื่อมี points เพียงพอ
 
-สำหรับข้อมูลที่มี "bell-shaped" graph ประมาณ 68% ของ values อยู่ภายในหนึ่ง standard deviation ของ standard deviations และมากกว่า 99% อยู่ภายในสาม standard deviations ของ mean
+![คุณสามารถประมาณ $\pi$ ได้ด้วยวิธีนี้หากวาง unit circle หนึ่งวงไว้ใน square](../architecture/img/monte-carlo.gif)
+
+แต่หากเรามี formal requirement บน precision ของคำตอบ — สมมติว่าเราต้องการ 3 correct digits อย่างน้อย 99% ของเวลา — เราต้องใช้จำนวน points เท่าใด เราสามารถ estimate variance ของ approximation นี้ แล้วนำไปใช้ใน Chebyshev's inequality
+
+Our estimate $X$ is the average of $n$ indicators $I_k$, each equal to $1$ if the sampled point is covered by a circle. If the covered area is $p$, then the variance of each indicator is $p \cdot (1-p) + (1 - p) \cdot p = 2 p \cdot (1 - p)$, which is at most $\frac{1}{2}$ and reaches it when $p = \frac{1}{2}$.
+
+Since the trials are independent, the variance of the estimate is at most:
+
+$$
+Var(X) = Var(\frac{1}{n} \sum_{k=1}^n I_k) = \frac{1}{n^2} \sum_{k=1}^n Var(I_k) \leq \frac{1}{n^2} \frac{n}{2} = \frac{1}{2 \cdot n}
+$$
+
+Now, Chebyshev's inequality tells us that:
+
+$$
+P(|X-\mu| \geq k \sigma) \leq \frac{1}{k^2}
+$$
+
+ซึ่งหมายความว่า สำหรับ fixed acceptable error rate $\frac{1}{k^2}$ และ desired bound on deviation $d = k \sigma$ standard deviation ของ $X$ ต้องมีค่าไม่เกิน $\frac{d}{k}$ ในอีกด้าน เนื่องจาก $Var(X) = \sigma^2 \leq \frac{1}{2 \cdot n}$ standard deviation ถูก bound ด้วย $\sigma \leq \frac{1}{\sqrt{2 \cdot n}}$ ดังนั้นเราจะได้ precision ที่ต้องการหาก
+
+$$
+\sigma \leq \frac{1}{\sqrt{2 \cdot n}} \leq \frac{d}{k}
+$$
+
+และแก้สมการเพื่อหา $n$:
+
+$$
+n \geq \frac{k^2}{2 \cdot d^2}
+$$
+
+ซึ่ง importantly implies ว่า $n = \Theta(d^{-2})$. โดยสัญชาตญาณ นี่หมายความว่าเพื่อได้ $k$ decimal digits of precision ($d = 10^{-k}$) เราจะต้องใช้ $n = \Theta(10^{2k})$ trials
+
+アルゴリズムDiese ประเภทเรียกว่า Monte-Carlo methods นอกจากนี้ยังมี Las-Vegas methods ซึ่ง always produce the correct result แต่ต้องใช้ non-deterministic amount of time Quicksort เป็นตัวอย่าง
+
+## Bayes Rule
+
+$$
+P(A|B) = \frac{P(B|A)P(A)}{P(B)}
+$$
+
+### Confidence Intervals
+
+มี theorem ที่เกิน scope เล็กน้อยของ tutorial นี้อยู่ ซึ่งระบุว่า หากเรายังคงบวก distributions เข้าด้วยกัน distribution ที่ได้จะ eventually converge ไปยังสิ่งที่เรียกว่า normal distribution:
+
+![](../architecture/img/clt.png)
+
+สำหรับข้อมูลที่มี “bell-shaped” graph ประมาณ 68% ของค่าจะอยู่
+ภายใน one standard deviation ของ mean ประมาณ 95% อยู่ภายใน
+two standard deviations และมากกว่า 99% อยู่ภายใน three standard
+deviations ของ mean
 
 $$
 f(x) = \frac{1}{\sigma \sqrt{2\pi} } e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}
 $$
-
-สิ่งที่เราต้องรู้ที่นี่
 
 ### A/B Testing
 
@@ -331,13 +382,3 @@ Exit polls
 ## ที่มา
 
 บทความต้นฉบับภาษาอังกฤษ: [Probability Theory Refresher](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/stats.md) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
-
-## ภาพประกอบต้นฉบับ
-
-![](../architecture/img/pdf.png)
-
-![](../architecture/img/birthday.png)
-
-![](../architecture/img/monte-carlo.gif)
-
-![](../architecture/img/clt.png)

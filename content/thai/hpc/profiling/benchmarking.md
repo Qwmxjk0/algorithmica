@@ -51,7 +51,7 @@ int main() {
 }
 ```
 
-วิธีนี้มี overhead ต่ำมาก ช่วยให้รันการทดลองได้มากและ [ได้ผลลัพธ์ที่แม่นยำกว่า](../noise) คุณยังต้องทำ actions ซ้ำ ๆ แต่ระบบส่วนใหญ่สามารถอัตโนมัติด้วยเฟรมเวิร์ก โดย [Google benchmark library](https://github.com/google/benchmark) เป็นตัวเลือกที่นิยมสำหรับ C++ บางภาษายังมีเครื่องมือ benchmark ในตัว เช่น [Python's timeit function](https://docs.python.org/3/library/timeit.html) และ [Julia's @benchmark macro](https://github.com/JuliaCI/BenchmarkTools.jl)
+วิธีนี้มี overhead ต่ำมาก ช่วยให้รันการทดลองได้มากและ [ได้ผลลัพธ์ที่แม่นยำกว่า](/hpc/profiling/noise) คุณยังต้องทำ actions ซ้ำ ๆ แต่ระบบส่วนใหญ่สามารถอัตโนมัติด้วยเฟรมเวิร์ก โดย [Google benchmark library](https://github.com/google/benchmark) เป็นตัวเลือกที่นิยมสำหรับ C++ บางภาษายังมีเครื่องมือ benchmark ในตัว เช่น [Python's timeit function](https://docs.python.org/3/library/timeit.html) และ [Julia's @benchmark macro](https://github.com/JuliaCI/BenchmarkTools.jl)
 
 แม้ C และ C++ จะมีประสิทธิภาพด้าน execution speed แต่ไม่ใช่ภาษาที่ *productive* ที่สุด โดยเฉพาะเมื่อทำ analytics เมื่ออัลกอริทึมของคุณขึ้นกับ parameters เช่น input size และต้องเก็บมากกว่าหนึ่ง data point จากแต่ละ implementation คุณจริง ๆ ต้องการรวม benchmarking code กับสภาพแวดล้อมภายนอก แล้ววิเคราะห์ผลลัพธ์ด้วยเครื่องมืออื่น
 

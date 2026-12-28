@@ -9,7 +9,7 @@ draft: true
 
 ## ตัวอย่างโจทย์
 
-กำหนดต้นไม้ถ่วงน้ำหนัก โดย $w_{i,j}$ เป็นน้ำหนักของขอบระหว่างโหนด $i$ และ $j$ น้ำหนักของ [การจับคู่](پاروسocетание "wikilink") คือผลรวมน้ำหนักของขอบทั้งหมดในเซตนั้น โจทย์คือหา [การจับคู่](паросочетание "wikilink") ที่มีน้ำหนักมากที่สุด
+กำหนดต้นไม้ถ่วงน้ำหนัก โดย $w_{i,j}$ เป็นน้ำหนักของขอบระหว่างโหนด $i$ และ $j$ น้ำหนักของ [การจับคู่](https://github.com/algorithmica-org/algorithmica/search?q=%D9%BE%D8%A7%D8%B1%D9%88%D8%B3oc%D0%B5%D1%82%D0%B0%D0%BD%D0%B8%D0%B5) คือผลรวมน้ำหนักของขอบทั้งหมดในเซตนั้น โจทย์คือหา [การจับคู่](https://github.com/algorithmica-org/algorithmica/search?q=%D0%BF%D0%B0%D1%80%D0%BE%D1%81%D0%BE%D1%87%D0%B5%D1%82%D0%B0%D0%BD%D0%B8%D0%B5) ที่มีน้ำหนักมากที่สุด
 
 ## วิธีแก้
 
@@ -27,9 +27,7 @@ $$dp_{i,1}=\max_{j\in sons(i)}\left(w_{i,j}+dp_{j,0}+\sum_{v\in sons(i),\ v\ne j
 
 ## โจทย์อื่น ๆ
 
-- [ผลรวมความยาวของทุกเส้นทางในต้นไม้](Сумма_длин_всех_путей_в_дереве "wikilink")
-- [เส้นผ่านศูนย์กลาง](Диаметр "wikilink")
+- [ผลรวมความยาวของทุกเส้นทางในต้นไม้](https://github.com/algorithmica-org/algorithmica/search?q=%D0%A1%D1%83%D0%BC%D0%BC%D0%B0%20%D0%B4%D0%BB%D0%B8%D0%BD%20%D0%B2%D1%81%D0%B5%D1%85%20%D0%BF%D1%83%D1%82%D0%B5%D0%B9%20%D0%B2%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B5)
+- [เส้นผ่านศูนย์กลาง](https://github.com/algorithmica-org/algorithmica/search?q=%D0%94%D0%B8%D0%B0%D0%BC%D0%B5%D1%82%D1%80)
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/trees/tree-dynamic.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
-ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/trees/tree-dynamic.md
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/trees/tree-dynamic.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

@@ -3,7 +3,7 @@ title: Search Trees
 weight: 3
 ---
 
-ใน [บทความก่อนหน้า](../data-structures/s-tree) เราได้ออกแบบและ implement *static* B-trees เพื่อเร่ง binary searching ใน sorted arrays ใน [ส่วนสุดท้าย](../data-structures/s-tree/#as-a-dynamic-tree) ของมัน เราได้พูดถึงสั้น ๆ ว่าจะทำให้พวกมัน *dynamic* กลับมาได้อย่างไร ขณะยังรักษาผลการเร่งความเร็วจาก [SIMD](/hpc/simd) และ validate การทำนายของเราด้วยการ add และ follow explicit pointers ใน internal nodes ของ S+ tree
+ใน [บทความก่อนหน้า](/hpc/data-structures/s-tree) เราได้ออกแบบและ implement *static* B-trees เพื่อเร่ง binary searching ใน sorted arrays ใน [ส่วนสุดท้าย](/hpc/data-structures/s-tree/#as-a-dynamic-tree) ของมัน เราได้พูดถึงสั้น ๆ ว่าจะทำให้พวกมัน *dynamic* กลับมาได้อย่างไร ขณะยังรักษาผลการเร่งความเร็วจาก [SIMD](/hpc/simd) และ validate การทำนายของเราด้วยการ add และ follow explicit pointers ใน internal nodes ของ S+ tree
 
 ในบทความนี้เราติดตาม proposition นั้นและออกแบบ minimally functional search tree สำหรับ integer keys ได้ [ความเร็วขึ้นสูงสุด 18x/8x](/hpc/data-structures/b-tree/#evaluation) เหนือ `std::set` และสูงสุด 7x/2x เหนือ [`absl::btree`](https://abseil.io/blog/20190812-btree) สำหรับ `lower_bound` และ `insert` queries ตามลำดับ — โดยยังมี room สำหรับการปรับปรุงอีกมาก
 
@@ -19,12 +19,12 @@ memory overhead ของโครงสร้างประมาณ 30% ส�
 
 ## B− Tree
 
-แทนที่จะทำ small incremental improvements เหมือนใน case studies อื่น ๆ ในบทความนี้ เราจะ implement เพียงหนึ่ง data structure ที่เรเรียกว่า *B− tree* ซึ่ง based บน [B+ tree](../data-structures/s-tree/#b-tree-layout-1) โดยมีความแตกต่างเล็กน้อย:
+แทนที่จะทำ small incremental improvements เหมือนใน case studies อื่น ๆ ในบทความนี้ เราจะ implement เพียงหนึ่ง data structure ที่เรเรียกว่า *B− tree* ซึ่ง based บน [B+ tree](/hpc/data-structures/s-tree/#b-tree-layout-1) โดยมีความแตกต่างเล็กน้อย:
 
 - Nodes ใน B− tree ไม่เก็บ pointers หรือ metadata ใด ๆ ยกเว้น pointers ไป internal node children (ขณะ B+ tree leaf nodes เก็บ pointer ไป next leaf node) สิ่งนี้ lets เร place keys ใน leaf nodes บน cache lines ได้อย่างสมบูรณ์แบบ
 - เร define key $i$ เป็น *maximum* key ใน subtree ของ child $i$ แทนที่จะ *minimum* key ใน subtree ของ child $(i + 1)$ สิ่งนี้ lets เรไม่ต้อง fetch nodes อื่นใดหลังจากถึง leaf (in the B+ tree, all keys ใน leaf node อาจน้อยกว่า search key ดังนั้นเรต้องไป next leaf node เพื่อ fetch first element ของมัน)
 
-เรายังใช้ node size ของ $B=32$ ซึ่งเล็กกว่า typical เหตุผลที่ไม่ใช่ $16$ ซึ่ง [optimal สำหรับ S+ tree](../data-structures/s-tree/#modifications-and-further-optimizations) คือเพราะเรามี additional overhead ที่เกี่ยวข้องกับ fetching pointer และ benefit ของการลด tree height ประมาณ 20% outweighs cost ของการประมวลผล elements สองเท่าต่อ node และยังเพราะมันปรับปรุง running time ของ `insert` query ที่ต้องทำการ costly node split ทุก $\frac{B}{2}$ insertions โดยเฉลี่ย
+เรายังใช้ node size ของ $B=32$ ซึ่งเล็กกว่า typical เหตุผลที่ไม่ใช่ $16$ ซึ่ง [optimal สำหรับ S+ tree](/hpc/data-structures/s-tree/#modifications-and-further-optimizations) คือเพราะเรามี additional overhead ที่เกี่ยวข้องกับ fetching pointer และ benefit ของการลด tree height ประมาณ 20% outweighs cost ของการประมวลผล elements สองเท่าต่อ node และยังเพราะมันปรับปรุง running time ของ `insert` query ที่ต้องทำการ costly node split ทุก $\frac{B}{2}$ insertions โดยเฉลี่ย
 
 <!--
 
@@ -64,9 +64,9 @@ for (int i = 0; i < R; i++)
 design decisions เหล่านี้ไม่ arbitrary:
 
 - การ padding ทำให้ leaf nodes occupy chínhข 2 cache lines และ internal nodes chínhข 4 cache lines
-- เร specifically ใช้ [indices แทน pointers](/hpc/cpu-cache/pointers/) เพื่อ save cache space และทำให้ moving พวกมันด้วย SIMD เร็วขึ้น  
+- เร specifically ใช้ [indices แทน pointers](/hpc/cpu-cache/pointers) เพื่อ save cache space และทำให้ moving พวกมันด้วย SIMD เร็วขึ้น
   (เรจะใช้ "pointer" และ "index" interchangeably ตั้งแต่ตอนนี้)
-- เรเก็บ indices ทันทีหลัง keys แม้ว่าพวกมันจะเก็บใน separate cache lines เพราะ [เรมีเหตุผล](/hpc/cpu-cache/aos-soa/)
+- เรเก็บ indices ทันทีหลัง keys แม้ว่าพวกมันจะเก็บใน separate cache lines เพราะ [เรมีเหตุผล](/hpc/cpu-cache/aos-soa)
 - เร intentionally "waste" หนึ่ง array cell ใน leaf nodes และ $2+1=3$ cells ใน internal nodes เพราะเรต้องการมันเพื่อเก็บ temporary results ระหว่าง node split
 
 ตอนแรกเรมีเพียงหนึ่ง empty leaf node เป็น root:
@@ -83,13 +83,13 @@ int H = 1;      // current tree height
 
 เนื่องจาก new nodes สามารถสร้างได้เฉพาะโดย splitting full node nodes ทั้งหมด ยกเว้น root จะ at least half full สิ่งนี้ implies ว่าเรต้องการระหว่าง 4 และ 8 bytes per integer element (internal nodes จะ contribute $\frac{1}{16}$-th หรือประมาณนั้นให้ตัวเลขนั้น) กรณีก่อนคือเมื่อ inserts เป็น sequential และกรณีหลังคือเมื่อ input เป็น adversarial เมื่อ queries ถูก uniformly distributed nodes จะ ~75% full โดยเฉลี่ย projecting ไป ~5.2 bytes per element
 
-B-trees มี memory-efficient มากเมื่อเทียบกับ pointer-based binary trees ตัวอย่างเช่น `std::set` ต้องการอย่างน้อยสาม pointers (left child, right child และ parent) ซึ่ง cost เพียงอย่างเดียว $3 \times 8 = 24$ bytes บวกอย่างน้อยอีก $8$ bytes เพื่อเก็บ key และ meta-information เนื่อง [structure padding](/hpc/cpu-cache/alignment/)
+B-trees มี memory-efficient มากเมื่อเทียบกับ pointer-based binary trees ตัวอย่างเช่น `std::set` ต้องการอย่างน้อยสาม pointers (left child, right child และ parent) ซึ่ง cost เพียงอย่างเดียว $3 \times 8 = 24$ bytes บวกอย่างน้อยอีก $8$ bytes เพื่อเก็บ key และ meta-information เนื่อง [structure padding](/hpc/cpu-cache/alignment)
 
 ### Searching
 
 นี่เป็น very common scenario เมื่อ >90% ของ operations เป็น lookups และแม้สิ่งนี้จะไม่ใช่ กรณี every other tree operation มักเริ่มด้วย locating key อยู่แล้ว ดังนั้นเรจะเริ่มด้วย implementing และ optimizing searches
 
-เมื่อเร implement [S-trees](../data-structures/s-tree/#optimization) เรจบด้วยการเก็บ keys ใน permuted order เนื่อง intricacies ของ how blending/packs instructions ทำงาน สำหรับ *dynamic tree* problem การเก็บ keys ใน permuted order จะทำให้ inserts ยาก implement มากขึ้น ดังนั้นเรจะเปลี่ยน approach แทน
+เมื่อเร implement [S-trees](/hpc/data-structures/s-tree/#optimization) เรจบด้วยการเก็บ keys ใน permuted order เนื่อง intricacies ของ how blending/packs instructions ทำงาน สำหรับ *dynamic tree* problem การเก็บ keys ใน permuted order จะทำให้ inserts ยาก implement มากขึ้น ดังนั้นเรจะเปลี่ยน approach แทน
 
 อีกวิธีหนึ่งในการคิด finding would-be position ของ element `x` ใน sorted array ไม่ใช่ "index ของ first element ที่ไม่น้อยกว่า `x`" แต่ "จำนวนของ elements ที่น้อยกว่า `x`." observation นี้ generate idea ต่อไปนี้: compare keys กับ `x` aggregate vector masks เข้า 32-bit mask (โดยที่แต่ละบิตสามารถ correspond ไป element ใดก็ได้ ตราบใดที่ mapping เป็น bijective) และจากนั้น call `popcnt` บนมัน returning จำนวนของ elements ที่น้อยกว่า `x`
 
@@ -146,7 +146,7 @@ Implementing search ง่าย และไม่ introduce overhead มาก
 
 ในด้านหนึ่ง correctly implementing insertion ใช้เวลามากโค้ด แต่ในอีกด้าน most ของ code นั้น executed very infrequently ดังนั้นเรไม่ต้อง care เกี่ยวกับ performance ของมันมากนัก Most often ทั้งหมดที่เรต้องทำคือ reaching leaf node (ซึ่งเรได้ figure out วิธีแล้ว) และจากนั้น insert new key ลงในมัน moving some suffix ของ keys หนึ่งตำแหน่งไปทางขวา Occasionally เรยังต้อง split node และ/หรือ update บาง ancestors แต่สิ่งนี้ relatively rare ดังนั้น let's focus บน most common execution path แรก
 
-เพื่อ insert key ลงใน array ของ $(B - 1)$ sorted elements เรสามารถ load พวกมันใน vector registers แล้ว [mask-store](/hpc/simd/masking) พวกมันหนึ่งตำแหน่งไปทางขวาด้วย [precomputed](/hpc/compilation/precalc/) mask ที่บอกว่า elements ไหนต้องเขียนสำหรับ given `i`:
+เพื่อ insert key ลงใน array ของ $(B - 1)$ sorted elements เรสามารถ load พวกมันใน vector registers แล้ว [mask-store](/hpc/simd/masking) พวกมันหนึ่งตำแหน่งไปทางขวาด้วย [precomputed](/hpc/compilation/precalc) mask ที่บอกว่า elements ไหนต้องเขียนสำหรับ given `i`:
 
 ```c++
 struct Precalc {
@@ -176,7 +176,7 @@ void insert(int *node, int i, int x) {
 }
 ```
 
-นี้ [constexpr magic](/hpc/compilation/precalc/) เป็นเพียง C++ feature ที่เราใช้
+นี้ [constexpr magic](/hpc/compilation/precalc) เป็นเพียง C++ feature ที่เราใช้
 
 มีวิธีอื่น ๆ ที่จะทำ มัน some possibly more efficient แต่เรจะ stop ที่นี่ก่อน
 
@@ -297,15 +297,21 @@ Keys are uniform แต่เรไม่ควร rely บนข้อเท็
 
 -->
 
-performance ของ B− tree matches สิ่งที่เรา originally predicted — อย่างน้อยสำหรับ lookups:
+ประสิทธิภาพของ B− tree ตรงกับสิ่งที่เรา originally predicted — อย่างน้อยสำหรับ lookups:
+
+![](../img/btree-absolute.svg)
 
 relative speedup แปรผันกับ structure size — 7-18x/3-8x เหนือ STL และ 3-7x/1.5-2x เหนือ Abseil:
 
-Insertions เร็วกว่าเพียง 1.5-2 เท่าสำหรับ `absl::btree` ซึ่งใช้ scalar code เพื่อทำทุกอย่าง best guess ของฉันว่าทำไม insertions *ที่* ช้าคือเนื่องจาก data dependency: เนื่องจาก tree nodes อาจเปลี่ยน CPU ไม่สามารถ start processing next query ก่อน previous one finishes (true latency ของทั้งสอง queries ไกล้เคียงกันและ ~3x ของ reciprocal throughput ของ `lower_bound`)
+![](../img/btree-relative.svg)
 
- ของ `lower_bound` increases ใน discrete steps: มันเริ่มที่ 3.5ns เมื่อมีเพียง root เพื่อ visit จากนั้น grows ไป 6.5ns (สอง nodes) แล้วไป 12ns (สาม nodes) แล้ว hits L2 cache (ไม่ shown บน graphs) และ starts increasing มากขึ้น smoothly แต่ยังคงมี noticeable spikes เมื่อ tree height เพิ่มขึ้น
+Insertions เร็วกว่าเพียง 1.5-2 เท่าสำหรับ `absl::btree` ซึ่งใช้ scalar code เพื่อทำทุกอย่าง best guess ของฉันว่าทำไม insertions *ที่* ช้าคือเนื่องจาก data dependency: เนื่องจาก tree nodes อาจเปลี่ยน CPU ไม่สามารถ start processing next query ก่อน previous one finishes ([true latency](/hpc/data-structures/s-tree/#comparison-with-stdlower_bound) ของทั้งสอง queries ไกล้เคียงกันและ ~3x ของ reciprocal throughput ของ `lower_bound`)
 
-Interestingly B− tree outperforms `absl::btree` แม้เมื่อมันเก็บเพียงหนึ่ง key: มันใช้เวลาประมาณ 5ns stalling บน [branch misprediction](/hpc/pipelining/branching/) ในขณะที่ (the search ใน) B− tree entirely branchless
+![](../img/btree-absl.svg)
+
+เมื่อ structure size มีขนาดเล็ก reciprocal throughput ของ `lower_bound` จะเพิ่มขึ้นใน discrete steps: มันเริ่มที่ 3.5ns เมื่อมีเพียง root เพื่อ visit จากนั้น grows ไป 6.5ns (สอง nodes) แล้วไป 12ns (สาม nodes) แล้ว hits L2 cache (ไม่ shown บน graphs) และ starts increasing มากขึ้น smoothly แต่ยังคงมี noticeable spikes เมื่อ tree height เพิ่มขึ้น
+
+Interestingly B− tree outperforms `absl::btree` แม้เมื่อมันเก็บเพียงหนึ่ง key: มันใช้เวลาประมาณ 5ns stalling บน [branch misprediction](/hpc/pipelining/branching) ในขณะที่ (the search ใน) B− tree entirely branchless
 
 ### Possible Optimizations
 
@@ -368,7 +374,7 @@ Insertion อาจ optimize เพิ่มเติมโดยใช้ large
 
 เทคนิคนี้สามารถ even extended ไป say สามต่อสี่ splits แม้ว่า further generalization จะแลกกับ slower `insert`
 
-**และ yet another idea** คือกำจัด (some) pointers ตัวอย่างเช่น สำหรับ large trees เร probably afford small [S+ tree](../data-structures/s-tree) สำหรับ $16 \cdot 17$ หรือ so elements เป็น root ซึ่งเร rebuild จาก scratch ในแต่ละ infrequent occasion เมื่อมันเปลี่ยน คุณไม่สามารถ extend มันไป whole tree น่าเสียดาย: ฉันเชื่อว่ามี paper somewhere ที่บอกว่าเรไม่สามารถ turn dynamic structure fully implicit โดยไม่ต้อง do $\Omega(\sqrt n)$ operations per query ด้วย
+**และ yet another idea** คือกำจัด (some) pointers ตัวอย่างเช่น สำหรับ large trees เร probably afford small [S+ tree](/hpc/data-structures/s-tree) สำหรับ $16 \cdot 17$ หรือ so elements เป็น root ซึ่งเร rebuild จาก scratch ในแต่ละ infrequent occasion เมื่อมันเปลี่ยน คุณไม่สามารถ extend มันไป whole tree น่าเสียดาย: ฉันเชื่อว่ามี paper somewhere ที่บอกว่าเรไม่สามารถ turn dynamic structure fully implicit โดยไม่ต้อง do $\Omega(\sqrt n)$ operations per query ด้วย
 
 เรยังสามารถ try some non-tree data structures เช่น [skip list](https://en.wikipedia.org/wiki/Skip_list) มี even [successful attempt](https://doublequan.github.io/) ที่จะ vectorize มัน — แม้ speedup จะไม่ impressive มาก ฉันมี low hope ว่า skip-list โดยเฉพาะสามารถ improve แต่ก็อาจ achieve higher total throughput ใน concurrent setting
 
@@ -376,7 +382,7 @@ Insertion อาจ optimize เพิ่มเติมโดยใช้ large
 
 เพื่อ *delete* key เรสามารถ similarly locate และ remove มันจาก node ด้วย sama mask-store trick หลังจากนั้น หาก node อย่างน้อย half-full เร done มิฉะนั้น เร try borrow key จาก next sibling หาก sibling มีมากกว่า $\frac{B}{2}$ keys เร append first key ของมันและ shift keys ของมันหนึ่งไปทางซ้าย มิฉะนั้นทั้ง current node และ next node มีน้อยกว่า $\frac{B}{2}$ keys ดังนั้นเรสามารถ merge พวกมัน หลังจากนั้นเราไป parent และ iteratively delete key ที่นั่น
 
-อีกสิ่งที่เรอาจอยาก implement คือ *iteration* Bulk-loading แต่ละ key จาก `l` ไป `r` เป็น very common pattern — เช่น ใน `SELECT abc ORDER BY xyz` type ของ queries ใน databases — และ B+ trees มักเก็บ pointers ไป next node ใน data layer เพื่ออนุญาต iteration type นี้ ใน B− trees เนื่องจากเราใช้ much smaller node size เรอาจ experience [pointer chasing](/hpc/cpu-cache/latency/) problems หากเรทำเช่นนี้ การไป parent และ reading all its $B$ pointers probably เร็วกว่า เนื่องจากมัน negates ปัญหานี้ ดังนั้น stack of ancestors (the `sk` และ `si` arrays ที่เราใช้ใน `insert`) สามารถ serve เป็น iterator และอาจแม้แต่ดีกว่า separately storing pointers ใน nodes
+อีกสิ่งที่เรอาจอยาก implement คือ *iteration* Bulk-loading แต่ละ key จาก `l` ไป `r` เป็น very common pattern — เช่น ใน `SELECT abc ORDER BY xyz` type ของ queries ใน databases — และ B+ trees มักเก็บ pointers ไป next node ใน data layer เพื่ออนุญาต iteration type นี้ ใน B− trees เนื่องจากเราใช้ much smaller node size เรอาจ experience [pointer chasing](/hpc/cpu-cache/latency) problems หากเรทำเช่นนี้ การไป parent และ reading all its $B$ pointers probably เร็วกว่า เนื่องจากมัน negates ปัญหานี้ ดังนั้น stack of ancestors (the `sk` และ `si` arrays ที่เราใช้ใน `insert`) สามารถ serve เป็น iterator และอาจแม้แต่ดีกว่า separately storing pointers ใน nodes
 
 เรสามารถ easily implement ประกอบ everything ที่ `std::set` ทำ แต่ B− tree เหมือน any other B-tree มีโอกาส unlikely ที่จะกลายเป็น drop-in replacement ให้ `std::set` เนื่อง requirement ของ pointer stability: pointer ไป element ควร remain valid เว้นแต่ element ถูก deleted ซึ่ง hard เพื่อ achieve เมื่อเร split และ merge nodes ตลอดเวลา นี่เป็น major problem ไม่เพียง search trees แต่ most data structures โดยทั่วไป: การมีทั้ง pointer stability และ high performance พร้อมกัน near δυνατό impossible
 
@@ -394,11 +400,3 @@ Thanks to [Danila Kutenin](https://danlark.org/) จาก Google สำหร�
 
 ## ที่มาและใบอนุญาต
 แปลจากบทความภาษาอังกฤษ “Search Trees” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/b-tree.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/btree-absolute.svg)
-
-![](../img/btree-relative.svg)
-
-![](../img/btree-absl.svg)

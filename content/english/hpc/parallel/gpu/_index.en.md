@@ -328,7 +328,7 @@ There are two types of sorting algorithms: data-driven.
 
 The second can be represented and analuzed with sorting networks. Here is the one that we'll use, it's called bitonic sort.
 
-<img src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/BitonicSort.svg/1686px-BitonicSort.svg.png'>
+<img src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/BitonicSort.svg/1280px-BitonicSort.svg.png'>
 
 It has $O(\log n)$ stages, in total they have $1 + 2 + 3 + \ldots + \log n = O(\log^2 n$ blocks of comparisons that can't be parallelized and invonve every element of the array. So, in total it has $O(n \log^ n)$ work complexity, but $O(\log^2 n)$ step complexity, which is pretty sweet.
 

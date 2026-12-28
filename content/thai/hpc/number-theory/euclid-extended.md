@@ -3,7 +3,7 @@ title: Extended Euclidean Algorithm
 weight: 3
 ---
 
-[Fermat’s theorem](../number-theory/modular/#fermats-theorem) ช่วยคำนวณ modular multiplicative inverses ผ่าน [binary exponentiation](../number-theory/exponentiation/) ใน $O(\log n)$ การดำเนินการ แต่ใช้ได้เฉพาะกับ prime modulo เท่านั้น มีการขยายความทั่วไปคือ [Euler's theorem](https://en.wikipedia.org/wiki/Euler%27s_theorem) ซึ่งระบุว่า หาก $m$ และ $a$ เป็น coprime, แล้ว
+[Fermat’s theorem](/hpc/number-theory/modular/#fermats-theorem) ช่วยคำนวณ modular multiplicative inverses ผ่าน [binary exponentiation](/hpc/number-theory/exponentiation) ใน $O(\log n)$ การดำเนินการ แต่ใช้ได้เฉพาะกับ prime modulo เท่านั้น มีการขยายความทั่วไปคือ [Euler's theorem](https://en.wikipedia.org/wiki/Euler%27s_theorem) ซึ่งระบุว่า หาก $m$ และ $a$ เป็น coprime, แล้ว
 
 $$
 a^{\phi(m)} \equiv 1 \pmod m
@@ -11,7 +11,7 @@ $$
 
 โดยที่ $\phi(m)$ คือ [Euler's totient function](https://en.wikipedia.org/wiki/Euler%27s_totient_function) ซึ่งนิยามเป็นจำนวนของ positive integers $x < m$ ที่ coprime กับ $m$ ในกรณีพิเศษเมื่อ $m$ เป็น prime residues ทั้งหมด $m - 1$ ค่าเป็น coprime และ $\phi(m) = m - 1$ จึงได้ Fermat's theorem
 
-สิ่งนี้ช่วยคำนวณ inverse ของ $a$ เป็น $a^{\phi(m) - 1}$ หากรู้ $\phi(m)$ แต่การคำนวณ $\phi(m)$ เองไม่เร็ว: โดยทั่วไปต้องได้ [factorization](/hpc/algorithms/factorization/) ของ $m$ ก่อน มีวิธีทั่วไปกว่านั้นที่ทำโดยปรับ [Euclidean algorithm](/hpc/algorithms/gcd/)
+สิ่งนี้ช่วยคำนวณ inverse ของ $a$ เป็น $a^{\phi(m) - 1}$ หากรู้ $\phi(m)$ แต่การคำนวณ $\phi(m)$ เองไม่เร็ว: โดยทั่วไปต้องได้ [factorization](/hpc/algorithms/factorization) ของ $m$ ก่อน มีวิธีทั่วไปกว่านั้นที่ทำโดยปรับ [Euclidean algorithm](/hpc/algorithms/gcd)
 
 ### Algorithm
 
@@ -80,7 +80,7 @@ int inverse(int a) {
 }
 ```
 
-เวอร์ชันนี้ใช้เวลาประมาณ 160ns — เร็วกว่า 10ns เมื่อเทียบกับการ invert numbers ด้วย [binary exponentiation](../number-theory/exponentiation) เพื่อ optimize เพิ่มเติมสามารถทำให้ iterative คล้ายกัน ซึ่งใช้เวลา 135ns:
+เวอร์ชันนี้ใช้เวลาประมาณ 160ns — เร็วกว่า 10ns เมื่อเทียบกับการ invert numbers ด้วย [binary exponentiation](/hpc/number-theory/exponentiation) เพื่อ optimize เพิ่มเติมสามารถทำให้ iterative คล้ายกัน ซึ่งใช้เวลา 135ns:
 
 ```c++
 int inverse(int a) {
@@ -97,7 +97,7 @@ int inverse(int a) {
 
 สังเกตว่า ต่างจาก binary exponentiation running time ขึ้นกับค่าของ $a$ เช่น สำหรับค่า $m$ นี้ ($10^9 + 7$) อินพุตที่แย่ที่สุดคือ 564400443 ซึ่งอัลกอริทึมทำ 37 iterations และใช้เวลา 250ns
 
-**แบบฝึกหัด.** ลองปรับเทคนิคเดียวกันสำหรับ [binary GCD](/hpc/algorithms/gcd/#binary-gcd) (แม้จะไม่ได้ performance speedup เว้นแต่คุณจะ optimize เก่งกว่าผู้เขียน)
+**แบบฝึกหัด.** ลองปรับเทคนิคเดียวกันสำหรับ [binary GCD](/hpc/algorithms/gcd/#หรม-แบบไบนาร) (แม้จะไม่ได้ performance speedup เว้นแต่คุณจะ optimize เก่งกว่าผู้เขียน)
 
 ## ที่มาและใบอนุญาต
 แปลจากบทความภาษาอังกฤษ “Extended Euclidean Algorithm” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/euclid-extended.md

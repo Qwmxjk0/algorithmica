@@ -4,7 +4,7 @@ weight: 4
 published: true
 ---
 
-ตอนนี้ ลองออกแบบ algorithms ที่ useful จริง ๆ สำหรับใหม่ [external memory model](../external-memory/model) เป้าหมายในส่วนนี้คือค่อย ๆ สร้าง things ที่ซับซ้อนขึ้น และในที่สุดไปถึง *external sorting* และ interesting applications ของมัน
+ตอนนี้ ลองออกแบบ algorithms ที่ useful จริง ๆ สำหรับใหม่ [external memory model](/hpc/external-memory/model) เป้าหมายในส่วนนี้คือค่อย ๆ สร้าง things ที่ซับซ้อนขึ้น และในที่สุดไปถึง *external sorting* และ interesting applications ของมัน
 
 อัลกอริทึมจะ based บน standard merge sorting algorithm ดังนั้นเราต้อง derive main primitive ของมันก่อน
 
@@ -34,13 +34,15 @@ void merge(int *a, int *b, int *c, int n, int m) {
 
 ใน standard RAM model asymptotic complexity จะคูณด้วย $k$ เนื่องจากเราต้อง perform $O(k)$ comparisons เพื่อ fill แต่ละ next element แต่ใน external memory model เนื่องจากทุกอย่างที่เราทำใน-memory ไม่ cost เราความ asymptotic complexity ของมันจะไม่เปลี่ยน ตราบใดที่เราสามารถ fit $(k+1)$ full blocks ใน memory นั่นคือ หาก $k = O(\frac{M}{B})$
 
-จำ [สมมติฐาน $M \gg B$](../external-memory/model) เมื่อเรา introduce computational model? หากเรามี $M \geq B^{1+ε}$ สำหรับ $\epsilon > 0$ เราสามารถ fit any sub-polynomial number ของ blocks ใน memory แน่นอนรวม $O(\frac{M}{B})$ ด้วย เงื่อนไขนี้เรียกว่า *tall cache assumption* และมัก required ใน many other external memory algorithms
+จำ [สมมติฐาน $M \gg B$](/hpc/external-memory/model) เมื่อเรา introduce computational model? หากเรามี $M \geq B^{1+ε}$ สำหรับ $\epsilon > 0$ เราสามารถ fit any sub-polynomial number ของ blocks ใน memory แน่นอนรวม $O(\frac{M}{B})$ ด้วย เงื่อนไขนี้เรียกว่า *tall cache assumption* และมัก required ใน many other external memory algorithms
 
 ### Merge Sorting
 
 “normal” complexity ของ standard mergesort algorithm เป็น $O(N \log_2 N)$: ในแต่ละของ $O(\log_2 N)$ “layers” ของมัน algorithms ต้องผ่าน elements ทั้งหมด $N$ และ merge them ใน linear time
 
 ใน external memory model เมื่อเร read block ที่มี size $M$ เราสามารถ sort elements ของมัน “for free” เนื่องจากพวกมัน already ใน memory ด้วยวิธีนี้เราสามารถ split arrays เป็น $O(\frac{N}{M})$ blocks ของ consecutive elements และ sort พวกมันแยกกันเป็น base step และ-only แล้ว merge them
+
+![](../img/k-way.png)
 
 สิ่งนี้ effectively หมายความว่า ใน terms ของ I/O operations สำหรับ $O(\log M)$ layers แรกของ mergesort เป็น free และมีเพียง $O(\log_2 \frac{N}{M})$ non-zero-cost layers แต่ละ mergeable ใน $O(\frac{N}{B})$ IOPS รวม นำ total I/O complexity เป็น
 
@@ -207,7 +209,3 @@ def join(a, b):
 
 ## ที่มาและใบอนุญาต
 แปลจากบทความภาษาอังกฤษ “External Sorting” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/sorting.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/k-way.png)

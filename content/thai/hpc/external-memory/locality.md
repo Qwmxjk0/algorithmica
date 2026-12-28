@@ -3,7 +3,7 @@ title: Spatial and Temporal Locality
 weight: 8
 ---
 
-เพื่อ precisely assess performance ของอัลกอริทึมใน terms ของ memory operations เราต้องพิจารณา multiple characteristics ของ cache system: จำนวน cache layers, [memory and block sizes](../external-memory/hierarchy) ของแต่ละ layer, exact [strategy](../external-memory/policies) ที่ใช้สำหรับ cache eviction โดยแต่ละ layer และบางครั้ง even details ของ [memory paging](../external-memory/virtual) mechanism
+เพื่อ precisely assess performance ของอัลกอริทึมใน terms ของ memory operations เราต้องพิจารณา multiple characteristics ของ cache system: จำนวน cache layers, [memory and block sizes](/hpc/external-memory/hierarchy) ของแต่ละ layer, exact [strategy](/hpc/external-memory/policies) ที่ใช้สำหรับ cache eviction โดยแต่ละ layer และบางครั้ง even details ของ [memory paging](/hpc/external-memory/virtual) mechanism
 
 การ abstract away จาก minor details เหล่านี้ช่วยมากในแรก stages ของการออกแบบ algorithms แทนที่จะคำนวณ theoretical cache hit rates มัน often ทำ sense ที่จะ reason เกี่ยวกับ cache performance ใน more qualitative terms
 
@@ -54,7 +54,7 @@ def f(n, w):
     return max(f(n - 1, w), c[n - 1] + f(n - 1, w - c[n - 1]))
 ```
 
-เมื่อ computing $f[N, W]$ recursion อาจ visit up to $O(N \cdot W)$ different states ซึ่ง asymptotically efficient แต่ค่อนข้างช้าในความเป็นจริง แม้หลัง nullifying overhead ของ Python recursion และ all [hash table queries](../external-memory/policies/#implementing-caching) ที่ required สำหรับ LRU cache เพื่อทำงาน มันยังช้าเพราะมัน does random I/O ตลอด most of execution
+เมื่อ computing $f[N, W]$ recursion อาจ visit up to $O(N \cdot W)$ different states ซึ่ง asymptotically efficient แต่ค่อนข้างช้าในความเป็นจริง แม้หลัง nullifying overhead ของ Python recursion และ all [hash table queries](/hpc/external-memory/policies/#implementing-caching) ที่ required สำหรับ LRU cache เพื่อทำงาน มันยังช้าเพราะมัน does random I/O ตลอด most of execution
 
 สิ่งที่เราสามารถทำแทนคือ create two-dimensional array สำหรับ dynamic และ replace recursion กับ nice nested loop ดังนี้:
 
@@ -102,6 +102,8 @@ $$
 ใน plain English: เราเก็บ minimum บนแต่ละ segment ที่มี length เป็น power of two
 
 array เช่นนี้สามารถใช้ calculates minima บน arbitrary segments ใน constant time เพราะสำหรับแต่ละ segment เรalways สามารถ find สอง segments ที่อาจ overlap ที่มีขนาดเดียวกัน power of two ซึ่ง union ของพวกมันให้ whole segment
+
+![](../img/sparse-table.png)
 
 นี่หมายความว่าเรแค่ต้อง take minimum ของสอง precomputed minimums เป็น answer:
 
@@ -165,7 +167,3 @@ Columnar formats มี additional advantage ที่คุณสามาร�
 
 ## ที่มาและใบอนุญาต
 แปลจากบทความภาษาอังกฤษ “Spatial and Temporal Locality” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/locality.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/sparse-table.png)

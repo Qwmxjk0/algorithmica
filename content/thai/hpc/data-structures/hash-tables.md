@@ -6,15 +6,21 @@ draft: true
 
 ## Hash Tables
 
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Hash_table_3_1_1_0_1_0_0_SP.svg/2560px-Hash_table_3_1_1_0_1_0_0_SP.svg.png =500x)
+
 ----
 
 ### Chaining
+
+![](https://upload.wikimedia.org/wikipedia/commons/d/d0/Hash_table_5_0_1_1_1_1_1_LL.svg =500x)
 
 ใช้ linked list หรืออาร์เรย์ที่ขยายได้หลายเส้นเพื่อเก็บรายการที่แฮชลงช่องเดียวกัน
 
 ----
 
 ### Open Addressing
+
+![](https://upload.wikimedia.org/wikipedia/commons/b/bf/Hash_table_5_0_1_1_1_1_0_SP.svg =500x)
 
 มีจำนวนช่องคงที่และฟังก์ชัน hash $f_i(x)$ ที่บอกว่าต้องไปดูช่องใดในขั้นตอนที่ $i$
 

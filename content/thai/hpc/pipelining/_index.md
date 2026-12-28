@@ -7,7 +7,7 @@ weight: 3
 
 parallelism แบบนี้หลัก ๆ เกี่ยวกับการลด *latency* และการบรรลุ *scalability* แต่ไม่ใช่การเพิ่ม *efficiency* คุณสามารถแก้ปัญหาที่ใหญ่เป็นสิบเท่าด้วยอัลกอริทึมแบบขนาน แต่จะต้องใช้ทรัพยากรการคำนวณอย่างน้อยสิบเท่า แม้ว่าฮาร์ดแวร์แบบขนานกำลัง [มีอยู่มากขึ้นเรื่อย ๆ](/hpc/complexity/hardware) และการออกแบบอัลกอริทึมแบบขนานกำลังเป็นสาขาที่สำคัญขึ้นเรื่อย ๆ แต่ตอนนี้เราจะจำกัดตัวเองให้พิจารณาเฉพาะ single CPU core
 
-แต่มี parallelism แบบอื่นที่มีอยู่แล้ว داخل cores ของ CPU ที่คุณสามารถใช้ *ฟรี*
+แต่มี parallelism แบบอื่นที่มีอยู่แล้ว *ใน* cores ของ CPU ที่คุณสามารถใช้ *ฟรี*
 
 ### Instruction Pipelining
 
@@ -20,6 +20,7 @@ parallelism แบบนี้หลัก ๆ เกี่ยวกับกา
 
 ลำดับการดำเนินการทั้งหมดนี้ *ยาว* มันใช้ถึง 15-20 CPU cycles แม้สำหรับสิ่งง่ายอย่างการ `add` ค่าสองค่าที่เก็บใน registers ด้วยกัน เพื่อซ่อน latency นี้ modern CPUs ใช้ *pipelining*: หลังจากคำสั่งผ่าน stage แรก พวกเขาเริ่มประมวลผลคำสั่งถัดไปทันที โดยไม่ต้องรอให้คำสั่งก่อนหน้าทำงานเสร็จทั้งหมด
 
+![](img/pipeline.png)
 Pipelining ไม่ได้ลด *actual* latency แต่ functional ทำให้ดูเหมือนว่ามันประกอบด้วยเฉพาะ execution และ memory stage เท่านั้น คุณยังต้องจ่าย cycle เหล่านี้ 15-20 แต่คุณต้องจ่ายเพียงครั้งเดียวหลังจากพบลำดับของ instructions ที่จะ execute
 
 เมื่อคำนึงถึงสิ่งนี้ hardware manufacturers จึงชอบใช้ *cycles per instruction* (CPI) แทนสิ่งเช่น "average instruction latency" เป็น ตัวชี้วัดหลักสำหรับ CPU designs มันเป็น [metric ที่ค่อนข้างดี](/hpc/profiling/benchmarking) สำหรับ algorithm designs ด้วย หากเราพิจารณาเฉพาะ *useful* instructions
@@ -57,8 +58,5 @@ CPI ของ processor ที่ pipelined อย่างสมบูรณ์
 
 บทความต้นฉบับภาษาอังกฤษ: [Instruction-Level Parallelism](https://en.algorithmica.org/hpc/pipelining/) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
 
-## ภาพประกอบต้นฉบับ
-
-![](img/pipeline.png)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/pipelining/_index.md

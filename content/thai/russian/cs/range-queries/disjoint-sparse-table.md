@@ -40,6 +40,6 @@ Disjoint Sparse Table เป็นโครงสร้างข้อมูล�
 
 เมื่อทราบระดับนั้นแล้ว คำตอบจะมาจากข้อมูลสองส่วนที่เก็บไว้ที่ระดับเดียวกัน จึงรวมผลได้ใน $O(1)$ โดยไม่ต้องเดินตามต้นไม้เหมือนกรณี $O(\log n)$ ข้างต้น
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/range-queries/disjoint-sparse-table.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/range-queries/disjoint-sparse-table.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/range-queries/disjoint-sparse-table.md

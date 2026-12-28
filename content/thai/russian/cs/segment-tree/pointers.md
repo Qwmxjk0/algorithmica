@@ -116,6 +116,6 @@ int sum(int lq, int rq) {
 
 อย่างไรก็ตาม เหตุผลหลักที่การใช้งานแบบพอยน์เตอร์ช้ามาก คือต้องเข้าถึงข้อมูลหลายครั้งผ่านการอ้างอิง เมื่อจะดึงข้อมูลของโหนดที่ต้องการ ปรากฏว่าสามารถกำจัดการอ้างอิงได้ทั้งหมด หากกำหนดหมายเลขให้โหนดแต่ละโหนดอย่างชัดเจน และจัดเรียงโหนดตามลำดับนั้นในอาร์เรย์ สามารถอ่านรายละเอียดเพิ่มเติมได้ใน [Emaxx](http://e-maxx.ru/algo/segment_tree) และ [CodeForces](https://codeforces.com/blog/entry/18051)
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/segment-tree/pointers.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/segment-tree/pointers.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/segment-tree/pointers.md

@@ -23,13 +23,11 @@ mov DWORD PTR [rdx], eax
 
 ความแปรผันสูงของ memory performance นี้เกิดจาก memory hardware ไม่ follow [laws of silicon scaling](/hpc/complexity/hardware) เดียวกับ CPU chips memory ยังปรับปรุงผ่านวิธีอื่น ๆ แต่หาก 50 ปีก่อน meวกับ instruction latencies วันนี้พวกมัน lag far behind
 
-เพื่อเป็น limiting factor น้อยกว่า modern memory systems กลายเป็น increasingly [hierarchical](hierarchy) โดย higher layers trade off capacity บางส่วนเพื่อ reduced latency เนื่องจาก characteristics เหล่านี้อาจเปลี่ยนใน orders of magnitude ระหว่าง layers — โดยเฉพาะในกรณีของ external memory types — มันจึงสำคัญมากสำหรับ many memory-intensive algorithms ที่จะ optimize I/O operations ก่อนสิ่งอื่นใด
+![](img/memory-vs-compute.png)
+
+เพื่อเป็น limiting factor น้อยกว่า modern memory systems กลายเป็น increasingly [hierarchical](/hpc/external-memory/hierarchy) โดย higher layers trade off capacity บางส่วนเพื่อ reduced latency เนื่องจาก characteristics เหล่านี้อาจเปลี่ยนใน orders of magnitude ระหว่าง layers — โดยเฉพาะในกรณีของ external memory types — มันจึงสำคัญมากสำหรับ many memory-intensive algorithms ที่จะ optimize I/O operations ก่อนสิ่งอื่นใด
 
 สิ่งนี้กระตุ้นการสร้าง cost model ใหม่ เรียกว่า *external memory model* ซึ่ง primitive operations เพียงอย่างเดียวคือ block reads และ writes และทุกอย่างอื่นมี zero cost ตราบใดที่มัน involves เฉพาะ data ที่เก็บใน limited-sized local memory มัน spawned exciting new field ของ *external memory algorithms* ซึ่งเราจะศึกษาในบทนี้
 
 ## ที่มาและใบอนุญาต
 แปลจากบทความภาษาอังกฤษ “External Memory” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/_index.md
-
-## ภาพประกอบต้นฉบับ
-
-![](img/memory-vs-compute.png)

@@ -19,10 +19,12 @@ Sergey Slotin
 
 ---
 
-![](https://sqream.com/wp-content/uploads/2017/03/cpu_vs_gpu-11.png)
+![](https://upload.wikimedia.org/wikipedia/commons/c/c6/Cpu-gpu.svg)
 
 ---
 
 ![](https://ml4a.github.io/images/figures/non_convex_function.png)
+
+*ภาพ CPU/GPU โดย NVIDIA จาก [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cpu-gpu.svg) ภายใต้ CC BY 3.0 — การเชื่อมโยงภาพต้นฉบับจาก sqream.com ใช้การไม่ได้*
 
 *ที่มา: ต้นฉบับภาษารัสเซียจาก Algorithmica โดย Sergey Slotin / Algorithmica ใช้ภายใต้สัญญาอนุญาต CC BY-SA 4.0 — https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/dl/aux/01-intro/slides.ru.md*

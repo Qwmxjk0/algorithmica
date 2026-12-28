@@ -339,6 +339,6 @@ void modify(int l, int r, int value) {
 ทุกอย่างทำงานได้อย่างถูกต้อง ตราบใดที่คุณไม่พยายามดึงค่าจากโหนดโดยตรงในต้นไม้ ยกเว้นค่าที่อยู่ในโหนดใบ หากความยาวของอาร์เรย์ไม่เป็นกำลังสอง จะไม่สามารถใช้ `t[1]` เพื่อดึงคำตอบของอาร์เรย์ทั้งหมดได้ ต้องเรียกใช้ `query(0, n)` แทน!
 นอกจากนี้ยังมี [การใช้งานทางเลือก](https://codeforces.com/blog/entry/1256) ของต้นไม้ช่วงแบบสร้างจากด้านล่างขึ้นบน
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/segment-tree/bottom-up.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/segment-tree/bottom-up.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/segment-tree/bottom-up.md

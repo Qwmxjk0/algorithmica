@@ -3,7 +3,7 @@ title: Machine Code Analyzers
 weight: 4
 ---
 
-*Machine code analyzer* คือโปรแกรมที่รับ assembly snippet เล็ก ๆ และ [จำลอง](../simulation) การทำงานบน microarchitecture เฉพาะโดยใช้ข้อมูลที่คอมไพเลอร์มี แล้วส่งออก latency และ throughput ของทั้ง block รวมถึงการใช้ทรัพยากรต่าง ๆ ภายใน CPU อย่างละเอียดถึงทุก cycle
+*Machine code analyzer* คือโปรแกรมที่รับ assembly snippet เล็ก ๆ และ [จำลอง](/hpc/profiling/simulation) การทำงานบน microarchitecture เฉพาะโดยใช้ข้อมูลที่คอมไพเลอร์มี แล้วส่งออก latency และ throughput ของทั้ง block รวมถึงการใช้ทรัพยากรต่าง ๆ ภายใน CPU อย่างละเอียดถึงทุก cycle
 
 ## การใช้ `llvm-mca`
 

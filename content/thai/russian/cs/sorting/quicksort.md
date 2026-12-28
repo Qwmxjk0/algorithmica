@@ -31,6 +31,6 @@ void quicksort(int l, int r){
 2. ให้แบ่งอาร์เรย์ออกเป็นสามส่วน แทนที่จะเป็นสองส่วน คือ น้อยกว่า เท่ากัน และมากกว่า
 3. เพื่อหลีกเลี่ยงปัญหาเมื่อค่าต่ำสุดหรือค่าสูงสุดอยู่ตรงกลาง ให้ **เลือกองค์ประกอบแบบสุ่ม**.
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/sorting/quicksort.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/quicksort.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/quicksort.md

@@ -73,6 +73,6 @@ int get_min(int v, int u) {
     return min({res, mn[v][0], mn[u][0]})
 }
 ```
-ในทำนองเดียวกัน เราสามารถคำนวณผลรวม `gcd` การแฮชพหุนาม และฟังก์ชันแปลก ๆ อีกมากมายบนเส้นทางได้ แต่เฉพาะในกรณีแบบคงที่—เมื่อไม่มีการอัปเดต สำหรับกรณีแบบไดนามิก มีวิธีที่ซับซ้อนกว่ามาก เรียกว่า [การแบ่งแยกแบบ heavy-light](../heavy-light)
+ในทำนองเดียวกัน เราสามารถคำนวณผลรวม `gcd` การแฮชพหุนาม และฟังก์ชันแปลก ๆ อีกมากมายบนเส้นทางได้ แต่เฉพาะในกรณีแบบคงที่—เมื่อไม่มีการอัปเดต สำหรับกรณีแบบไดนามิก มีวิธีที่ซับซ้อนกว่ามาก เรียกว่า [การแบ่งแยกแบบ heavy-light](/russian/cs/trees/heavy-light)
 
 ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/trees/binary-lifting.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

@@ -9,74 +9,58 @@ weight: 5
 noToc: true
 ---
 
-นี่คือหนังสือ high performance computing ที่จะมาถึงชื่อ "Algorithms for Modern Hardware" โดย [Sergey Slotin](http://sereja.me/)
+นี่คือหนังสือที่จะเผยแพร่ในชื่อ "Algorithms for Modern Hardware" โดย [Sergey Slotin](http://sereja.me/) ซึ่งเป็นหนังสือเกี่ยวกับการประมวลผลประสิทธิภาพสูง (high performance computing)
 
-กลุ่มเป้าหมายคือทุกคนตั้งแต่ performance engineers และผู้วิจัยอัลกอริทึมเชิงปฏิบัติ ไปจนถึงนักศึกษาวิทยาการคอมพิวเตอร์ระดับปริญญาตรีที่เพิ่งเรียน advanced algorithms course จบ และต้องการเรียนรู้วิธีปฏิบัติเพิ่มเติมในการเร่งโปรแกรมมากกว่าการเปลี่ยนจาก $O(n \log n)$ เป็น $O(n \log \log n)$
+หนังสือเล่มนี้มีกลุ่มเป้าหมายคือทุกคน ตั้งแต่วิศวกรผู้ดูแลสมรรถนะและนักวิจัยอัลกอริทึมเชิงปฏิบัติ ไปจนถึงนักศึกษาวิทยาการคอมพิวเตอร์ระดับปริญญาตรีที่เพิ่งจบรายวิชาอัลกอริทึมขั้นสูง และต้องการเรียนรู้วิธีปฏิบัติเพิ่มเติมในการเร่งโปรแกรม ให้มากกว่าการเปลี่ยนจาก $O(n \log n)$ เป็น $O(n \log \log n)$
 
-All book materials ถูก [host บน GitHub](https://github.com/algorithmica-org/algorithmica) โดยมี code ใน [ separate repository](https://github.com/sslotin/scmm-code) นี่ไม่ใช่ collaborative project แต่ contributions และ feedback ทุกอย่างยินดีต้อนรับ
+เนื้อหาทั้งหมดของหนังสือถูก [host บน GitHub](https://github.com/algorithmica-org/algorithmica) โดยมีโค้ดอยู่ใน [ที่เก็บแยกต่างหาก](https://github.com/sslotin/scmm-code) แม้นี่ไม่ใช่โปรเจกต์แบบร่วมมือกัน แต่ทุกการมีส่วนร่วมและความคิดเห็นยินดีต้อนรับ
 
 ### FAQ
 
-**Bug/typo fixes.** หากคุณพบข้อผิดพลาดในหน้าใด โปรดทำอย่างใดอย่างหนึ่งต่อไปนี้ ตามลำดับความนิยม:
+**การแก้บั๊ก/พิมพ์ผิด.** หากพบข้อผิดพลาดในหน้าใด โปรดดำเนินการอย่างใดอย่างหนึ่งต่อไปนี้ ตามลำดับความนิยม:
 
-- แก้ทันทีโดยคลิกไอคอนดินสอที่มุมขวาบนของหน้าใดก็ได้ (เปิด [Prose](https://prose.io/) editor) หรือแบบดั้งเดิมโดย modifying หน้าโดยตรงบน GitHub (มีลิงก์ไปยัง source ที่มุมขวาบนด้วย);
+- แก้ไขได้ทันทีโดยคลิกไอคอนดินสอที่มุมขวาบนของหน้าใดก็ได้ (เปิด [Prose](https://prose.io/) editor) หรือแบบดั้งเดิมโดยแก้ไขหน้าโดยตรงบน GitHub (มีลิงก์ไปยังต้นฉบับที่มุมขวาบนด้วย);
 - สร้าง [issue บน GitHub](https://github.com/algorithmica-org/algorithmica/issues);
 - [บอกฉัน](http://sereja.me/) โดยตรง;
 
-หรือปล่อย comment บนเว็บไซต์อื่นที่มีการอภิปราย — ฉันอ่านส่วนใหญ่ของ [HackerNews](https://news.ycombinator.com/from?site=algorithmica.org), [CodeForces](https://codeforces.com/profile/sslotin) และ [Twitter](https://twitter.com/sergey_slotin) threads ที่ฉันถูก tagged
+หรือปล่อยความคิดเห็นในเว็บไซต์อื่นที่มีการอภิปราย — ฉันอ่านส่วนใหญ่ของ [HackerNews](https://news.ycombinator.com/from?site=algorithmica.org), [CodeForces](https://codeforces.com/profile/sslotin) และ [Twitter](https://twitter.com/sergey_slotin) ที่ฉันถูกกล่าวถึง
 
-**Release date.** หนังสือถูกแบ่งเป็นหลาย parts ที่ฉันวางแผนจะทำให้เสร็จตามลำดับพร้อมช่วงพักยาวระหว่างกัน Part I, Performance Engineering, เสร็จประมาณ 75% ณ มีนาคม 2022 และหวังว่าจะเสร็จมากกว่า 95% ภายในฤดูร้อนนี้
+**วันที่เผยแพร่.** หนังสือถูกแบ่งเป็นหลายส่วน ที่ฉันวางแผนจะทำให้เสร็จตามลำดับพร้อมช่วงพักยาวระหว่างกัน ส่วนที่ 1: การวิศวกรรมสมรรถนะ เสร็จประมาณ 75% ณ เดือนมีนาคม 2022 และหวังว่าจะเสร็จมากกว่า 95% ภายในฤดูร้อนนี้
 
-A "release" สำหรับ open-source book แบบนี้โดยพื้นฐานหมายถึง:
+สำหรับหนังสือ open-source อย่างเล่มนี้ คำว่า "release" โดยพื้นฐานหมายถึง:
 
-- ทำทุก sections ที่จำเป็นให้เสร็จและเติมทุกรายการที่ค้าง,
-- เกือบ freeze table of contents (เว้น case studies),
-- ทำ final round ของ heavy copyediting (หวังว่าจะมีความช่วยเหลือจาก professional editor — ฉันยังไม่เข้าใจวิธีใช้ commas ในภาษาอังกฤษ),
-- วาด illustrations (ฉันยืมจำนวนมากที่แสดงอยู่ปัจจุบัน),
-- ทำ print-optimized PDF และคิดหาวิธีแจกจ่ายที่ดีที่สุด
+- ทำทุกส่วนที่จำเป็นให้เสร็จและเติมทุกรายการที่ค้าง,
+- เกือบ freeze สารบัญ (ยกเว้น case studies),
+- ทำการแก้ไขและตรวจทานอย่างละเอียดรอบสุดท้าย (หวังว่าจะมีความช่วยเหลือจากบรรณาชีพมืออาชีพ — ฉันยังไม่เข้าใจวิธีใช้เครื่องหมายจุลภาคในภาษาอังกฤษ),
+- วาดภาพประกอบ (ฉันยืมจำนวนมากที่แสดงอยู่ปัจจุบัน),
+- ทำ PDF ที่ปรับให้เหมาะกับการพิมพ์ และคิดหาวิธีแจกจ่ายที่ดีที่สุด
 
-หลังจากนั้นฉันจะส่วนใหญ่แก้ errors และ ทำ minor edits ที่สะท้อนการเปลี่ยนแปลงของเทคโนโลยีหรือ algorithm advancements ใหม่เท่านั้น Éditions e-book/printed จะน่าจะ sold บน "pay what you want" basis และในทุกกรณี web version จะ always fully available ออนไลน์
+หลังจากนั้นฉันจะส่วนใหญ่แก้ข้อผิดพลาด และทำเพียงการแก้ไขเล็กน้อยที่สะท้อนการเปลี่ยนแปลงของเทคโนโลยีหรือความก้าวหน้าของอัลกอริทึมใหม่เท่านั้น รุ่น e-book/printed น่าจะวางจำหน่ายบนหลัก "pay what you want" และในทุกกรณี รุ่นเว็บจะมีให้ใช้อย่างเต็มรูปแบบออนไลน์เสมอ
 
-**Pre-ordering / financially supporting the book.** เนื่องจาก citizenship และ place of birth ที่โชคร้ายของฉัน คุณไม่สามารถจ่ายล่วงหน้าได้ — จนกว่าฉันจะหาวิธีที่ทั้ง comply กับ international sanctions ไม่ sponsor [สงคราม](https://en.wikipedia.org/wiki/2022_Russian_invasion_of_Ukraine) และไม่ทำให้ฉันติดคุกเพราะ tax evasion
+**การจองล่วงหน้า / การสนับสนุนทางการเงินสำหรับหนังสือ.** เนื่องจากสัญชาติและสถานที่เกิดที่โชคร้ายของฉัน คุณไม่สามารถชำระเงินล่วงหน้าได้ — จนกว่าฉันจะหาวิธีที่ทั้งสอดคล้องกับมาตรการคว่ำบาตรระหว่างประเทศ ไม่สนับสนุน [สงคราม](https://en.wikipedia.org/wiki/2022_Russian_invasion_of_Ukraine) และจะไม่ทำให้ฉันต้องติดคุกเพราะการหลีกเลี่ยงภาษี
 
-ดังนั้นไม่ต้องกังวล หากคุณต้องการสนับสนุนหนังสือเล่มนี้ เพียงแชร์และช่วยแก้ typos ก็เพียงพอแล้ว
+ดังนั้นไม่ต้องกังวล หากคุณต้องการสนับสนุนหนังสือเล่มนี้ เพียงแชร์และช่วยแก้การพิมพ์ผิดก็เพียงพอแล้ว
 
-**Translations.** เว็บไซต์มี functionality แยกสำหรับสร้างและจัดการ translations — และฉันได้ถูกติดต่อโดยคนดีหลายคนที่ยินดี translate หนังสือเป็น Italian และ Chinese (และฉันจะส่วนตัว translate อย่างน้อยบางส่วนเป็น native Russian ของฉัน)
+**การแปล.** เว็บไซต์มีฟังก์ชันแยกสำหรับสร้างและจัดการการแปล — และฉันได้ถูกติดต่อโดยคนดีหลายคนที่ยินดีแปลหนังสือเป็นภาษาอิตาลีและจีน (และฉันจะแปลบางส่วนด้วยตัวเองเป็นภาษารัสเซีย ซึ่งเป็นภาษาแม่ของฉัน)
 
-อย่างไรก็ตาม เนื่องจากหนังสือยัง evolving อาจไม่ best idea ที่จะเริ่ม translate จนกว่า Part I จะเสร็จ ถึงกระนั้นคุณถูก strongly encouraged ให้ทำ translations ของ articles ใดก็ได้และ publish ใน blogs ของคุณ — เพียงส่งลิงก์มาเพื่อให้เราสามารถ merge กลับเมื่อ centralized translation เริ่ม
+อย่างไรก็ตาม เนื่องจากหนังสือยังมีการเปลี่ยนแปลงอยู่ อาจไม่ใช่ความคิดที่ดีที่สุดที่จะเริ่มแปลจนกว่าส่วนที่ 1 จะเสร็จ ถึงกระนั้นคุณถูกสนับสนุนอย่างยิ่งให้แปลบทความใดก็ได้และเผยแพร่ในบล็อกของคุณ — เพียงส่งลิงก์มาเพื่อให้เราสามารถรวมกลับเมื่อมีการแปลแบบรวมศูนย์เริ่มต้น
 
-**"Translating" the Russian version.** Articles ที่ host ที่ [ru.algorithmica.org/cs/](https://ru.algorithmica.org/cs/) ไม่ใช่เรื่อง advanced performance engineering แต่ส่วนใหญ่ classical computer science algorithms — โดยไม่กล่าวถึงวิธี speed them ขึ้นเหนือ asymptotic complexity ข้อมูลส่วนใหญ่ที่นั่นไม่ unique และมีอยู่แล้วในภาษาอังกฤษที่อื่นบนอินเทอร์เน็ต ตัวอย่างเช่น [cp-algorithms.com](https://cp-algorithms.com/) ที่มีจิตวิญญาณคล้ายกัน
+**"การแปล" เวอร์ชันรัสเซีย.** บทความที่ host ที่ [ru.algorithmica.org/cs/](https://ru.algorithmica.org/cs/) ไม่ใช่เรื่องการวิศวกรรมสมรรถนะขั้นสูง แต่ส่วนใหญ่เป็นอัลกอริทึมวิทยาการคอมพิวเตอร์คลาสสิก — โดยไม่กล่าวถึงวิธีเร่งพวกมันให้เร็วกว่าขีดจำกัด asymptotic complexity ข้อมูลส่วนใหญ่ที่นั่นไม่ unique และมีอยู่แล้วในภาษาอังกฤษที่อื่นบนอินเทอร์เน็ต ตัวอย่างเช่น [cp-algorithms.com](https://cp-algorithms.com/) ที่มีจิตวิญญาณคล้ายกัน
 
-**Teaching performance engineering in colleges.** เป้าหมายหนึ่งของฉันในการเขียนหนังสือเล่มนี้คือเปลี่ยนวิธีที่ computer science — การออกแบบอัลกอริทึมให้แม่นยำ — ถูกสอนในมหาวิทยาลัย ให้ฉัน elaborate ในเรื่องนี้
+**การสอนการวิศวกรรมสมรรถนะในวิทยาลัย.** เป้าหมายหนึ่งของฉันในการเขียนหนังสือเล่มนี้คือเปลี่ยนวิธีที่วิทยาการคอมพิวเตอร์ — การออกแบบอัลกอริทึมให้แม่นยำ — ถูกสอนในวิทยาลัย ให้ฉันอธิบายเพิ่มเติมในเรื่องนี้
 
-มี highly impactful textbooks สองเล่มที่ courses วิทยาการคอมพิวเตอร์ส่วนใหญ่สร้างขึ้น ทั้งสอง undoubtedly outstanding แต่ [หนึ่ง](https://en.wikipedia.org/wiki/The_Art_of_Computer_Programming) อายุ 50 ปี และ [อีกเล่ม](https://en.wikipedia.org/wiki/Introduction_to_Algorithms) อายุ 30 ปี และ [คอมพิวเตอร์เปลี่ยนไปมาก](/hpc/complexity/hardware) นับตั้งแต่นั้น Asymptotic complexity ไม่ใช่ปัจจัยตัดสินเดียวอีกต่อไป ใน modern practical algorithm design คุณเลือกแนวทางที่ใช้ different types of parallelism ในฮาร์ดแวร์ได้ดีกว่าอีกทางหนึ่งที่ theoretically ทำ raw operations น้อยกว่าใน galaxy-scale inputs
+มีตำราสำคัญสองเล่มที่รายวิชาวิทยาการคอมพิวเตอร์ส่วนใหญ่สร้างขึ้น ทั้งสองเป็นตำราที่ยอดเยี่ยมอย่างไม่ต้องสงสัย แต่ [หนึ่ง](https://en.wikipedia.org/wiki/The_Art_of_Computer_Programming) อายุ 50 ปี และ [อีกเล่ม](https://en.wikipedia.org/wiki/Introduction_to_Algorithms) อายุ 30 ปี และ [คอมพิวเตอร์เปลี่ยนไปมาก](/hpc/complexity/hardware) นับตั้งแต่นั้น ความซับซ้อนแบบ asymptotic ไม่ใช่ปัจจัยตัดสินเดียวอีกต่อไป ในการออกแบบอัลกอริทึมเชิงปฏิบัติแบบสมัยใหม่ คุณเลือกแนวทางที่ใช้ความขนานหลายประเภทในฮาร์ดแวร์ได้ดีกว่าอีกทางหนึ่งที่ในทางทฤษฎีทำ raw operations น้อยกว่าในข้อมูลขนาดระดับกาแล็กซี
 
-และยัง computer science curricula ในมหาวิทยาลัยส่วนใหญ่ completely ignore การเปลี่ยนแปลงนี้ แม้จะมี great courses ที่มุ่งแก้ไข — เช่น "[Performance Engineering of Software Systems](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-172-performance-engineering-of-software-systems-fall-2018/) จาก MIT, "[Programming Parallel Computers](https://ppc.cs.aalto.fi/) จาก Aalto University และ non-academic ones บางอย่าง เช่น Denis Bakhvalov's "[Performance Ninja](https://github.com/dendibakh/perf-ninja) — แต่ graduates วิทยาการคอมพิวเตอร์ส่วนใหญ่ยัง treat modern hardware เหมือนมาจากปี 1990s
+อย่างไรก็ตาม หลักสูตรวิทยาการคอมพิวเตอร์ในวิทยาลัยส่วนใหญ่ละเลยการเปลี่ยนแปลงนี้ทั้งหมด แม้จะมีรายวิชาที่ดีซึ่งมุ่งแก้ไข — เช่น "[Performance Engineering of Software Systems](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-172-performance-engineering-of-software-systems-fall-2018/)" จาก MIT, "[Programming Parallel Computers](https://ppc.cs.aalto.fi/)" จาก Aalto University และรายวิชานอกระบบการศึกษาแบบ Denis Bakhvalov's "[Performance Ninja](https://github.com/dendibakh/perf-ninja)" — แต่บัณฑิตวิทยาการคอมพิวเตอร์ส่วนใหญ่ยังมองฮาร์ดแวร์สมัยใหม่เหมือนสิ่งจากยุค 1990s
 
-สิ่งที่ฉันจริง ๆ ต้องการบรรลุคือ performance engineering จะถูกสอนทันทีหลัง introduction to algorithms การเขียน comprehensive textbook แรกของเรื่องนี้เป็นส่วนสำคัญของมัน และนี่คือเหตุผลที่ฉันรีบทำให้เสร็จภายในฤดูร้อน เพื่อให้มหาวิทยาลัยสามารถนำไปใช้ในปีการศึกษา إذاดไป แต่การสร้าง course ใหม่ต้องการมากกว่านั้น: คุณต้อง balanced curriculum, course infrastructure, lecture slides, lab assignments… ดังนั้นสำหรับบางเวลาหลังทำ main book เสร็จ ฉันจะทำงานกับ course materials และ tools สำหรับ *teaching* performance engineering — และฉันตั้งตารอที่จะร่วมงานกับคนอื่นที่ต้องการทำให้มันเป็นจริงเช่นกัน
+สิ่งที่ฉันจริง ๆ ต้องการบรรลุคือการสอนการวิศวกรรมสมรรถนะทันทีหลังจากการแนะนำอัลกอริทึม การเขียนตำราที่ครอบคลุมเล่มแรกของเรื่องนี้เป็นส่วนสำคัญของเรื่องนั้น และนี่คือเหตุผลที่ฉันรีบทำให้เสร็จภายในฤดูร้อน เพื่อให้วิทยาลัยสามารถนำไปใช้ในปีการศึกษาถัดไป แต่การสร้างรายวิชาใหม่ต้องการมากกว่านั้น: คุณต้องมีหลักสูตรที่สมดุล โครงสร้างพื้นฐานของรายวิชา สไลด์บรรยาย และงานปฏิบัติการ… ดังนั้นสำหรับบางเวลาหลังจากทำหนังสือหลักเสร็จ ฉันจะทำงานกับเนื้อหาและเครื่องมือสำหรับ *การสอน* การวิศวกรรมสมรรถนะ — และฉันตั้งตารอที่จะร่วมงานกับคนอื่นที่ต้องการทำให้มันเป็นจริงเช่นกัน
 
-<!--
 
-Back then, you lived on the promise that Moore's law do the rest — and you'd mostly be right — but today we've hit the capacity of what a single CPU core can do.
+### ส่วนที่ 1: การวิศวกรรมสมรรถนะ
 
-The next thing is to create infrastructure, which .
+ส่วนแรกนี้ครอบคลุมพื้นฐานของสถาปัตยกรรมคอมพิวเตอร์และการปรับแต่งอัลกอริทึมแบบ single-threaded
 
-I want it to be a book that CS students read after they've read 
-TAOCP and CLRS.
-
-There are good endeavors, such as,, and also, but these are more of an exception, and are also not deep enough to get people to the edge.
-
-I've created courses from scratch in the past. I've already received, and I'm looking forward to collaborating more. Which is one of the reasons I rush to finish it by summer — so that colleges can pick up on the idea.
-
-Competitive programming is, in my opinion, misguided. They are doing useless things, but they are good at doing wrong things, and the performance engineering community should learn from them.
-
--->
-
-### Part I: Performance Engineering
-
-ส่วนแรกนี้ครอบคลุม basics ของ computer architecture และการ optimization ของ single-threaded algorithms
-
-มัน walk ผ่าน main CPU optimization topics เช่น caching, SIMD และ pipelining พร้อม brief examples ใน C++ ตามด้วย large case studies ที่เราโดยทั่วไปบรรลุ significant speedup เหนือ STL algorithm หรือ data structure บางอย่าง
+ส่วนนี้จะพาผ่านหัวข้อหลักในการปรับแต่ง CPU เช่น caching, SIMD และ pipelining พร้อมตัวอย่างสั้น ๆ ใน C++ ตามด้วย case studies ขนาดใหญ่ที่เราโดยทั่วไปบรรลุ significant speedup เหนือ STL algorithm หรือ data structure บางอย่าง
 
 นี่คือ planned table of contents:
 
@@ -196,54 +180,50 @@ Competitive programming is, in my opinion, misguided. They are doing useless thi
 (12.9. Probabilistic Filters)
 ```
 
-Among cool things ที่เราจะ speed up:
+ในบรรดาสิ่งที่น่าตื่นเต้นที่เราจะเร่งความเร็ว:
 
-- 2x เร็วกว่า GCD (เทียบกับ `std::gcd`)
-- 8-15x เร็วกว่า binary search (เทียบกับ `std::lower_bound`)
-- 5-10x เร็วกว่า segment trees (เทียบกับ Fenwick trees)
-- 5x เร็วกว่า hash tables (เทียบกับ `std::unordered_map`)
-- 2x เร็วกว่า popcount (เทียบกับ repeatedly calling `popcnt`)
-- 35x เร็วกว่า parsing series of integers (เทียบกับ `scanf`)
-- ?x เร็วกว่า sorting (เทียบกับ `std::sort`)
-- 2x เร็วกว่า sum (เทียบกับ `std::accumulate`)
-- 2-3x เร็วกว่า prefix sum (เทียบกับ naive implementation)
-- 10x เร็วกว่า argmin (เทียบกับ naive implementation)
-- 10x เร็วกว่า array searching (เทียบกับ `std::find`)
-- 15x เร็วกว่า search tree (เทียบกับ `std::set`)
-- 100x เร็วกว่า matrix multiplication (เทียบกับ "for-for-for")
-- optimal word-size integer factorization (~0.4ms ต่อ 60-bit integer)
-- optimal Karatsuba Algorithm
-- optimal FFT
+- เร็วกว่า GCD ถึง 2 เท่า (เทียบกับ `std::gcd`)
+- เร็วกว่า binary search ถึง 8-15 เท่า (เทียบกับ `std::lower_bound`)
+- เร็วกว่า segment trees ถึง 5-10 เท่า (เทียบกับ Fenwick trees)
+- เร็วกว่า hash tables ถึง 5 เท่า (เทียบกับ `std::unordered_map`)
+- เร็วกว่า popcount ถึง 2 เท่า (เทียบกับการเรียก `popcnt` ซ้ำ ๆ)
+- เร็วกว่า parsing series of integers ถึง 35 เท่า (เทียบกับ `scanf`)
+- เร็วกว่า sorting ถึง ? เท่า (เทียบกับ `std::sort`)
+- เร็วกว่า sum ถึง 2 เท่า (เทียบกับ `std::accumulate`)
+- เร็วกว่า prefix sum ถึง 2-3 เท่า (เทียบกับ naive implementation)
+- เร็วกว่า argmin ถึง 10 เท่า (เทียบกับ naive implementation)
+- เร็วกว่า array searching ถึง 10 เท่า (เทียบกับ `std::find`)
+- เร็วกว่า search tree ถึง 15 เท่า (เทียบกับ `std::set`)
+- เร็วกว่า matrix multiplication ถึง 100 เท่า (เทียบกับ "for-for-for")
+- การแยกตัวประกอบจำนวนเต็มขนาดคำ (word-size) ที่เหมาะสมที่สุด (~0.4ms ต่อจำนวนเต็ม 60 บิต)
+- อัลกอริทึม Karatsuba ที่เหมาะสมที่สุด
+- FFT ที่เหมาะสมที่สุด
 
-Volume: 450-600 pages  
-Release date: Q3 2022
+ความยาว: 450-600 หน้า
+วันที่เผยแพร่: ไตรมาสที่ 3 ของ 2022
 
-### Part II: Parallel Algorithms
+### ส่วนที่ 2: อัลกอริทึมแบบขนาน
 
-Concurrency, models of parallelism, context switching, green threads, concurrent runtimes, cache coherence, synchronization primitives, OpenMP, reductions, scans, list ranking, graph algorithms, lock-free data structures, heterogeneous computing, CUDA, kernels, warps, blocks, matrix multiplication, sorting
+ความพร้อมกัน, แบบจำลองการทำงานแบบขนาน, การสลับบริบท, กรีนเธรด, รันไทม์แบบ concurrent, cache coherence, primitives สำหรับการซิงโครไนซ์, OpenMP, reductions, scans, list ranking, graph algorithms, lock-free data structures, heterogeneous computing, CUDA, kernels, warps, blocks, การคูณเมทริกซ์ และการจัดเรียง
 
-Volume: 150-200 pages  
-Release date: 2023-2024?
+ความยาว: 150-200 หน้า
+วันที่เผยแพร่: 2023-2024?
 
-### Part III: Distributed Computing
+### ส่วนที่ 3: การประมวลผลแบบกระจาย
 
-<!-- (I might need some help from here on.) -->
+เครือข่าย, การส่งข้อความ, แบบจำลอง actor, อัลกอริทึมที่ถูกจำกัดด้วยการสื่อสาร, primitives แบบกระจาย, all-reduce, MapReduce, การประมวลผลสตรีม, การวางแผน query, การจัดเก็บ, sharding, การบีบอัด, ฐานข้อมูลแบบกระจาย, ความสอดคล้อง, ความน่าเชื่อถือ, การจัดตารางเวลา, workflow engines และการประมวลผลคลาวด์
 
-Metworking, message passing, actor model, communication-constrained algorithms, distributed primitives, all-reduce, MapReduce, stream processing, query planning, storage, sharding, compression, distributed databases, consistency, reliability, scheduling, workflow engines, cloud computing
+วันที่เผยแพร่: ??? (มีโอกาสเสร็จมากกว่าไม่เสร็จ)
 
-Release date: ยังไม่แน่นอน (มีโอกาสเสร็จมากกว่าไม่เสร็จ)
+### ส่วนที่ 4: ซอฟต์แวร์และฮาร์ดแวร์
 
-### Part IV: Software & Hardware
+LLVM IR, การปรับแต่งคอมไพลเลอร์และ back-end, interpreters, JIT-compilation, Cython, JAX, Numba, Julia, OpenCL, DPC++, oneAPI, XLA, (basic) Verilog, FPGAs, ASICs, TPUs และ AI accelerators อื่น ๆ
 
-<!-- (TODO: หาชื่อส่วนที่สื่อถึงขอบเขตระหว่างซอฟต์แวร์กับฮาร์ดแวร์ได้ชัดเจนกว่า) -->
+วันที่เผยแพร่: ??? (มีโอกาสไม่เสร็จมากกว่าเสร็จ)
 
-LLVM IR, compiler optimizations & back-end, interpreters, JIT-compilation, Cython, JAX, Numba, Julia, OpenCL, DPC++, oneAPI, XLA, (basic) Verilog, FPGAs, ASICs, TPUs และ other AI accelerators
+### การขอบคุณ
 
-Release date: ยังไม่แน่นอน (มีโอกาสไม่เสร็จมากกว่าเสร็จ)
-
-### Acknowledgements
-
-หนังสือนี้ largely based บน blog posts, research papers, conference talks และ other work ที่เขียนโดยคนจำนวนมาก:
+หนังสือเล่มนี้ส่วนใหญ่อิงจาก blog posts, research papers, conference talks และผลงานอื่นที่เขียนโดยคนจำนวนมาก:
 
 - [Agner Fog](https://agner.org/optimize/)
 - [Daniel Lemire](https://lemire.me/en/#publications)
@@ -282,11 +262,11 @@ Release date: ยังไม่แน่นอน (มีโอกาสไม�
 - [Z boson](https://stackoverflow.com/users/2542702/z-boson)
 - [Creel](https://www.youtube.com/c/WhatsACreel)
 
-### Disclaimer: Technology Choices
+### ข้อจำกัดความรับผิดชอบ: การเลือกเทคโนโลยี
 
-ตัวอย่างในหนังสือนี้ใช้ C++, GCC, x86-64, CUDA และ Spark แม้ underlying principles ที่ถ่ายทอดจะไม่ specific กับพวกเขา
+ตัวอย่างในหนังสือเล่มนี้ใช้ C++, GCC, x86-64, CUDA และ Spark แม้หลักการพื้นฐานที่ถ่ายทอดจะไม่เฉพาะเจาะจงกับพวกมัน
 
-เพื่อ clear conscience ฉันไม่ happy กับ choices เหล่านี้เลย: technologies เหล่านี้เพียงบังเอิญ widespread และ stable มากที่สุดในขณะนั้น และดังนั้นมีประโยชน์ต่อผู้อ่านมากที่สุด ฉันจะเลือก C / Rust / [Carbon?](https://github.com/carbon-language/carbon-lang), LLVM, arm, OpenCL และ Dask ตามลำดับ อาจมี 2nd edition ที่ tech stack บางส่วนเปลี่ยน
+เพื่อให้รู้สึกสบายใจ ฉันไม่พอใจกับการเลือกเหล่านี้เลย: เทคโนโลยีเหล่านี้เพียงบังเอิญเป็นที่แพร่หลายและ stable มากที่สุดในขณะนั้น และดังนั้นมีประโยชน์ต่อผู้อ่านมากที่สุด ฉันจะเลือก C / Rust / [Carbon?](https://github.com/carbon-language/carbon-lang), LLVM, arm, OpenCL และ Dask ตามลำดับ อาจมีฉบับที่ 2 ที่ tech stack บางส่วนเปลี่ยน
 
 ## ที่มา
 

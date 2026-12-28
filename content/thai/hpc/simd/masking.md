@@ -51,7 +51,7 @@ for (int i = 0; i < N; i += 8) {
 }
 ```
 
-(Minor details เช่น [horizontal summation และ accounting สำหรับ remainder ของ array](../reduction) ถูก omit เพื่อ brevity)
+(Minor details เช่น [horizontal summation และ accounting สำหรับ remainder ของ array](/hpc/simd/reduction) ถูก omit เพื่อ brevity)
 
 นี่คือวิธีที่ predication ส่วนใหญ่ทำใน SIMD แต่ไม่ always most optimal approach เราสามารถใช้ fact ว่าหนึ่งใน blended values เป็น zero และใช้ bitwise `and` กับ mask แทน blending:
 
@@ -318,7 +318,7 @@ int count(int needle) {
 }
 ```
 
-สิ่งนี้ไม่ improve performance ใน architecture นี้เพราะ throughput จริง ๆ ถูก [memory bandwidth] bottlenecked โดย updating `s`: มี dependency บน previous iteration ดังนั้น loop ไม่สามารถ proceed เร็วกว่า one iteration ต่อ CPU cycle เราสามารถใช้ [instruction-level parallelism](../reduction#instruction-level-parallelism) หาก split accumulator เป็นสอง:
+สิ่งนี้ไม่ improve performance ใน architecture นี้เพราะ throughput จริง ๆ ถูก [memory bandwidth] bottlenecked โดย updating `s`: มี dependency บน previous iteration ดังนั้น loop ไม่สามารถ proceed เร็วกว่า one iteration ต่อ CPU cycle เราสามารถใช้ [instruction-level parallelism](/hpc/simd/reduction/#instruction-level-parallelism) หาก split accumulator เป็นสอง:
 
 ```c++
 int count(int needle) {

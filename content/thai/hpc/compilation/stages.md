@@ -14,7 +14,7 @@ weight: 1
 
 ### Interprocedural Optimization
 
-เราใช้ [ขั้นตอน](../stages) สุดท้าย คือ linking เพราะการคอมไพล์โปรแกรมทีละไฟล์แล้วนำไฟล์เหล่านั้นมา link รวมกันทำได้ง่ายและเร็วกว่า — วิธีนี้ช่วยให้คุณทำงานแบบ parallel และแคช intermediate results ได้ด้วย
+เราใช้ [ขั้นตอน](/hpc/compilation/stages) สุดท้าย คือ linking เพราะการคอมไพล์โปรแกรมทีละไฟล์แล้วนำไฟล์เหล่านั้นมา link รวมกันทำได้ง่ายและเร็วกว่า — วิธีนี้ช่วยให้คุณทำงานแบบ parallel และแคช intermediate results ได้ด้วย
 
 ยังช่วยให้สามารถแจกจ่าย code เป็น *libraries* ซึ่งอาจเป็น *static* หรือ *shared* ก็ได้:
 

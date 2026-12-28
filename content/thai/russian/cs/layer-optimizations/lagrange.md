@@ -4,7 +4,7 @@ weight: 4
 prerequisites:
 - .
 ---
-*บทความนี้เป็นส่วนหนึ่งของ [ชุดบทความ](../). แนะนำให้อ่านบทความก่อนหน้าทั้งหมดก่อนเป็นอันดับแรก*
+*บทความนี้เป็นส่วนหนึ่งของ [ชุดบทความ](/russian/cs). แนะนำให้อ่านบทความก่อนหน้าทั้งหมดก่อนเป็นอันดับแรก*
 
 เป็นวิธีการเพิ่มประสิทธิภาพขั้นสุดท้าย โดยได้รับแรงบันดาลใจจาก [วิธีตัวคูณของลากร็องจ์](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D0%BC%D0%BD%D0%BE%D0%B6%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9_%D0%9B%D0%B0%D0%B3%D1%80%D0%B0%D0%BD%D0%B6%D0%B0) ซึ่งในวงการโอลิมปิกวิชาการเรียกว่า “การเพิ่มประสิทธิภาพด้วยแลมบ์ดา”
 
@@ -22,7 +22,7 @@ $$
 g[i] = \lambda + \min_{k < i} \{g[k] + (x_{i-1} - x_k)^2 \}
 $$
 
-เราสามารถคำนวณไดนามิกโปรแกรมมิงแบบนี้ได้ใน $O(n)$: ซึ่งเราได้ทำเช่นนี้มาแล้วในบทความก่อนหน้าเกี่ยวกับ [Convex Hull Trick](../convex-hull-trick).
+เราสามารถคำนวณไดนามิกโปรแกรมมิงแบบนี้ได้ใน $O(n)$: ซึ่งเราได้ทำเช่นนี้มาแล้วในบทความก่อนหน้าเกี่ยวกับ [Convex Hull Trick](/russian/cs/layer-optimizations/convex-hull-trick).
 
 ### แนวคิด
 
@@ -34,7 +34,7 @@ $$
 ดังนั้น โจทย์ข้อนี้จึงแก้ได้ใน $O(n \log n + n \log m)$ หากจัดเรียงจุดสำหรับ CHT ล่วงหน้า แทนที่จะจัดเรียงภายใน Binary Search
 ### การนำไปปฏิบัติ
 ```c++
-pair<ll, int> dp[maxn]; // dp[i] - (ответ, число отрезков)
+pair<ll, int> dp[maxn]; // dp[i] - (คำตอบ, จำนวนส่วนของเส้น)
 
 void init() {
     for (int i = 0; i < maxn; i++) {
@@ -42,9 +42,9 @@ void init() {
     }
 }
 
-pair<ll, int> check(ll x) { // это можно соптимизировать
+pair<ll, int> check(ll x) { // สามารถปรับปรุงฟังก์ชันนี้ได้
     init();
-    dp[0] = make_pair(0ll, 0); // 1-индексация
+    dp[0] = make_pair(0ll, 0); // การจัดทำดัชนีเริ่มที่ 1
     for (int i = 1; i <= n; i++) {
         for (int j = 0; j < i; j++) {
             dp[i] = min(dp[i], {dp[j].first + cost[j + 1][i] + x, dp[j].second + 1});
@@ -54,7 +54,7 @@ pair<ll, int> check(ll x) { // это можно соптимизировать
 }
 
 ll solve() {
-    ll l = -1e14; // границы надо подбирать очень аккуратно!
+    ll l = -1e14; // ต้องเลือกขอบเขตอย่างระมัดระวัง!
     ll r = 1;
     while (l + 1 < r) {
         ll mid = (l + r) / 2;
@@ -65,7 +65,7 @@ ll solve() {
             r = mid;
     }
     pair<ll, int> result = check(l);
-    return result.first - l * return.second; // вычитаем штрафы
+    return result.first - l * result.second; // หักค่าปรับ
 }
 ```
 ผู้เขียนขออภัยในคุณภาพของการนำไปปฏิบัติ และเรียกร้องให้ผู้อ่านเขียนโค้ดขึ้นใหม่และบันทึกการเปลี่ยนแปลงลงใน Git
@@ -94,6 +94,6 @@ $$
 
 เนื่องจาก envelope บนสุดของจุด $(f[i, k], k)$ เป็นฟังก์ชันนูน สำหรับจุดแต่ละจุดจึงต้องมี $\lambda$ ที่รองรับอยู่บน envelope ดังกล่าว และผลที่ตามมาคือ $k^\star = k$ จะมีอยู่เสมออย่างแน่นอน
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/layer-optimizations/lagrange.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/layer-optimizations/lagrange.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/layer-optimizations/lagrange.md

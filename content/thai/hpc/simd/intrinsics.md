@@ -33,7 +33,7 @@ int main() {
 
 ประการที่สองเราต้อง include header file ที่มี subset ของ intrinsics ที่ต้องการ คล้ายกับ `<bits/stdc++.h>` ใน GCC มี header `<x86intrin.h>` ที่มีทั้งหมด ดังนั้นเราจะใช้มัน
 
-และสุดท้ายเราต้อง [tell the compiler](/hpc/compilation/flags) ว่า target CPU รองรับ extensions เหล่านี้จริง ๆ สิ่งนี้ทำได้หรือกับ `#pragma GCC target(...)` [เช่นก่อนหน้า](../) หรือกับ flag `-march=...` ใน compiler options หากคอมไพล์และรันโค้ดบนเครื่องเดียวกัน คุณตั้ง `-march=native` เพื่อ auto-detect microarchitecture
+และสุดท้ายเราต้อง [tell the compiler](/hpc/compilation/flags) ว่า target CPU รองรับ extensions เหล่านี้จริง ๆ สิ่งนี้ทำได้หรือกับ `#pragma GCC target(...)` [เช่นก่อนหน้า](/hpc) หรือกับ flag `-march=...` ใน compiler options หากคอมไพล์และรันโค้ดบนเครื่องเดียวกัน คุณตั้ง `-march=native` เพื่อ auto-detect microarchitecture
 
 ใน code examples ทั้งหมดถัดไป สมมติว่าเริ่มด้วยบรรทัดเหล่านี้:
 
@@ -121,7 +121,7 @@ Very helpful reference สำหรับ x86 SIMD intrinsics คือ [Intel I
 
 Intel reference มีประโยชน์เมื่อรู้ว่า instruction เฉพาะมีอยู่และเพียงต้องการดู name หรือ performance info เมื่อไม่รู้ว่ามีหรือไม่ [cheat sheet](https://db.in.tum.de/~finis/x86%20intrinsics%20cheat%20sheet%20v1.0.pdf) อาจทำงานได้ดีกว่า
 
-**Instruction selection.** สังเกตว่าคอมไพเลอร์ไม่ necessarily pick exact instruction ที่คุณระบุ คล้าย scalar `c = a + b` ที่เร [discussed before](/hpc/analyzing-performance/assembly) ยังมี fused vector addition instruction ดังนั้นแทนใช้ 2+1+1=4 instructions ต่อ loop cycle คอมไพเลอร์ [rewrites the code above](https://godbolt.org/z/dMz8E5Ye8) ด้วย blocks ของ 3 instructions แบบนี้:
+**Instruction selection.** สังเกตว่าคอมไพเลอร์ไม่ necessarily pick exact instruction ที่คุณระบุ คล้าย scalar `c = a + b` ที่เร [discussed before](/hpc/architecture/assembly) ยังมี fused vector addition instruction ดังนั้นแทนใช้ 2+1+1=4 instructions ต่อ loop cycle คอมไพเลอร์ [rewrites the code above](https://godbolt.org/z/dMz8E5Ye8) ด้วย blocks ของ 3 instructions แบบนี้:
 
 ```nasm
 vmovapd ymm1, YMMWORD PTR a[rax]
@@ -131,7 +131,7 @@ vmovapd YMMWORD PTR c[rax], ymm0
 
 บางครั้ง แม้ค่อนข้าง rare, compiler interference ทำให้ things แย่ลง ดังนั้น always good idea ที่จะ [check the assembly](/hpc/compilation/stages) และ look ใกล้คำ emitted vector instructions (โดยทั่วไปขึ้นต้นด้วย "v")
 
-นอกจากนี้บาง intrinsics ไม่ map ไป single instruction แต่ short sequence ของพวกเขาเป็น convenient shortcut: [broadcasts and extracts](/hpc/simd/moving#register-aliasing) เป็น notable example
+นอกจากนี้บาง intrinsics ไม่ map ไป single instruction แต่ short sequence ของพวกเขาเป็น convenient shortcut: [broadcasts and extracts](/hpc/simd/moving/#register-aliasing) เป็น notable example
 
 <!--
 

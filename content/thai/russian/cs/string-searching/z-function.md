@@ -83,6 +83,6 @@ vector<int> z_function(string s) {
 
 **แบบฝึกหัด 2.** ให้ อาร์เรย์ของฟังก์ชัน z มา โดยไม่ได้ให้สตริงต้นฉบับมา จงคำนวณฟังก์ชัน prefix ของสตริงนั้นภายใน $O(n)$
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/string-searching/z-function.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/string-searching/z-function.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/string-searching/z-function.md

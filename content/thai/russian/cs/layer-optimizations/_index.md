@@ -39,6 +39,6 @@ for (int i = 1; i <= n; i++)
 
 ในบทนี้ เราจะพิจารณา 4 วิธีการที่เชื่อมโยงกันเพื่อปรับปรุงประสิทธิภาพของอัลกอริทึม นอกเหนือจากการนำไปใช้โดยตรงกับปัญหานี้แล้ว ยังสามารถนำไปใช้กับการวางแผนแบบไดนามิกในกรณีอื่น ๆ ได้อีกด้วย
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/layer-optimizations/_index.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/layer-optimizations/_index.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/layer-optimizations/_index.md

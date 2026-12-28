@@ -8,7 +8,7 @@ draft: true
 
 ![](../img/linked.png)
 
-สามารถใช้รายการเชื่อมโยงเพื่อสร้างโครงสร้างข้อมูลอื่น ๆ ได้ เช่น [สแตก](stack) และ [คิว](queue)
+สามารถใช้รายการเชื่อมโยงเพื่อสร้างโครงสร้างข้อมูลอื่น ๆ ได้ เช่น [สแตก](/russian/cs/basic-structures/stack) และ [คิว](/russian/cs/basic-structures/queue)
 
 ## การนำไปใช้
 

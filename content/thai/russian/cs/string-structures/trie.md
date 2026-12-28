@@ -104,6 +104,6 @@ bool erase(string &s) {
 
 ดังนั้น เมื่อตอบคำถามประเภทที่สาม เราจึงสามารถค่อย ๆ ลดระดับลงใน trie แบบกรีดี โดยในแต่ละครั้งพยายามไปยังสาขาที่บิต $i$ ไม่เท่ากับ $x_i$.
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/string-structures/trie.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/string-structures/trie.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/string-structures/trie.md

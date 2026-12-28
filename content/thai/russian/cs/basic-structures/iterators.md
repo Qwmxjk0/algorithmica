@@ -71,7 +71,7 @@ for (int x : c)
 
 ### อัลกอริทึมจาก STL
 
-ตัวอย่างเช่น อิตเทอเรเตอร์ของ `std::vector` อยู่ใน `random_access_iterator` และหากเรียกฟังก์ชัน `lower_bound` จาก standard library ฟังก์ชันจะดำเนินการ [ค้นหาด้วยการแบ่งครึ่ง](/cs/interactive/ไบนารี-search/) บนองค์ประกอบต่าง ๆ (โดยสมมติว่าองค์ประกอบเหล่านั้นเรียงลำดับแบบไม่เรียงจากมากไปน้อย หรือ non-decreasing):
+ตัวอย่างเช่น อิตเทอเรเตอร์ของ `std::vector` อยู่ใน `random_access_iterator` และหากเรียกฟังก์ชัน `lower_bound` จาก standard library ฟังก์ชันจะดำเนินการ [ค้นหาด้วยการแบ่งครึ่ง](https://github.com/algorithmica-org/algorithmica/search?q=%2Fcs%2Finteractive%2F%E0%B9%84%E0%B8%9A%E0%B8%99%E0%B8%B2%E0%B8%A3%E0%B8%B5-search%2F) บนองค์ประกอบต่าง ๆ (โดยสมมติว่าองค์ประกอบเหล่านั้นเรียงลำดับแบบไม่เรียงจากมากไปน้อย หรือ non-decreasing):
 
 ```cpp
 vector<int> a = {1, 2, 3, 5, 8, 13};
@@ -93,7 +93,7 @@ array<int, 3> a = {4, 2, 1, 3};
 cout << *min_element(a.begin(), a.end()) << endl;
 ```
 
-<!-- สามารถอ่านรายละเอียดเพิ่มเติมเกี่ยวกับอัลกอริทึมต่าง ๆ ที่มีประโยชน์ของ STL ได้ใน [บทนำเกี่ยวกับ C++](../../programming/cpp). -->
+<!-- สามารถอ่านรายละเอียดเพิ่มเติมเกี่ยวกับอัลกอริทึมต่าง ๆ ที่มีประโยชน์ของ STL ได้ใน [บทนำเกี่ยวกับ C++](/russian/cs/programming/cpp). -->
 
 ---
 

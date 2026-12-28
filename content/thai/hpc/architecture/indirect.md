@@ -100,7 +100,7 @@ catdog->speak();
 
 มีหลายวิธีในการนำพฤติกรรมนี้ไปใช้งาน แต่ C++ ใช้ *virtual method table* ในการทำเช่นนั้น
 
-สำหรับ implementation แบบ concrete ของ `Animal` ทั้งหมด คอมไพเลอร์จะเพิ่ม padding ให้เม็ททอดทั้งหมด (นั่นคือ sequence ของคำสั่ง) เพื่อให้มีความยาวเท่ากันพอดีสำหรับทุกคลาส (โดยแทรก [filler instructions](../layout) หลัง `ret`) แล้วเขียนเรียงกันไปตามลำดับใน instruction memory จากนั้นจะเพิ่มฟิลด์ *run-time type information* ให้กับโครงสร้าง (นั่นคือเพิ่มให้กับทุก instance ของมัน) ซึ่งในทางปฏิบัติคือ offset ใน memory region ที่ชี้ไปยัง implementation ที่ถูกต้องของเม็ททอดเสมือนของคลาส
+สำหรับ implementation แบบ concrete ของ `Animal` ทั้งหมด คอมไพเลอร์จะเพิ่ม padding ให้เม็ททอดทั้งหมด (นั่นคือ sequence ของคำสั่ง) เพื่อให้มีความยาวเท่ากันพอดีสำหรับทุกคลาส (โดยแทรก [filler instructions](/hpc/architecture/layout) หลัง `ret`) แล้วเขียนเรียงกันไปตามลำดับใน instruction memory จากนั้นจะเพิ่มฟิลด์ *run-time type information* ให้กับโครงสร้าง (นั่นคือเพิ่มให้กับทุก instance ของมัน) ซึ่งในทางปฏิบัติคือ offset ใน memory region ที่ชี้ไปยัง implementation ที่ถูกต้องของเม็ททอดเสมือนของคลาส
 
 ด้วยการเรียก virtual method ช่อง offset field จะถูกดึงจาก instance ของโครงสร้าง จากนั้นจึงมีการเรียกฟังก์ชันแบบปกติด้วยค่านั้น โดยอาศัยข้อเท็จจริงที่ว่า methods และฟิลด์อื่นๆ ของคลาสที่สืบทอดทุกคลาสมี offset เดียวกันอย่างแน่นอน.
 

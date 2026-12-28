@@ -5,7 +5,7 @@ prerequisites:
   - .
 published: true
 ---
-*บทความนี้เป็นส่วนหนึ่งของ [ชุดบทความ](../). ควรอ่านบทความก่อนหน้านี้ทั้งหมดก่อนเป็นอันดับแรก*
+*บทความนี้เป็นส่วนหนึ่งของ [ชุดบทความ](/russian/cs). ควรอ่านบทความก่อนหน้านี้ทั้งหมดก่อนเป็นอันดับแรก*
 
 พิจารณาสูตรสำหรับคำนวณพลวัตจากคำตอบที่คำนวณไว้แล้ว:
 
@@ -56,6 +56,6 @@ for (int k = 1; k <= m; k++)
 เนื่องจากช่วง $[l, r]$ ลดลงเหลือประมาณครึ่งหนึ่งในการเรียกแต่ละครั้ง ความลึกของการเรียกซ้ำจึงเป็น $O(\log n)$ เพราะช่วงการค้นหาสำหรับทุกองค์ประกอบในระดับเดียวกันทับซ้อนกันได้เฉพาะบริเวณขอบเขตเท่านั้น ดังนั้น โดยรวมแล้ว การค้นหาในแต่ละระดับจะตรวจสอบดัชนีที่แตกต่างกัน $O(n)$ รายการ ตามลำดับ การคำนวณใหม่ทั้งระดับจะใช้ $O(n \log n)$ การดำเนินการ แทน $O(n^2)$ ในวิธีแก้แบบพื้นฐาน
 ดังนั้น เราจึงปรับปรุงความซับซ้อนเชิงอสมมตรได้ถึง $O(n \cdot m \cdot \log n)$.
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/layer-optimizations/divide-and-conquer.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/layer-optimizations/divide-and-conquer.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/layer-optimizations/divide-and-conquer.md

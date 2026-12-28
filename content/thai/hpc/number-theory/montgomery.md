@@ -4,7 +4,7 @@ weight: 4
 published: true
 ---
 
-ไม่แปลกใจที่ส่วนใหญ่ของการคำนวณใน [modular arithmetic](../number-theory/modular) มักใช้ไปกับการคำนวณ modulo operation ซึ่งช้าเท่ากับ [general integer division](/hpc/arithmetic/division/) และมักใช้เวลา 15–20 cycles ขึ้นกับขนาดของ operand
+ไม่แปลกใจที่ส่วนใหญ่ของการคำนวณใน [modular arithmetic](/hpc/number-theory/modular) มักใช้ไปกับการคำนวณ modulo operation ซึ่งช้าเท่ากับ [general integer division](/hpc/arithmetic/division) และมักใช้เวลา 15–20 cycles ขึ้นกับขนาดของ operand
 
 วิธีที่ดีที่สุดในการจัดการเรื่องรบกวนนี้คือหลีกเลี่ยง modulo operation altogether โดยเลื่อนหรือแทนที่ด้วย [predication](/hpc/pipelining/branchless) ซึ่งทำได้ เช่น เมื่อคำนวณ modular sums:
 
@@ -37,7 +37,7 @@ int faster_sum(int *a, int n) {
 }
 ```
 
-อย่างไรก็ตาม บางครั้งมีเพียง chain ของ modular multiplications และไม่มีทางดีที่จะหลีกเลี่ยงการคำนวณ remainder ของการหาร นอกจาก [integer division tricks](../arithmetic/division/) ที่ต้องการ constant modulo และ precomputation บางอย่าง
+อย่างไรก็ตาม บางครั้งมีเพียง chain ของ modular multiplications และไม่มีทางดีที่จะหลีกเลี่ยงการคำนวณ remainder ของการหาร นอกจาก [integer division tricks](/hpc/arithmetic/division) ที่ต้องการ constant modulo และ precomputation บางอย่าง
 
 แต่มีอีกเทคนิคหนึ่งที่ออกแบบมาเฉพาะสำหรับ modular arithmetic เรียกว่า *Montgomery multiplication*
 
@@ -91,7 +91,7 @@ $$
 r \cdot r^{-1} + n \cdot n^\prime = 1
 $$
 
-และทั้ง $r^{-1}$ และ $n^\prime$ สามารถคำนวณได้ เช่น ด้วย [extended Euclidean algorithm](../number-theory/euclid-extended)
+และทั้ง $r^{-1}$ และ $n^\prime$ สามารถคำนวณได้ เช่น ด้วย [extended Euclidean algorithm](/hpc/number-theory/euclid-extended)
 
 ใช้ identity นี้ เราสามารถเขียน $r \cdot r^{-1}$ เป็น $(1 - n \cdot n^\prime)$ และเขียน $x \cdot r^{-1}$ เป็น
 
@@ -164,7 +164,7 @@ $$
 m = x \cdot n^\prime \cdot n \equiv x \pmod r
 $$
 
-แต่ทำไมเราถึงเลือกทำสอง right-shifts แทนหนึ่ง? สิ่งนี้มีประโยชน์เพราะสำหรับ `((u64) q * n) >> 32` เราต้องทำ 32-by-32 multiplication และ take upper 32 bits ของผลลัพธ์ (ซึ่ง x86 `mul` instruction [เขียนอยู่แล้ว](../arithmetic/integer/#128-bit-integers) ใน register แยกต่างหาก จึงไม่เสียค่าใช้จ่าย) และ right-shift อีกตัว `x >> 32` ไม่อยู่บน critical path
+แต่ทำไมเราถึงเลือกทำสอง right-shifts แทนหนึ่ง? สิ่งนี้มีประโยชน์เพราะสำหรับ `((u64) q * n) >> 32` เราต้องทำ 32-by-32 multiplication และ take upper 32 bits ของผลลัพธ์ (ซึ่ง x86 `mul` instruction [เขียนอยู่แล้ว](/hpc/arithmetic/integer/#128-bit-integers) ใน register แยกต่างหาก จึงไม่เสียค่าใช้จ่าย) และ right-shift อีกตัว `x >> 32` ไม่อยู่บน critical path
 
 ```c++
 u32 reduce(u64 x) {
@@ -174,7 +174,7 @@ u32 reduce(u64 x) {
 }
 ```
 
-ข้อได้เปรียบหลักอย่างหนึ่งของ Montgomery multiplication เหนือวิธี modular reduction อื่น ๆ คือไม่ต้องการ data types ที่ใหญ่มาก: ต้องการเพียง $r \times r$ multiplication ที่ดึง lower และ higher $r$ bits ของผลลัพธ์ ซึ่ง [มี support พิเศษ](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/) บนฮาร์ดแวร์ส่วนใหญ่ ทำให้ easily generalizable ไปยัง [SIMD](../simd/) และ data types ใหญ่ขึ้น:
+ข้อได้เปรียบหลักอย่างหนึ่งของ Montgomery multiplication เหนือวิธี modular reduction อื่น ๆ คือไม่ต้องการ data types ที่ใหญ่มาก: ต้องการเพียง $r \times r$ multiplication ที่ดึง lower และ higher $r$ bits ของผลลัพธ์ ซึ่ง [มี support พิเศษ](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/) บนฮาร์ดแวร์ส่วนใหญ่ ทำให้ easily generalizable ไปยัง [SIMD](/hpc/simd) และ data types ใหญ่ขึ้น:
 
 ```c++
 typedef __uint128_t u128;
@@ -221,9 +221,9 @@ a \cdot x \cdot (2 - a \cdot x)
 \end{aligned}
 $$
 
-เราสามารถเริ่มกับ $x = 1$ เป็น inverse ของ $a$ modulo $2^1$ และใช้ identity นี้ chínhข $\log_2 r$ ครั้ง แต่ละครั้งเพิ่มจำนวนบิตใน inverse เป็นสองเท่า — คล้าย [วิธีของนิวตัน](../arithmetic/newton/)
+เราสามารถเริ่มกับ $x = 1$ เป็น inverse ของ $a$ modulo $2^1$ และใช้ identity นี้ chínhข $\log_2 r$ ครั้ง แต่ละครั้งเพิ่มจำนวนบิตใน inverse เป็นสองเท่า — คล้าย [วิธีของนิวตัน](/hpc/arithmetic/newton)
 
-**การ transform** number เข้าสู่ Montgomery space ทำได้โดยคูณด้วย $r$ และ compute modulo [แบบปกติ](../arithmetic/division/) แต่เรายังใช้ความสัมพันธ์นี้ได้:
+**การ transform** number เข้าสู่ Montgomery space ทำได้โดยคูณด้วย $r$ และ compute modulo [แบบปกติ](/hpc/arithmetic/division) แต่เรายังใช้ความสัมพันธ์นี้ได้:
 
 $$
 \bar{x} = x \cdot r \bmod n = x * r^2
@@ -264,7 +264,7 @@ struct Montgomery {
 };
 ```
 
-เพื่อทดสอบประสิทธิภาพ เราสามารถเสียบ Montgomery multiplication เข้ากับ [binary exponentiation](../number-theory/exponentiation/):
+เพื่อทดสอบประสิทธิภาพ เราสามารถเสียบ Montgomery multiplication เข้ากับ [binary exponentiation](/hpc/number-theory/exponentiation):
 
 ```c++
 constexpr Montgomery space(M);

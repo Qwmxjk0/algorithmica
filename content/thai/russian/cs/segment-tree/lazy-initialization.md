@@ -17,7 +17,7 @@ $$
 
 ปัญหาเดียวคือขั้นตอนการสร้างโครงสร้าง ซึ่งใช้เวลาและหน่วยความจำเป็นเส้นตรงตาม $n$
 
-แก้ไขได้โดยไม่ต้องสร้างโหนดทั้งหมดของต้นไม้ตั้งแต่เริ่มต้น เริ่มจากสร้างเฉพาะโหนดรากเท่านั้น แล้วค่อยสร้างโหนดอื่น ๆ ระหว่างการทำงาน เมื่อจำเป็นต้องเขียนค่าที่แตกต่างจากค่าเริ่มต้นลงไปในโหนดนั้น เช่นเดียวกับ [lazy propagation](../lazy-propagation):
+แก้ไขได้โดยไม่ต้องสร้างโหนดทั้งหมดของต้นไม้ตั้งแต่เริ่มต้น เริ่มจากสร้างเฉพาะโหนดรากเท่านั้น แล้วค่อยสร้างโหนดอื่น ๆ ระหว่างการทำงาน เมื่อจำเป็นต้องเขียนค่าที่แตกต่างจากค่าเริ่มต้นลงไปในโหนดนั้น เช่นเดียวกับ [lazy propagation](/russian/cs/segment-tree/lazy-propagation):
 ```cpp
 struct Segtree {
     int lb, rb;
@@ -78,6 +78,6 @@ vector<int> compress(vector<int> a) {
 ```
 ในกรณีส่วนใหญ่ การใช้วิธีสร้างแบบไดนามิกก็เหมือนกับการยิงปืนใหญ่ใส่นกกระจอก ลองใช้วิธีที่ง่ายกว่าก่อน บางทีทุกอย่างอาจใส่ลงใน `set` ได้ทั้งหมด
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/segment-tree/lazy-initialization.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/segment-tree/lazy-initialization.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/segment-tree/lazy-initialization.md

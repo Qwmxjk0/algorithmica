@@ -4,7 +4,7 @@ weight: 3
 published: true
 ---
 
-ตามที่เราสร้างใน [section ก่อนหน้า](../branching) branches ที่ CPU ไม่สามารถ predict ได้ effectively มีราคาแพงเพราะอาจทำให้ long pipeline stall เพื่อ fetch new instructions หลัง branch mispredict ใน section นี้เราจะกล่าวถึงวิธีการกำจัด branches ตั้งแต่แรก
+ตามที่เราสร้างใน [section ก่อนหน้า](/hpc/pipelining/branching) branches ที่ CPU ไม่สามารถ predict ได้ effectively มีราคาแพงเพราะอาจทำให้ long pipeline stall เพื่อ fetch new instructions หลัง branch mispredict ใน section นี้เราจะกล่าวถึงวิธีการกำจัด branches ตั้งแต่แรก
 
 ### Predication
 
@@ -99,10 +99,12 @@ Using predication eliminates [a control hazard](/hpc/pipelining/hazards) แต�
 
 ใน example ของเรา branchy code ชนะเมื่อ branch สามารถ predict ด้วย probability มากกว่าประมาณ 75%
 
+![](../img/branchy-vs-branchless.svg)
+
 75% threshold นี้ commonly used โดย compilers เป็น heuristic สำหรับ determining ว่าจะใช้ `cmov` หรือไม่ โชคร้าย probability นี้มัก unknown ที่ compile time ดังนั้นต้องให้ในหลายวิธี:
 
-- เราสามารถใช้ [profile-guided optimization](/hpc/compilation/situational/#profile-guided-optimization) ซึ่งจะ decide เองว่าจะใช้ predication หรือไม่
-- เราสามารถใช้ [likeliness attributes](/hpc/pipelining/branching#hinting-likeliness-of-branches) และ [compiler-specific intrinsics](/hpc/compilation/situational) เพื่อ hint likeliness ของ branches: `__builtin_expect_with_probability` ใน GCC และ `__builtin_unpredictable` ใน Clang
+- เราสามารถใช้ [profile-guided optimization](/hpc/compilation/situational/#การเพมประสทธภาพโดยอาศยขอมลโพรไฟล) ซึ่งจะ decide เองว่าจะใช้ predication หรือไม่
+- เราสามารถใช้ [likeliness attributes](/hpc/pipelining/branching/#hinting-likeliness-of-branches) และ [compiler-specific intrinsics](/hpc/compilation/situational) เพื่อ hint likeliness ของ branches: `__builtin_expect_with_probability` ใน GCC และ `__builtin_unpredictable` ใน Clang
 - เราสามารถ rewrite branchy code ด้วย ternary operator หรือ various arithmetic tricks ซึ่ง acts เป็น sort ของ implicit contract ระหว่าง programmers และ compilers: หาก programmer เขียนโค้ดแบบนี้ แสดงว่ามันน่าจะหมายถึง branchless
 
 The "right way" คือใช้ branching hints แต่โชคร้าย support สำหรับพวกเขาขาดอยู่ ตอนนี้ [these hints seem to be lost](https://bugs.llvm.org/show_bug.cgi?id=40027) โดยเวลาที่ compiler back-end ตัดสินใจว่า `cmov` มีประโยชน์กว่า มี [some progress](https://discourse.llvm.org/t/rfc-cmov-vs-branch-optimization/6040) Towards making มัน possible แต่ปัจจุบันไม่มี good way ของ forcing compiler เพื่อ generate branch-free code ดังนั้นบางครั้ง best hope คือเพียงเขียน small snippet ใน assembly
@@ -233,16 +235,12 @@ Compiler มักสามารถ vectorize any loop ที่ไม่มี
 
 **Binary exponentiation.** However, when it is constant
 
-When we can iterate in small batches, [autovectorization](/hpc/simd/autovectorization) speeds it up 13x.
+When we can iterate in small batches, [autovectorization](/hpc/simd/auto-vectorization) speeds it up 13x.
 
 -->
 
 ## ที่มา
 
 บทความต้นฉบับภาษาอังกฤษ: [Branchless Programming](https://en.algorithmica.org/hpc/pipelining/branchless) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/branchy-vs-branchless.svg)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/pipelining/branchless.md

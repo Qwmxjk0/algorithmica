@@ -15,6 +15,8 @@ Early operating systems ให้ freedom ทุก process ที่จะ read
 
 Virtual memory ให้ impression แต่ละ process ว่าควบคุม contiguous region ของ memory อย่างเต็มที่ ซึ่งในความเป็นจริงอาจ mapped ไป multiple smaller blocks ของ physical memory — ซึ่งรวมทั้ง main memory (RAM) และ external memory (HDD, SSD)
 
+![](../img/virtual-memory.jpg)
+
 เพื่อให้บรรลุสิ่งนี้ memory address space แบ่งเป็น *pages* (typically 4KB ใน size) ซึ่งเป็น base units ของ memory ที่ programs สามารถ request จาก operating system memory system maintains special hardware data structure เรียกว่า *page table* ซึ่ง contain mappings ของ virtual page addresses ไป physical ones เมื่อ process access data โดยใช้ virtual memory address memory system คำนวณ page number ของมัน (โดย right-shifting มันด้วย $12$ หาก $4096=2^{12}$ เป็น page size) looks up ใน page table ว่า physical address เป็นอะไร และ forwards read หรือ write request ไปที่ data ถูกเก็บจริง
 
 เนื่องจาก address translation ต้อง done สำหรับทุก memory request และจำนวน memory pages เองอาจมาก (เช่น 16G RAM / 4K page size = 4M pages) address translation จึง poses difficult problem ในตัวเอง วิธีหนึ่ง speed up มันคือใช้ special cache สำหรับ page table เองเรียกว่า *translation lookaside buffer* (TLB) และอีกวิธีคือ [increase the page size](/hpc/cpu-cache/paging) เพื่อทำให้ total number ของ memory pages น้อยลงแลกกับ reduced granularity
@@ -41,7 +43,3 @@ integration ที่ seamless นี้ของ main และ external memory
 
 ## ที่มาและใบอนุญาต
 แปลจากบทความภาษาอังกฤษ “Virtual Memory” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/virtual.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/virtual-memory.jpg)

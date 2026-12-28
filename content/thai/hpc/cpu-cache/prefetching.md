@@ -3,7 +3,7 @@ title: การดึงข้อมูลล่วงหน้า
 weight: 6
 ---
 
-เมื่อใช้ประโยชน์จาก [free concurrency](../mlp) ที่มีในฮาร์ดแวร์หน่วยความจำ อาจเป็นประโยชน์ที่จะ *prefetch* ข้อมูลที่มีแนวโน้มว่าจะถูกเข้าถึงต่อไป หากสามารถทำนายตำแหน่งของข้อมูลได้ การทำเช่นนี้ทำได้ง่ายเมื่อไม่มี [data or control hazards](/hpc/pipelining/hazards) ในไปป์ไลน์ และ CPU สามารถทำงานนำหน้ากระแสคำสั่ง พร้อมดำเนินการ memory operations นอกลำดับได้
+เมื่อใช้ประโยชน์จาก [free concurrency](/hpc/cpu-cache/mlp) ที่มีในฮาร์ดแวร์หน่วยความจำ อาจเป็นประโยชน์ที่จะ *prefetch* ข้อมูลที่มีแนวโน้มว่าจะถูกเข้าถึงต่อไป หากสามารถทำนายตำแหน่งของข้อมูลได้ การทำเช่นนี้ทำได้ง่ายเมื่อไม่มี [data or control hazards](/hpc/pipelining/hazards) ในไปป์ไลน์ และ CPU สามารถทำงานนำหน้ากระแสคำสั่ง พร้อมดำเนินการ memory operations นอกลำดับได้
 
 แต่บางครั้งตำแหน่งหน่วยความจำก็ไม่อยู่ในกระแสคำสั่ง อย่างไรก็ตาม ยังสามารถทำนายตำแหน่งเหล่านั้นได้ด้วยความน่าจะเป็นสูง ในกรณีเช่นนี้ สามารถ prefetch ข้อมูลได้ด้วยวิธีอื่น:
 
@@ -14,7 +14,7 @@ weight: 6
 
 ### Hardware Prefetching
 
-เรามาแก้ไข [pointer chasing](../latency) benchmark เพื่อแสดงผลของ hardware prefetching ตอนนี้ เรา generate permutation ในลักษณะที่ทำให้ CPU request consecutive cache lines เมื่อ iterate ไปตาม permutation แต่ยังคงเข้าถึง elements ภายใน cache line ตามลำดับสุ่ม:
+เรามาแก้ไข [pointer chasing](/hpc/cpu-cache/latency) benchmark เพื่อแสดงผลของ hardware prefetching ตอนนี้ เรา generate permutation ในลักษณะที่ทำให้ CPU request consecutive cache lines เมื่อ iterate ไปตาม permutation แต่ยังคงเข้าถึง elements ภายใน cache line ตามลำดับสุ่ม:
 
 ```cpp
 int p[15], q[N];
@@ -68,6 +68,8 @@ for (int t = 0; t < K; t++) {
 
 การคำนวณที่อยู่ถัดไปมี overhead อยู่บ้าง แต่กับอาร์เรย์ที่มีขนาดใหญ่เพียงพอ จะเร็วกว่าเกือบสองเท่า:
 
+![](../img/sw-prefetch.svg)
+
 น่าสนใจที่เราสามารถดึงข้อมูลล่วงหน้ามากกว่าหนึ่งองค์ประกอบ โดยใช้ประโยชน์จากรูปแบบนี้ในฟังก์ชัน LCG:
 
 $$
@@ -85,7 +87,11 @@ $$
 __builtin_prefetch(&q[((1 << D) * k + (1 << D) - 1) % n]);
 ```
 
-หากเรา execute คำขอนี้ในทุก iteration เราจะ prefetch `D` elements ล่วงหน้าโดยเฉลี่ยพร้อมกัน และเพิ่ม throughput ขึ้น `D` เท่า เมื่อไม่นับปัญหาบางประการ เช่น integer overflow เมื่อ `D` มีค่ามากเกินไป เราสามารถทำให้ average latency ใกล้เคียงกับต้นทุนในการคำนวณ index ถัดไปได้มากเท่าที่ต้องการ (ซึ่งในกรณีนี้ถูกกำหนดโดย [modulo operation](/hpc/arithmetic/division))
+หากเรา execute คำขอนี้ในทุก iteration เราจะ prefetch `D` elements ล่วงหน้าโดยเฉลี่ยพร้อมกัน และเพิ่ม throughput ขึ้น `D` เท่า:
+
+![](../img/sw-prefetch-others.svg)
+
+เมื่อไม่นับปัญหาบางประการ เช่น integer overflow เมื่อ `D` มีค่ามากเกินไป เราสามารถทำให้ average latency ใกล้เคียงกับต้นทุนในการคำนวณ index ถัดไปได้มากเท่าที่ต้องการ (ซึ่งในกรณีนี้ถูกกำหนดโดย [modulo operation](/hpc/arithmetic/division))
 
 <!--
 ในเกณฑ์วัดแบนด์วิดท์ เราวนรอบอาร์เรย์และดึงค่าของแต่ละองค์ประกอบ แม้ว่าการอ่านหน่วยความจำแต่ละครั้งในกรณีนี้จะไม่ต่างจากการดึงข้อมูลใน pointer chasing เมื่อพิจารณาแยกกัน แต่จะทำงานได้เร็วกว่าเพราะสามารถทำงานเหลื่อมกันได้: และในความเป็นจริง CPU จะส่งคำขออ่านข้อมูลล่วงหน้าโดยไม่รอให้คำขอก่อนหน้าเสร็จ เพื่อให้ผลลัพธ์ออกมาพร้อมกับเวลาที่ CPU ต้องการพอดี
@@ -112,9 +118,3 @@ else
 ## ที่มาของเนื้อหา
 
 ที่มาของเนื้อหา: บทความต้นฉบับภาษาอังกฤษ [Prefetching](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/cpu-cache/prefetching.md) — Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/sw-prefetch.svg)
-
-![](../img/sw-prefetch-others.svg)

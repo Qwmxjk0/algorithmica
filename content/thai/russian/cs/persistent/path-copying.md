@@ -86,6 +86,6 @@ void pop(int v) {
 
 การใช้สแตกแบบคงอยู่ทำให้สามารถสร้างคิวแบบคงอยู่ได้ง่าย (ผ่านสแตกแบบคงอยู่สองอัน) แต่เนื่องจากใช้การเฉลี่ยต้นทุน ในกรณีที่แย่ที่สุดจึงใช้เวลา $O(n)$ ต่อการดำเนินการหนึ่งครั้ง นอกจากนี้ยังมีวิธีที่ซับซ้อนกว่าในการสร้างคิวโดยใช้ [ห้าสแตกหรือหกสแตก](https://neerc.ifmo.ru/wiki/index.php?title=%D0%9F%D0%B5%D1%80%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BE%D1%87%D0%B5%D1%80%D0%B5%D0%B4%D1%8C) ซึ่งให้เวลาในกรณีที่แย่ที่สุดที่ $O(1)$ ต่อการดำเนินการหนึ่งครั้ง
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/persistent/path-copying.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/persistent/path-copying.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/persistent/path-copying.md

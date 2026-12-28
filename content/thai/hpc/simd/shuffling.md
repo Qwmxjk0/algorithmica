@@ -3,7 +3,7 @@ title: In-Register Shuffles
 weight: 6
 ---
 
-[Masking](../masking) ช่วยให้คุณ apply operations เฉพาะกับ subset ของ vector elements มันเป็น data manipulation technique ที่มีประสิทธิภาพและถูกใชบ่อย แต่ในหลายกรณีคุณต้องทำ operations ที่ advance กว่าที่เกี่ยวข้องกับ permuting values ภายใน vector register แทนการเพียง blending กับ vectors อื่น
+[Masking](/hpc/simd/masking) ช่วยให้คุณ apply operations เฉพาะกับ subset ของ vector elements มันเป็น data manipulation technique ที่มีประสิทธิภาพและถูกใชบ่อย แต่ในหลายกรณีคุณต้องทำ operations ที่ advance กว่าที่เกี่ยวข้องกับ permuting values ภายใน vector register แทนการเพียง blending กับ vectors อื่น
 
 ปัญหาคือการเพิ่ม instruction แยกสำหรับ shuffling element แต่ละ use case ในฮาร์ดแวร์เป็นไปไม่ได้ สิ่งที่เราทำได้คือเพิ่ม one general permutation instruction ที่รับ indices ของ permutation และผลิต indices เหล่านั้นโดยใช้ precomputed lookup tables
 
@@ -84,7 +84,7 @@ int popcnt() {
 
 ตอนนี้มันประมวลผลประมาณ 2 bytes ต่อ cycle เพิ่มขึ้นเป็น ~2.7 หากสลับไป 16-bit words (`unsigned short`)
 
-วิธีแก้นี้ยังคงช้าเมื่อเทียบกับ `popcnt` instruction แต่ตอนนี้สามารถ vectorize ได้ แทนที่จะพยายาม speed it up ผ่าน [gather](/hpc/simd/moving#non-contiguous-load) instructions เราจะไปอีกแนวทาง: ทำให้ lookup table เล็กพอที่ fit inside register แล้วใช้ special [pshufb](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#text=pshuf&techs=AVX,AVX2&expand=6331) instruction เพื่อ lookup values พร้อมกัน
+วิธีแก้นี้ยังคงช้าเมื่อเทียบกับ `popcnt` instruction แต่ตอนนี้สามารถ vectorize ได้ แทนที่จะพยายาม speed it up ผ่าน [gather](/hpc/simd/moving/#non-contiguous-load) instructions เราจะไปอีกแนวทาง: ทำให้ lookup table เล็กพอที่ fit inside register แล้วใช้ special [pshufb](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#text=pshuf&techs=AVX,AVX2&expand=6331) instruction เพื่อ lookup values พร้อมกัน
 
 Original `pshufb` ที่ introduce ใน 128-bit SSE3 รับสอง registers: lookup table ที่มี 16 byte values และ vector ของ 16 4-bit indices (0 ถึง 15) ซึ่งระบุว่า bytes ใดควร pick สำหรับแต่ละ position ใน 256-bit AVX2 แทน 32-byte lookup table ที่มี awkward 5-bit indices เรามี instruction ที่ independently ทำ shuffling operation เดียวกันเหนือสอง 128-bit lanes
 
@@ -221,7 +221,9 @@ int filter() {
 }
 ```
 
-Version ที่ vectorized ต้องใช้ความพยายามในการ implement แต่เร็วกว่า scalar version 6-7 เท่า (speedup น้อยกว่าเล็กน้อยสำหรับค่าต่ำหรือ à¸à¹à¸²à¸ªà¸¹à¸ ของ `P` เพราะ [branch กลายเป็น predictable](/hpc/pipelining/branching))
+Version ที่ vectorized ต้องใช้ความพยายามในการ implement แต่เร็วกว่า scalar version 6-7 เท่า (speedup น้อยกว่าเล็กน้อยสำหรับค่าต่ำหรือ *สูง* ของ `P` เพราะ [branch กลายเป็น predictable](/hpc/pipelining/branching))
+
+![](../img/filter.svg)
 
 Performance ของ loop ยัง relatively ต่ำ — ใช้ 4 CPU cycles ต่อ iteration — เพราะบน CPU นี้ (Zen 2) `movemask`, `permute`, และ `store` มี throughput ต่ำ และทั้งหมดต้องผ่าน execution port เดียว (P2) บน x86 CPUs อื่นส่วนใหญ่คุณคาดว่าจะเร็วกว่า ~2 เท่า
 
@@ -246,9 +248,5 @@ https://stackoverflow.com/questions/37088449/macro-for-generating-immediates-for
 ## ที่มา
 
 บทความต้นฉบับภาษาอังกฤษ: [In-Register Shuffles](https://en.algorithmica.org/hpc/simd/shuffling) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/filter.svg)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/simd/shuffling.md

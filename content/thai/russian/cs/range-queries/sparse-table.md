@@ -47,7 +47,7 @@ for (int l = 0; l < logn - 1; l++)
 ### การประยุกต์ใช้
 
 ตารางแบบเบาบางเป็นโครงสร้างข้อมูลแบบคงที่ นั่นคือไม่สามารถอัปเดตได้อย่างคุ้มค่า (แต่สามารถขยายเพิ่มเติมระหว่างการใช้งานได้ — ดูโจทย์ “[แอนตี้แมทเทอร์](http://neerc.ifmo.ru/school/archive/2016-2017/ru-olymp-roi-2017-editorial.pdf)” จาก ร้อไอ 2017)
-ตารางแบบเบาบางมักถูกใช้เพื่อแก้ปัญหา [บรรพบุรุสร่วมที่ต่ำที่สุด](/cs/trees/lca-rmq) เนื่องจากสามารถแปลงปัญหาให้เป็น RMQ ได้
+ตารางแบบเบาบางมักถูกใช้เพื่อแก้ปัญหา [บรรพบุรุสร่วมที่ต่ำที่สุด](/russian/cs/trees/lca-rmq) เนื่องจากสามารถแปลงปัญหาให้เป็น RMQ ได้
 ## RMQ แบบคงที่ 2 มิติ
 
 โครงสร้างนี้สามารถขยายผลไปยังมิติที่สูงขึ้นได้เช่นกัน สมมติว่าเราต้องการคำนวณ RMQ บนสี่เหลี่ยมจัตุรัสย่อยของตาราง แทนที่จะใช้อาร์เรย์ `t[k][i]` เราจะใช้อาร์เรย์ `t[k][i][j]` โดยเก็บค่าต่ำสุดบน*สี่เหลี่ยมจัตุรัส*ที่มีขนาดเป็นกำลังสอง แทนค่าต่ำสุดบนส่วนของอาร์เรย์ เมื่อหาค่าต่ำสุดบนสี่เหลี่ยมจัตุรัสใด ๆ สี่เหลี่ยมนั้นจะแบ่งออกเป็นสี่ส่วน โดยแต่ละส่วนเป็นสี่เหลี่ยมจัตุรัสที่มีความยาวด้าน $2^k$
@@ -70,7 +70,7 @@ int sum(int l, int r) { // [l, r)
     return res;
 }
 ```
-วิธีนี้ทำงานเร็วกว่าวิธีอื่น เช่น [ต้นไม้ช่วง](/cs/segment-tree) แต่ก็ยังมีความซับซ้อนเชิงอสมทต์ที่ $O(\log n)$ และใช้หน่วยความจำเพิ่มด้วย อย่างไรก็ตาม มีวิธีที่ทำให้เร็วขึ้นได้
+วิธีนี้ทำงานเร็วกว่าวิธีอื่น เช่น [ต้นไม้ช่วง](/russian/cs/segment-tree) แต่ก็ยังมีความซับซ้อนเชิงอสมทต์ที่ $O(\log n)$ และใช้หน่วยความจำเพิ่มด้วย อย่างไรก็ตาม มีวิธีที่ทำให้เร็วขึ้นได้
 
 ## ตาราง sparse แบบไม่ทับซ้อนกัน
 
@@ -134,6 +134,6 @@ int rmq(int l, int r) { // [l, r)
 ```
 หมายเหตุ: มีแนวโน้มอย่างยิ่งว่าจะมีข้อผิดพลาดในส่วนนี้
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/range-queries/sparse-table.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/range-queries/sparse-table.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/range-queries/sparse-table.md

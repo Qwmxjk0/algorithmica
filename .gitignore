@@ -6,3 +6,4 @@ resources
 .hugo-tmp/
 .thai-translation-inventory.json
 local-*.log
+.audit-tmp/

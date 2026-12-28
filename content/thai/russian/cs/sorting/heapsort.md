@@ -10,11 +10,11 @@ prerequisites:
 - /cs/basic-structures/heap
 - selection
 ---
-เหตุที่ [การเรียงแบบเลือก](/cs/sorting/selection) ทำงานในเวลาแบบกำลังสอง คือการค้นหาค่าน้อยสุดแบบเชิงเส้นในแต่ละขั้นตอน
+เหตุที่ [การเรียงแบบเลือก](/russian/cs/sorting/selection) ทำงานในเวลาแบบกำลังสอง คือการค้นหาค่าน้อยสุดแบบเชิงเส้นในแต่ละขั้นตอน
 
 เพื่อเพิ่มประสิทธิภาพการทำงานของอัลกอริทึม เราสามารถสร้างโครงสร้างข้อมูลพิเศษที่รองรับการดึงค่าน้อยสุดจากชุดข้อมูลที่ไม่ได้เรียงลำดับได้อย่างรวดเร็ว นำข้อมูลทั้งหมดของอาร์เรย์ต้นฉบับใส่ลงไป จากนั้นดึงค่าน้อยสุดออกทีละรายการไปยังอาร์เรย์ใหม่ที่กำลังเรียงลำดับ
 
-นี่คือสิ่งที่ [ไบนารีฮีป](/cs/basic-structures/heap) ทำ — ใช้เวลา $O(\log n)$ ต่อหนึ่งครั้งปฏิบัติการ เมื่อใช้โครงสร้างนี้ เราจะได้อัลกอริทึมที่ทำงานในเวลา $O(n \log n)$:
+นี่คือสิ่งที่ [ไบนารีฮีป](/russian/cs/basic-structures/heap) ทำ — ใช้เวลา $O(\log n)$ ต่อหนึ่งครั้งปฏิบัติการ เมื่อใช้โครงสร้างนี้ เราจะได้อัลกอริทึมที่ทำงานในเวลา $O(n \log n)$:
 
 ```cpp
 void heapsort(int* a, int n) {
@@ -35,6 +35,6 @@ void heapsort(int* a, int n) {
 ```
 น่าสนใจว่า ในกรณีของอาร์เรย์ที่ «เกือบเรียงลำดับแล้ว» เราสามารถทำให้อัลกอริทึมเร็วขึ้นได้เล็กน้อย หากรับประกันได้ว่าทุกองค์ประกอบอยู่ห่างจากตำแหน่งของมันในอาร์เรย์ที่เรียงลำดับอย่างถูกต้องไม่เกิน $k$ ก็เพียงพอที่จะดูแลฮีปขนาด $O(k)$ และมองอาร์เรย์เป็น «หน้าต่าง» ที่มี $k$ องค์ประกอบ โดยหลังจากเพิ่มองค์ประกอบถัดไปแล้ว ให้นำค่าต่ำสุดออกมา อัลกอริทึมเช่นนี้จะทำงานที่ $O(n \log k)$.
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/sorting/heapsort.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/heapsort.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/heapsort.md

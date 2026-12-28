@@ -114,6 +114,6 @@ int kth(Segtree *l, Segtree *r, int k) {
 
 ในระบบเซตไม่ทับซ้อนกัน เราเก็บสถานะทั้งหมดไว้ในอาร์เรย์ ซึ่งสามารถทำให้อาร์เรย์เหล่านั้นคงสถานะได้ง่าย ๆ ผ่านต้นไม้ช่วง ความซับซ้อนของโครงสร้างเช่นนี้จะเป็น $O(n \log n)$ ทั้งด้านเวลาและหน่วยความจำ โดยลอการิทึมในที่นี้เกิดจากทั้งตัวระบบเซตไม่ทับซ้อนกันเอง (ต้องเดินไปตามบรรพบุรุษ $O(\log n)$ ตัว เพราะเราไม่สามารถใช้เทคนิคการบีบอัดเส้นทาง) และจากอาร์เรย์คงสถานะได้เอง (ในการอัปเดตค่าของ $p_v$ ใด ๆ และ $s_v$ / $h_v$)
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/persistent/persistent-segtree.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/persistent/persistent-segtree.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/persistent/persistent-segtree.md

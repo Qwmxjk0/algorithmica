@@ -6,7 +6,7 @@ published: true
 
 เมื่อ CPU encountered conditional jump หรือ [any other type of branching](/hpc/architecture/indirect) มันไม่ได้ sit idle จนกว่า condition จะถูกคำนวณ — แทนที่มันเริ่ม *speculatively executing* branch ที่ seem more likely to be taken ทันที ระหว่าง execution CPU computes statistics about branches taken บนแต่ละ instruction และหลังจากสักระยะพวกเขาเริ่ม predict พวกมันโดยการ recognize common patterns
 
-ด้วยเหตุนี้ true "cost" ของ branch จึงขึ้นอยู่กับว่า CPU predict ได้ดีเพียงใด หากมันเป็น pure 50/50 coin toss คุณต้อง suffer a [control hazard](../hazards) และ discard entire pipeline โดยใช้เวลาอีก 15-20 cycles เพื่อสร้างใหม่ และหาก branch ถูก taken หรือไม่ถูก taken เสมอ คุณจ่ายเกือบไม่มีอะไรนอกจาก checking the condition
+ด้วยเหตุนี้ true "cost" ของ branch จึงขึ้นอยู่กับว่า CPU predict ได้ดีเพียงใด หากมันเป็น pure 50/50 coin toss คุณต้อง suffer a [control hazard](/hpc/pipelining/hazards) และ discard entire pipeline โดยใช้เวลาอีก 15-20 cycles เพื่อสร้างใหม่ และหาก branch ถูก taken หรือไม่ถูก taken เสมอ คุณจ่ายเกือบไม่มีอะไรนอกจาก checking the condition
 
 ## An Experiment
 
@@ -64,6 +64,8 @@ for (int i = 0; i < N; i++)
 
 ตอนนี้หากเรา benchmark สำหรับค่าต่าง ๆ ของ `P` เราจะได้ interesting-looking graph:
 
+![](../img/probabilities.svg)
+
 จุดสูงสุดอยู่ที่ 50-55% ตามที่คาด: branch misprediction เป็นสิ่งที่มีราคาแพงที่สุดที่นี่ กราฟ asymmetrical: ใช้เพียง ~1 cycle เพื่อเพียง check conditions ที่ never satisfied (`P = 0`) และ ~7 cycles สำหรับ sum หาก branch ถูก taken เสมอ (`P = 100`)
 
 กราฟนี้ไม่ unimodal: มีอีก local minimum ที่ประมาณ 85-90% เราใช้ ~6.15 cycles ต่อ element ที่นั่นหรือเร็วกว่า 10-15% เมื่อนำ always take branch มาคำนวณ โดยคำนึงถึงว่าเราต้องทำการ additions น้อยกว่า Branch misprediction หยุดส่งผลต่อ performance ที่จุดนี้เพราะเมื่อเกิดขึ้น ไม่ใช่ whole instruction buffer ที่ถูก discard แต่เฉพาะ operations ที่ speculatively scheduled Essentially 10-15% mispredict rate คือ equilibrium point ที่เราสามารถเห็น far enough ใน pipeline โดยไม่ stall แต่ยังประหยัด 10-15% จาก taking cheaper `>=` branch
@@ -101,7 +103,7 @@ for (int i = 0; i < N; i++)
 
 This hint ไม่ได้ eliminate branch หรือ communicate อะไรให้ branch predictor แต่เปลี่ยน [machine code layout](/hpc/architecture/layout) ในลักษณะที่ให้ CPU front-end process more likely branch เร็วกว่าเล็กน้อย (แม้ว่าปกติจะไม่เกินหนึ่ง cycle)
 
-This optimization มีประโยชน์เฉพาะเมื่อคุณรู้ก่อน compilation stage ว่า branch ใดน่าจะถูก taken มากที่สุด เมื่อ branch fundamentally unpredictable เราสามารถลอง remove มัน completely ด้วย *predication* — technique ที่สำคัญมากที่เราจะ explore ใน [section ถัดไป](../branchless)
+This optimization มีประโยชน์เฉพาะเมื่อคุณรู้ก่อน compilation stage ว่า branch ใดน่าจะถูก taken มากที่สุด เมื่อ branch fundamentally unpredictable เราสามารถลอง remove มัน completely ด้วย *predication* — technique ที่สำคัญมากที่เราจะ explore ใน [section ถัดไป](/hpc/pipelining/branchless)
 
 ### Acknowledgements
 
@@ -110,9 +112,5 @@ Case study นี้ได้รับแรงบันดาลใจจาก
 ## ที่มา
 
 บทความต้นฉบับภาษาอังกฤษ: [The Cost of Branching](https://en.algorithmica.org/hpc/pipelining/branching) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/probabilities.svg)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/pipelining/branching.md

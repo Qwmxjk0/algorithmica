@@ -40,6 +40,6 @@ $$S=-\sum_{i=1}^{N} p_{i} \log _{2} p_{i}$$
 
 ## Cross-entropy
 
-**Cross-entropy** เป็นมาตรวัดความแตกต่างระหว่างการกระจายความน่าจะเป็นสองชุด
+**Cross-entropy** เป็นมาตรวัดความแตกต่างระหว่างการกระจายความน่าจะเป็นสองชุด (ในที่นี้น่าจะใช้ entropy ธรรมดาแทน cross-entropy)
 
 แหล่งที่มา: [Algorithmica (รัสเซีย)](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/ml/ensemble/decision-trees.md) โดย Sergey Slotin / Algorithmica, CC BY-SA 4.0

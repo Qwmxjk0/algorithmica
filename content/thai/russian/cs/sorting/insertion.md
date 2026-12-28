@@ -17,6 +17,6 @@ void insertion_sort(int *a, int n) {
 อย่างไรก็ตาม ต่างจากสองอัลกอริทึมก่อนหน้านี้ที่มีเวลาทำงานแบบกำลังสองเสมอ ในบางกรณีที่ดีที่สุด เวลาทำงานอาจลดลงได้ เนื่องจากเราเพิ่มเงื่อนไขเพื่อหยุดลูปภายในก่อนกำหนด ตัวอย่างเช่น หากอาร์เรย์เรียงลำดับอยู่แล้วตั้งแต่ต้น อัลกอริทึมจะทำงานเพียง $O(n)$ ครั้ง
 **แบบฝึกหัด.** แสดงว่าอัลกอริทึมจะทำงาน $O(n k)$ ครั้ง หากอาร์เรย์ “เกือบเรียงลำดับแล้ว” นั่นคือ แต่ละองค์ประกอบอยู่ห่างจากตำแหน่งในอาร์เรย์ที่เรียงลำดับแล้วไม่เกิน $k$
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/sorting/insertion.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/insertion.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/sorting/insertion.md

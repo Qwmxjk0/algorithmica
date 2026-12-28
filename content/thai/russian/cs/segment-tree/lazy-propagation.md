@@ -73,6 +73,6 @@ int sum(int lq, int rq) {
 ```
 ในภาษาอังกฤษ เทคนิคนี้เรียกว่า *lazy propagation* โดยแนวคิดโดยรวมคือ “ทำทุกอย่างในนาทีสุดท้าย” ซึ่งสามารถนำไปใช้ได้ไม่เพียงกับต้นไม้ช่วง แต่ยังใช้กับโครงสร้างข้อมูลอื่น ๆ ~~และในชีวิตจริง~~ ได้ด้วย
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/segment-tree/lazy-propagation.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/segment-tree/lazy-propagation.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/segment-tree/lazy-propagation.md

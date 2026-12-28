@@ -38,6 +38,8 @@ Disadvantage ของ RSA คือ hard คำนวณ คุณ really don't
 
 Schemes เช่นนี้มีอยู่ แต่ require secure key นี่คือที่ RSA comes in แต่หลังจากนั้นพวกเขา switch ไป AES
 
+![](../img/aes.png)
+
 confusion and diffusion
 
 Confusion หมายความว่าแต่ละ binary digit (bit) ของ ciphertext ควร depend on หลาย parts ของ key ปกปิด connections ระหว่างสอง
@@ -93,7 +95,3 @@ Timing information, power consumption, electromagnetic leaks หรือแม�
 
 ## ที่มาและใบอนุญาต
 แปลและขยายจากบทความภาษาอังกฤษ “Cryptography” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/cryptography.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/aes.png)

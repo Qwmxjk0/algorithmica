@@ -4,7 +4,7 @@ weight: 4
 published: true
 ---
 
-บทเรียนที่ได้จากการ [ optimizing](../data-structures/s-tree) [binary search](../data-structures/binary-search) สามารถนำไปใช้กับโครงสร้างข้อมูลได้หลากหลาย
+บทเรียนที่ได้จากการ [ optimizing](/hpc/data-structures/s-tree) [binary search](/hpc/data-structures/binary-search) สามารถนำไปใช้กับโครงสร้างข้อมูลได้หลากหลาย
 
 ในบทความนี้ แทนที่จะพยายามปรับบางอย่างจาก STL อีกครั้ง เราจะมุ่งเน้นที่ *segment trees* โครงสร้างที่อาจไม่คุ้นเคยกับโปรแกรมเมอร์ *ทั่วไป*ส่วนใหญ่ และอาจรวมถึงนักวิจัยด้านวิทยาการคอมพิวเตอร์ส่วนใหญ่[^tcs] แต่กลับถูกใช้ [อย่างกว้างขวาง](https://www.google.com/search?q=segment+tree+site%3Acodeforces.com)ในการแข่งขันเขียนโปรแกรมด้วยความเร็วและความเรียบง่ายในการนำไปใช้
 
@@ -13,6 +13,10 @@ published: true
 (หากคุณรู้บริบทแล้ว สามารถข้ามไปที่ [ส่วนสุดท้าย](#wide-segment-trees) เพื่อดูความแปลกใหม่: *wide segment tree* ที่ทำงานเร็วกว่า Fenwick tree ถึง 4 ถึง 12 เท่า)
 
 ### Dynamic Prefix Sum
+
+<!--
+
+This is a long article, and to make it less long, we will mostly be focusing on its simplest application -->
 
 Segment trees มีความน่าสนใจและทำได้หลายอย่าง แต่ในบทความนี้เราจะมุ่งเน้นที่การประยุกต์ใช้ที่ง่ายที่สุดและไม่ใช่เรื่อง trivial — *ปัญหาผลรวมย่อยแบบไดนามิก*:
 
@@ -32,12 +36,14 @@ int sum(int k);         // return the sum of the first k elements (from 0 to k -
 
 แนวคิดหลักเบื้องหลัง segment trees คือ:
 
-- คำนวณผลรวมของอาร์เรย์ทั้งหมดและบันทึกลง somewhere;
-- แบ่งอาร์เรย์ออกเป็นสองส่วน คำนวณผลรวมของแต่ละส่วน และบันทึกลง somewhere เช่นเดียวกัน
-- แบ่งส่วนเหล่านั้นออกเป็นส่วนย่อย คำนวณผลรวมของทั้งสี่ส่วน และบันทึกลงเช่นเดียวกัน
-- …และอื่น ๆ จนกว่าจะ recursive ไปถึง segments ที่มีความยาวหนึ่ง
+- calculate the sum of the entire array and write it down somewhere;
+- split the array into two halves, calculate the sum on both halves, and also write them down somewhere;
+- split these halves into halves, calculate the total of four sums on them, and also write them down;
+- …and so on, until we recursively reach segments of length one.
 
 ผลรวมของ subsegment ที่คำนวณเหล่านี้สามารถแทน logically เป็น binary tree — ซึ่งเรเรียกว่า *segment tree*:
+
+![A segment tree with with the nodes relevant for the sum(11) and add(10) queries highlighted](../img/segtree-path.png)
 
 Segment trees มีคุณสมบัติที่น่าสนใจหลายอย่าง:
 
@@ -51,6 +57,32 @@ Segment trees มีคุณสมบัติที่น่าสนใจห
 - คำค้น `sum(k)` สามารถตอบโดยการ find ทุก nodes ที่รวมกัน compose `[0, k)` prefix และ summing ค่าที่เก็บในพวกมัน — และเรยัง establish แล้วว่าจะมีอย่างมาก $O(\log n)$ ตัว
 
 แต่สิ่งนี้ยังคงเป็น theory ตามที่เรจะเห็นในภายหลัง มีหลายวิธีน่าประหลาดใจที่คนสามารถ implement data structure นี้
+
+<!--
+
+Note that by the same logic that each prefix can be covered by $O(\log n)$ nodes, each possible segment can also be covered by $O(\log n)$ nodes: you just possibly need at most two of them on each level. This lets us compute sums on any segment, although in this article we are not going to do it, instead reducing it to computing two prefix sums (from the right border, and the subtracting the prefix sum on the left border).
+
+This is a general idea. Many different implementations possible, which we will explore one by one in this article.
+
+Segment trees are built recursively: build a tree for left and right halves and merge results to get root.
+
+Depending on the relative frequencies of the query types, the optimal solution may differ.
+
+One way to do this is through a trick commonly called *square root decomposition*: we split the array (of size $n$) into blocks of approximately $\sqrt n$ elements,
+
+sqrt
+
+Enable [hugepages](/hpc/cpu-cache/paging) system-wide and forget about it.
+
+Most of examples in this section are about optimizing some algorithms that are either included in standard library or take under 10 lines of code to implement naively, but we will start off with a bit more obscure example.
+
+There are many things segment trees can do. Persistent structures, computational geometry. But for most of this article, we will focus on the dynamic (as opposed to static) prefix sum problem.
+
+Segment trees are used for windowing queries or range queries in general, either by themselves or as part of a larger algorithm.
+
+Functional programming, e.g., for implementing persistent arrays and derived structures.
+
+-->
 
 ### Pointer-Based Implementation
 
@@ -106,6 +138,12 @@ void add(int k, int x) {
 }
 ```
 
+<!--
+
+We can do largely the same with the prefix sum query, adding the sum stored in the left node each time we go right:
+
+-->
+
 เพื่อคำนวณผลรวมบน segment เรสามารถตรวจว่าคำค้น covers current segment ทั้งหมดหรือไม่มี intersection กับมันเลย — และ return ผลลัพธ์สำหรับ node นี้ทันที หากทั้งสองกรณีนี้ไม่เป็นจริง เร recursively pass คำค้นไป children เพื่อให้พวกมัน figure มันเอง:
 
 ```c++
@@ -134,6 +172,8 @@ int sum(int k) {
 
 เนื่องจากเรามีสอง types ของ queries เรยัง got สอง graphs ที่จะดู:
 
+![](../img/segtree-pointers.svg)
+
 แม้ implementation แบบ object-oriented นี้คe engineering practices มี several aspects ที่ทำให้มัน terrible ใน terms ของ performance:
 
 - ทั้งสอง query implementations ใช้ [recursion](/hpc/architecture/functions) — แม้ `add` query สามารถ tail-call optimized
@@ -145,7 +185,7 @@ Pointer chasing outweighs ปัญหาอื่น ๆ ทั้งหมด�
 
 ### Implicit Segment Trees
 
-เนื่องจาก segment tree เป็น type ของ binary tree เรสามารถใช้ [Eytzinger layout](../data-structures/binary-search#eytzinger-layout) เพื่อเก็บ nodes ของมันใน one large array และใช้ index arithmetic แทน explicit pointers เพื่อ navigate มัน
+เนื่องจาก segment tree เป็น type ของ binary tree เรสามารถใช้ [Eytzinger layout](/hpc/data-structures/binary-search/#eytzinger-layout) เพื่อเก็บ nodes ของมันใน one large array และใช้ index arithmetic แทน explicit pointers เพื่อ navigate มัน
 
 อย่าง formally เร define node $1$ เป็น root ซึ่ง hold result ของ entire array $[0, n)$ แล้ว สำหรับทุก node $v$ ที่ correspond กับ range $[l, r]$ เร define:
 
@@ -154,7 +194,9 @@ Pointer chasing outweighs ปัญหาอื่น ๆ ทั้งหมด�
 
 เมื่อ $n$ เป็นพหุคูณที่สมบูรณ์ของสอง layout นี้ packs entire tree อย่างมาก:
 
-![The memory layout of the implicit segment tree with the same query path highรยังมี chínhข $(2n - 1)$ nodes ไม่ว่าจะ split segments อย่างไรก็ตาม พวกมันไม่ mapped อย่างสมบูรณ์แบบไป $[1, 2n)$ range
+![The memory layout of the implicit segment tree with the same query path highlighted](../img/segtree-layout.png)
+
+However, when $n$ is not a power of two, the layout stops being compact: although we still have exactly $(2n - 1)$ nodes regardless of how we split segments, they are no longer mapped perfectly to the $[1, 2n)$ range.
 
 สำหรับตัวอย่าง พิจารณาว่าอะไรเกิดขึ้นเมื่อเร descend ไป rightmost leaf ใน segment tree ของขนาด $17 = 2^4 + 1$:
 
@@ -202,12 +244,14 @@ int sum(int k, int v = 1, int l = 0, int r = N) {
 
 Passing around five variables in a recursive function seems clumsy, but the performance gains are clearly worth it:
 
+![](../img/segtree-topdown.svg)
+
 Apart from requiring much less memory, which is good for fitting into the CPU caches, the main advantage of this implementation is that we can now make use of the [memory parallelism](/hpc/cpu-cache/mlp) and fetch the nodes we need in parallel, considerably improving the running time for both queries.
 
 To improve the performance further, we can:
 
 - manually optimize the index arithmetic (e.g., noticing that we need to multiply `v` by `2` either way),
-- replace division by two with an explicit binary shift (because [compilers aren't always able to do it themselves](/hpc/compilation/contracts/#arithmetic)),
+- replace division by two with an explicit binary shift (because [compilers aren't always able to do it themselves](/hpc/compilation/contracts/#เลขคณต)),
 - and, most importantly, get rid of [recursion](/hpc/architecture/functions) and make the implementation fully iterative.
 
 As `add` is tail-recursive and has no return value, it is easy turn it into a single `while` loop:
@@ -249,6 +293,10 @@ int sum(int k) {
 }
 ```
 
+This doesn't improve the performance for the update query by a lot (because it was tail-recursive, and the compiler already performed a similar optimization), but the running time on the prefix sum query has roughly halved for all problem sizes:
+
+![](../img/segtree-iterative.svg)
+
 This implementation still has some problems: we are using up to twice as much memory as necessary, we have costly [branching](/hpc/pipelining/branching), and we have to maintain and re-compute array bounds on each iteration. To get rid of these problems, we need to change our approach a little bit.
 
 ### Bottom-Up Implementation
@@ -262,18 +310,6 @@ int t[2 * N];
 ```
 
 When $n$ is a power of two, the structure of the tree is exactly the same as before and when implementing the queries, we can take advantage of this bottom-up approach and start from the $k$-th leaf node (simply indexed $N + k$) and ascend the tree until we reach the root:
-
-```c++
-void add(int k, int x) {
-    k += N;
-    while (k != 0) {
-        t[k] += x;
-        k >>= 1;
-    }
-}
-```
-
-To calculate the sum on the $[l, r)$ subsegment, we can maintain pointers to the first and the last element that needs to be added, increase/decrease them respectively when we add a node and stop after they converge to the same node (which would be their least common ancestor):
 
 ```c++
 void add(int k, int x) {
@@ -305,8 +341,6 @@ Surprisingly, both queries work correctly even when $n$ is not a power of two. T
 
 ![](../img/segtree-permuted.png)
 
-ใจ ทั้งสอง queries work อย่างถูกต้องแม้เมื่อ $n$ ไม่เป็น power of two เพื่อเข้าใจ why พิจารณา 13-element segmeermuted.png)
-
 first index ของ last layer always เป็น power of two แต่เมื่อ array size ไม่เป็น perfect power of two some prefix ของ leaf elements getง tree มัน fact นี้ magically ไม่ pose ปัญหาสำหรับ implementation ของเรา:
 
 - คำค้น `add` ยังคง updates parent nodes ของมัน แม้ว่าบางคนจะ correspond กับบาง prefix และบาง suffix ของอาร์เรย์ แทนที่จะ contiguous subsegment
@@ -314,27 +348,9 @@ first index ของ last layer always เป็น power of two แต่เ�
 
 เปรียบเทียบกับ top-down approach เรใช้ half memory และไม่ต้อง maintain query ranges ซึ่งส่งผลให้ code simpler และ consequentee-bottomup.svg)
 
+![](../img/segtree-bottomup.svg)
+
 เมื่อ running benchmarks เรใช้ `sum(l, r)` procedure สำหรับ computing general subsegment sum และ just fix `l` เท่ากับ `0` เพื่อ achieve sum query เร want หลีกเลี่ยง maintaining `l` และ only move right border ดังนี้:
-
-```c++
-int sum(int l, int r) {
-    l += N;
-    r += N - 1;
-    int s = 0;
-    while (l <= r) {
-        if ( l & 1) s += t[l++]; // l is a right child: add it and move to a cousin
-        if (~r & 1) s += t[r--]; // r is a left child: add it and move to a cousin
-        l >>= 1, r >>= 1;
-    }
-    return s;
-}
-```
-
-ใน contrast implementation ของ prefix sum นี้ไม่ work เว้นแต่ $n$ ไม่เป็น power of two — เนื่องจาก `k` อาจอยู่ใน wrapped-around part และเร'd sum เกือบ entire array แทน small prefix
-
-เพื่อ make มัน work สำหรับ arbitrary array sizes เรสามารถ permute leaves เพื่อให้พวกมันอยู่ใน left-to-right logical order ในสอง layers สุดท้ายของ tree ใน example ข้างต้น นี่จะหมายถึงเพิ่ม $3$ ไป all leaf indexes และจากนั้น moving สาม leaves สุดท้ายหนึ่ง level สูงขึ้นโดย subtracting $13$
-
-ในกรณีทั่วไป สิ่งนี้สามารถทำด้วย predication ในไม่กี่ cycles ดังนี้:
 
 ```c++
 int sum(int k) {
@@ -349,7 +365,11 @@ int sum(int k) {
 }
 ```
 
-เมื่อ impทำคือ call `leaf` function เพื่อ get correct leaf index:
+ใน contrast implementation ของ prefix sum นี้ไม่ work เว้นแต่ $n$ ไม่เป็น power of two — เนื่องจาก `k` อาจอยู่ใน wrapped-around part และเร'd sum เกือบ entire array แทน small prefix
+
+เพื่อ make มัน work สำหรับ arbitrary array sizes เรสามารถ permute leaves เพื่อให้พวกมันอยู่ใน left-to-right logical order ในสอง layers สุดท้ายของ tree ใน example ข้างต้น นี่จะหมายถึงเพิ่ม $3$ ไป all leaf indexes และจากนั้น moving สาม leaves สุดท้ายหนึ่ง level สูงขึ้นโดย subtracting $13$
+
+ในกรณีทั่วไป สิ่งนี้สามารถทำด้วย predication ในไม่กี่ cycles ดังนี้:
 
 ```c++
 const int last_layer = 1 << __lg(2 * N - 1);
@@ -362,7 +382,7 @@ int leaf(int k) {
 }
 ```
 
-last touch: โดย replacing `s += t[k--]` line กับ [predication](/hpc/pipelining/branchless) เรสามารถ make implementation branchless (ยกเว้น last branch — เรายังต้องตรวจ loop condition):
+When implementing the queries, all we need to do is to call the `leaf` function to get the correct leaf index:
 
 ```c++
 void add(int k, int x) {
@@ -385,7 +405,23 @@ int sum(int k) {
 }
 ```
 
+The last touch: by replacing the `s += t[k--]` line with [predication](/hpc/pipelining/branchless), we can make the implementation branchless (except for the last branch — we still need to check the loop condition):
+
+```c++
+int sum(int k) {
+    k = leaf(k - 1);
+    int s = 0;
+    while (k != 0) {
+        s += (~k & 1) ? t[k] : 0; // will be replaced with a cmov
+        k = (k - 1) >> 1;
+    }
+    return s;
+}
+```
+
 เมื่อรวมกัน optimizations เหล่านี้ทำให้ prefix sum queries tree-branchless.svg)
+
+![](../img/segtree-branchless.svg)
 
 สังเกตว่า bump ใน latency สำหรับ prefix sum query เริ่มที่ $2^{19}$ และไม่ $2^{20}$ L3 cache boundary สิ่งนี้เป็นเพราะเรยังคงเก็บ $2n$ ielement ไม่ว่าคุณจะ add มันไป `s` หรือไม่ เร actually สามารถ solve ทั้งสองปัญหา
 
@@ -394,6 +430,16 @@ int sum(int k) {
 Implicit structures ดี: พวกมันหลีกเลี่ยง pointer chasing อนุญาต visiting ทุก relevant nodes พร้อมกัน และ takes น้อยกว่า space เนื่องจากไม่เก็บ metadata ใน nodes แม้ดีกว่า implicit structures เป็น *succinct* structures: พวกมันเพียงต้องการ information-theoretical minimum space เพื่อเก็บ structure โดยใช้เพียง $O(1)$ additional memory
 
 เพื่อ make segment tree succinct เรต้อง look ที่ values ที่เก็บใน nodes และ search สำหรับ redundancies — values ที่สามารถ infer จากคนอื่น ๆ — และ remove พวกมัน หนึ่งวิธีในการทำสิ่งนี้คือ notice ว่าในทุก implementation of prefix sum, we've never used sums stored in right children — therefore, for computing prefix sums, such nodes are redundant:
+
+<!--
+
+One way to do this is to use the fact that for every node $v$ with children $l$ and $r$, we have $s_v = s_l + s_r$, so we only need to store two of these values, and we can in "triangle" $(l, v, r)$
+
+For any node $p$, its sum $s_p$ equals to the sum $(s_l + s_r)$ stored in its children nodes. Therefore, for any such "triangle" of nodes, we only need to store any two of $s_p$, $s_l$, or $s_r$, and we can restore the other one from the $s_p = s_l + s_r$ identity.
+
+-->
+
+![](../img/segtree-succinct.png)
 
 *The Fenwick tree* (ก็เรียกว่า *binary indexed tree* — ในไม่กี่ครั้งคุณจะเข้าใจ why) เป็น type ของ segment tree ที่ใช้ consideration นี้และกง essentially removing ทุกสอง nodes ในแต่ละ layer และทำให้ total node count เหมือน underlying array
 
@@ -429,6 +475,8 @@ This trick works by the virtue of how signed numbers are stored in binary using 
     → (+90) & (-90)   = (0)00010
 ```
 
+<!-- More formally, a Fenwick tree is defined as the array $t_i = \sum_{k=f(i)}^i a_k$ where $f$ is some function for which $f(i) \leq i$. If $f$ is the "remove last bit" function (`x -= x & -x`), then both query and update would only require updating $O(\log n)$ different $t$. -->
+
 We've established what a Fenwick tree is just an array of size `n` where each element `k` is defined to be the sum of elements from `k - lowbit(k) + 1` and `k` inclusive in the original array, and now it's time to implement some queries.
 
 Implementing the prefix sum query is easy. The `t[k]` holds the sum we need except for the first `k - lowbit(k)` elements, so we can just add it to the result and then jump to `k - lowbit(k)` and continue doing this until we reach the beginning of the array:
@@ -442,7 +490,11 @@ int sum(int k) {
 }
 ```
 
+<!-- In a segment tree, this is equivalent to starting at the leaf `k` and jumping straight to the first ancestor that is a left child: -->
+
 Since we are repeatedly removing the lowest set bit from `k`, and also since this procedure is equivalent to visiting the same left-child nodes in a segment tree, each `sum` query can touch at most $O(\log n)$ nodes:
+
+![A path for a prefix sum query in a Fenwick tree](../img/fenwick-sum.png)
 
 To slightly improve the performance of the `sum` query, we use `k &= k - 1` to remove the lowest bit in one go, which is one instruction faster than `k -= k & -k`:
 
@@ -477,9 +529,15 @@ void add(int k, int x) {
 
 Repeatedly adding the lowest set bit to `k` makes it "more even" and lifts it to its next left-child segment tree ancestor:
 
+![A path for an update query in a Fenwick tree](../img/fenwick-update.png)
+
 Now, if we leave all the code as it is, it works correctly even when $n$ is not a power of two. In this case, the Fenwick tree is not equivalent to a segment tree of size $n$ but to a *forest* of up to $O(\log n)$ segment trees of power-of-two sizes — or to a single segment tree padded with zeros to a large power of two, if you like to think this way. In either case, all procedures still work correctly as they never touch anything outside the $[1, n]$ range.
 
+<!-- Sometimes people use `k -= k & -k` to iterate when processing the `sum` query, which makes this implementation delightfully symmetric. -->
+
 The performance of the Fenwick tree is similar to the optimized bottom-up segment tree for the update queries and slightly faster for the prefix sum queries:
+
+![](../img/segtree-fenwick.svg)
 
 There is one weird thing on the graph. After we cross the L3 cache boundary, the performance takes off very rapidly. This is a [cache associativity](/hpc/cpu-cache/associativity) effect: the most frequently used cells all have their indices divisible by large powers of two, so they get aliased to the same cache set, kicking each other out and effectively reducing the cache size.
 
@@ -507,39 +565,21 @@ int sum(int k) {
 
 Computing the `hole` function is not on the critical path between iterations, so it does not introduce any significant overhead but completely removes the cache associativity problem and shrinks the latency by up to 3x on large arrays:
 
-Unlike all previous segment tree implementations, a Fenwick tree is a structure where it is easier and more efficient to calculate the sum on a subsegment as the difference of two prefix sums:
+![](../img/segtree-fenwick-holes.svg)
 
-```c++
-// [l, r)
-int sum (int l, int r) {
-    return sum(r) - sum(l);
-}
-```
+Fenwick trees are fast, but there are still other minor issues with them. Similar to [binary search](/hpc/data-structures/binary-search), the temporal locality of their memory accesses is not the greatest, as rarely accessed elements are grouped with the most frequently accessed ones. Fenwick trees also execute a non-constant number of iterations and have to perform end-of-loop checks, very likely causing a branch misprediction — although just a single one.
 
-The update query is easier to code but less intuitive. We need to add a value `x` to all nodes that are left-child ancestors of leaf `k`. Such nodes have indices `m` larger than `k` but `m - lowbit(m) < k` so that `k` is included in their ranges.
-
-All such indices need to have a common prefix with `k`, then a `1` where it was `0` in `k`, and then a suffix of zeros so that that `1` canceled and the result of `m - lowbit(m)` is less than `k`. All such indices can be generated iteratively like this:
-
-```c++
-void add(int k, int x) {
-    for (k += 1; k <= N; k += k & -k)
-        t[k] += x;
-}
-```
-
-Fenwick trees are fast, but there are still other minor issues with them. Similar to [binary search](../binary-search), the temporal locality of their memory accesses is not the greatest, as rarely accessed elements are grouped with the most frequently accessed ones. Fenwick trees also execute a non-constant number of iterations and have to perform end-of-loop checks, very likely causing a branch misprediction — although just a single one.
-
-Fenwick trees are fast, but there are still other minor issues with them. Similar to [binary search](../binary-search), the temporal locality of their memory accesses is not the greatest, as rarely accessed elements are grouped with the most frequently accessed ones. Fenwick trees also execute a non-constant number of iterations and have to perform end-of-loop checks, very likely causing a branch misprediction — although just a single one.
-
-There are probably still some things to optimize, but we are going to leave it there and focus on an entirely different approach, and if you know [S-trees](../s-tree), you probably already know where this is headed.
+There are probably still some things to optimize, but we are going to leave it there and focus on an entirely different approach, and if you know [S-trees](/hpc/data-structures/s-tree), you probably already know where this is headed.
 
 ### Wide Segment Trees
 
 Here is the main idea: if the memory system is fetching a full [cache line](/hpc/cpu-cache/cache-lines) for us anyway, let's fill it to the maximum with information that lets us process the query quicker. For segment trees, this means storing more than one data point in a node. This lets us reduce the tree height and perform fewer iterations when descending or ascending it:
 
+![](../img/segtree-wide.png)
+
 We will use the term *wide (B-ary) segment tree* to refer to this modification.
 
-To implement this layout, we can use a similar [constexpr](/hpc/compilation/precalc)-based approach we used in [S+ trees](../s-tree#implicit-b-tree-1):
+To implement this layout, we can use a similar [constexpr](/hpc/compilation/precalc)-based approach we used in [S+ trees](/hpc/data-structures/s-tree/#implicit-b-tree-1):
 
 ```c++
 const int b = 4, B = (1 << b); // cache line size (in integers, not bytes)
@@ -601,7 +641,7 @@ struct Precalc {
 constexpr Precalc T;
 ```
 
-Apart from this masking trick, the rest of the computation is simple enough to be handled with [GCC vector types](/hpc/simd/intrinsics#gcc-vector-extensions) only. When processing the `add` query, we just use these masks to bitwise-and them with the broadcasted `x` value to mask it and then add it to the values stored in the node:
+Apart from this masking trick, the rest of the computation is simple enough to be handled with [GCC vector types](/hpc/simd/intrinsics/#gcc-vector-extensions) only. When processing the `add` query, we just use these masks to bitwise-and them with the broadcasted `x` value to mask it and then add it to the values stored in the node:
 
 ```c++
 typedef int vec __attribute__ (( vector_size(32) ));
@@ -624,45 +664,96 @@ void add(int k, int x) {
 
 This speeds up the `sum` query by more than 10x and the `add` query by up to 4x compared to the Fenwick tree:
 
-Unlike [S-trees](../s-tree), the block size can be easily changed in this implementation (by literally changing one character). Expectedly, when we increase it, the update time also increases as we need to fetch more cache lines and process them, but the `sum` query time decreases as the height of the tree becomes smaller:
-
-## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Segment Trees” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/segment-trees.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/segtree-path.png)
-
-![](../img/segtree-pointers.svg)
-
-![](../img/segtree-layout.png)
-
-![](../img/segtree-topdown.svg)
-
-![](../img/segtree-iterative.svg)
-
-![](../img/segtree-permuted.png)
-
-![](../img/segtree-bottomup.svg)
-
-![](../img/segtree-branchless.svg)
-
-![](../img/segtree-succinct.png)
-
-![](../img/fenwick-sum.png)
-
-![](../img/fenwick-update.png)
-
-![](../img/segtree-fenwick.svg)
-
-![](../img/segtree-fenwick-holes.svg)
-
-![](../img/segtree-wide.png)
-
 ![](../img/segtree-simd.svg)
+
+Unlike [S-trees](/hpc/data-structures/s-tree), the block size can be easily changed in this implementation (by literally changing one character). Expectedly, when we increase it, the update time also increases as we need to fetch more cache lines and process them, but the `sum` query time decreases as the height of the tree becomes smaller:
 
 ![](../img/segtree-simd-others.svg)
 
+Similar to the [S+ trees](/hpc/data-structures/s-tree/#modifications-and-further-optimizations), the optimal memory layout probably has non-uniform block sizes, depending on the problem size and the distribution of queries, but we are not going to explore this idea and just leave the optimization here.
+
+<!-- Wide Fenwick trees make little sense. The speed of Fenwick trees comes from rapidly iterating over just the elements we need. -->
+
+### Comparisons
+
+Wide segment trees are significantly faster compared to other popular segment tree implementations:
+
 ![](../img/segtree-popular.svg)
 
+The relative speedup is in the orders of magnitude:
+
 ![](../img/segtree-popular-relative.svg)
+
+Compared to the original pointer-based implementation, the wide segment tree is up to 200 and 40 times faster for the prefix sum and update queries, respectively — although, for sufficiently large arrays, both implementations become purely memory-bound, and this speedup goes down to around 60 and 15 respectively.
+
+### Modifications
+
+We have only focused on the prefix sum problem for 32-bit integers — to make this already long article slightly less long and also to make the comparison with the Fenwick tree fair — but wide segment trees can be used for other common range operations, although implementing them efficiently with SIMD requires some creativity.
+
+*Disclaimer:* I haven't implemented any of these ideas, so some of them may be fatally flawed.
+
+**Other data types** can be trivially supported by changing the vector type and, if they differ in size, the node size $B$ — which also changes the tree height and hence the total number of iterations for both queries.
+
+It may also be that the queries have different limits on the updates and the prefix sum queries. For example, it is not uncommon to have only "$\pm 1$" update queries with a guarantee that the result of the prefix sum query always fits into a 32-bit integer. If the result could fit into 8 bits, we'd simply use a 8-bit `char` with block size of $B=64$ bytes, making the total tree height $\frac{\log_{16} n}{\log_{64} n} = \log_{16} 64 = 1.5$ times smaller and both queries proportionally faster.
+
+Unfortunately, that doesn't work in the general case, but we still have a way to speed up queries when the update deltas are small: we can *buffer* the updates queries. Using the same "$\pm 1$" example, we can make the branching factor $B=64$ as we wanted, and in each node, we store $B$ 32-bit integers, $B$ 8-bit signed chars, and a single 8-bit counter variable that starts at $127$ and decrements each time we update a node. Then, when we process the queries in nodes:
+
+- For the update query, we add a vector of masked 8-bit plus-or-minus ones to the `char` array, decrement the counter, and, if it is zero, [convert](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html#ig_expand=3037,3009,4870,6715,4845,3853,288,6570,90,7307,5993,2692,6946,6949,5456,6938,5456,1021,3007,514,518,7253,7183,3892,5135,5260,3915,4027,3873,7401,4376,4229,151,2324,2310,2324,591,4075,3011,3009,6130,4875,6385,5259,6385,6250,1395,7253,6452,7492,4669,4669,7253,1039,1029,4669,4707,7253,7242,848,879,848,7251,4275,879,874,849,833,6046,7250,4870,4872,4875,849,849,5144,4875,4787,4787,4787,3016,3018,5227,7359,7335,7392,4787,5259,5230,5230,5223,5214,6438,5229,488,483,6527,6527,6554,1829,1829,1829&techs=AVX,AVX2&text=cvtepi8_) the values in the `char` array to 32-bit integers, add them to the integer array, set the `char` array to zero, and reset the counter back to 127.
+- For the prefix sum query, we visit the same nodes but add *both* `int` and `char` values to the result.
+
+This update accumulation trick lets us increase the performance by up to 1.5x at the cost of using ~25% more memory.
+
+Having a conditional branch in the `add` query and adding the `char` array to the `int` array is rather slow, but since we only have to do it every 127 iterations, it doesn't cost us anything in the amortized sense. The processing time for the `sum` query increases, but not significantly — because it mostly depends on the slowest read rather than the number of iterations.
+
+**General range queries** can be supported the same way as in the Fenwick tree: just decompose the range $[l, r)$ as the difference of two prefix sums $[0, r)$ and $[0, l)$.
+
+This also works for some operations other than addition (multiplication modulo prime, xor, etc.), although they have to be *reversible:* there should be a way to quickly "cancel" the operation on the left prefix from the final result.
+
+**Non-reversible operations** can also be supported, although they should still satisfy some other properties:
+
+- They must be *associative:* $(a \circ b) \circ c = a \circ (b \circ c)$.
+- They must have an *identity element:* $a \circ e = e \circ a = a$.
+
+(Such algebraic structures are called [monoids](https://en.wikipedia.org/wiki/Monoid) if you're a snob.)
+
+Unfortunately, the prefix sum trick doesn't work when the operation is not reversible, so we have to switch to [option one](#wide-segment-trees) and store the results of these operations separately for each segment. This requires some significant changes to the queries:
+
+- The update query should replace one scalar at the leaf, perform a [horizontal reduction](/hpc/simd/reduction/#horizontal-summation) at the leaf node, and then continue upwards, replacing one scalar of its parent and so on.
+- The range reduction query should, separately for left and right borders, calculate a vector with vertically reduced values on their paths, combine these two vectors into one, and then reduce it horizontally to return the final answer. Note that we still need to use masking to replace values outside of query with neutral elements, and this time, it probably requires some conditional moves/blending and either $B \times B$ precomputed masks or using two masks to account for both left and right borders of the query.
+
+This makes both queries much slower — especially the reduction — but this should still be faster compared to the bottom-up segment tree.
+
+**Minimum** is a nice exception where the update query can be made slightly faster if the new value of the element is less than the current one: we can skip the horizontal reduction part and just update $\log_B n$ nodes using a scalar procedure.
+
+This works very fast when we mostly have such updates, which is the case, e.g., for the sparse-graph Dijkstra algorithm when we have more edges than vertices. For this problem, the wide segment tree can serve as an efficient fixed-universe min-heap.
+
+**Lazy propagation** can be done by storing a separate array for the delayed operations in a node. To propagate the updates, we need to go top to bottom (which can be done by simply reversing the direction of the `for` loop and using `k >> (h * b)` to calculate the `h`-th ancestor), [broadcast](/hpc/simd/moving/#broadcast) and reset the delayed operation value stored in the parent of the current node, and apply it to all values stored in the current node with SIMD.
+
+One minor problem is that for some operations, we need to know the lengths of the segments: for example, when we need to support a sum and a mass assignment. It can be solved by either padding the elements so that each segment on a layer is uniform in size, pre-calculating the segment lengths and storing them in the node, or using predication to check for the problematic nodes (there will be at most one on each layer).
+
+<!--
+
+**Persistent** trees
+
+We mostly focused on the prefix sum problem, but this general structure can be used for other problems handled by segment trees:
+
+- General sums and other reductions.
+- Range minimum sum queries.
+- Fixed-universe heaps.
+
+Some more exotic applications, reliant on there being pointers, are expectedly harder. To implement dynamic trees, we could store the mapping between the node number and the tree in a hash table. For more complicated cases, such as whether wide segment trees can help in implementing persistent trees is an open question.
+
+why b-ary Fenwick tree is not a good idea
+
+-->
+
+### Acknowledgements
+
+Many thanks to Giulio Ermanno Pibiri for collaborating on this case study, which is largely based on his 2020 paper "[Practical Trade-Offs for the Prefix-Sum Problem](https://arxiv.org/pdf/2006.14552.pdf)" co-authored with Rossano Venturini. I highly recommend reading the original article if you are interested in the details we've skipped through here for brevity.
+
+<!-- It has some more detailed discussions, as well as some other implementations or branchless top-down segment tree and why b-ary Fenwick tree is not a good idea. Intermediate structures we've skipped here. -->
+
+The code and some ideas regarding bottom-up segment trees were adapted from a 2015 blog post "[Efficient and easy segment trees](https://codeforces.com/blog/entry/18051)" by Oleksandr Bacherikov.
+
+## ที่มาและใบอนุญาต
+แปลจากบทความภาษาอังกฤษ “Segment Trees” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/segment-trees.md

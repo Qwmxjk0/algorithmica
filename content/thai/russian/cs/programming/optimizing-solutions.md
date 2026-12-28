@@ -27,9 +27,9 @@ draft: true
 ต่อไป มาดูโปรแกรมของคุณ สมมติว่าคุณใช้ตัวแปรแบบ bool 3 ตัว แบบ int 1 ตัว และอาร์เรย์ของ long long 1,000 ตัว โปรแกรมของคุณจะใช้ - $1000 \\cdot 8 + 3 + 4 = 8007$ ไบต์ โดย 1
 กิโลไบต์เท่ากับ 1024 ไบต์ ดังนั้นโปรแกรมของเราจึงใช้หน่วยความจำน้อยกว่า 8 กิโลไบต์ และ 1 เมกะไบต์เท่ากับ 1024 กิโลไบต์ ดังนั้นโปรแกรมของเราจึงใช้หน่วยความจำน้อยกว่า 1 เมกะไบต์มาก และแน่นอนว่าอยู่ภายใต้ข้อจำกัด
 นอกจากนี้ ควรจำไว้ว่า หากโซลูชันของคุณใช้การเรียกฟังก์ชันซ้ำ จะทำให้เกิดการใช้หน่วยความจำเพิ่มเติม แม้จะเพียงเล็กน้อยก็ตาม ซึ่งเป็นสิ่งสำคัญที่ต้องคำนึงถึงเมื่อเขียนโซลูชันที่ไวต่อข้อจำกัดด้านหน่วยความจำ
-[หมวดหมู่:การวิเคราะห์เวลาและหน่วยความจำ](Категория:Анализ_времени_и_памяти "wikilink")
-[หมวดหมู่:การจัดการเวลาและหน่วยความจำ](Категория:Работа_со_временем_и_памятью "wikilink")
+[หมวดหมู่:การวิเคราะห์เวลาและหน่วยความจำ](https://github.com/algorithmica-org/algorithmica/search?q=%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3A%D0%90%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%B8%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8)
+[หมวดหมู่:การจัดการเวลาและหน่วยความจำ](https://github.com/algorithmica-org/algorithmica/search?q=%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3A%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D1%81%D0%BE%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B5%D0%BC%20%D0%B8%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%D1%8E)
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/programming/optimizing-solutions.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/programming/optimizing-solutions.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/programming/optimizing-solutions.md

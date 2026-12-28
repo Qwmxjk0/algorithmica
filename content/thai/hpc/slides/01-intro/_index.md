@@ -41,36 +41,51 @@ $x + y$
 
 ## แบบจำลองการคำนวณของ RAM
 
-- มีชุด * elementary operations* (อ่าน, เขียน, บวก, คูณ, หาร)
+- มีชุด *elementary operations* (อ่าน, เขียน, บวก, คูณ, หาร)
 - แต่ละ operation ทำงานตามลำดับและมี *cost* คงที่
 - เวลารันประมาณผลรวมของ elementary operations ทั้งหมดถ่วงด้วย costs ของมัน
 
 ----
 
+![](https://en.algorithmica.org/hpc/complexity/img/cpu.png =400x)
+
 - "elementary operations" ของ CPU เรียกว่า *instructions*
 - "costs" ของพวกมันเรียกว่า *latencies* (วัดเป็น cycles)
 - Instructions เปลี่ยนสถานะของ CPU ที่เก็บในจำนวน *registers*
 - เพื่อแปลงเป็นเวลาจริง ให้บวก latencies ของ instructions ที่ทำงานทั้งหมด แล้วหารด้วย *clock frequency* (จำนวน cycles ที่ CPU เฉพาะทำต่อวินาที) <!-- .element: class="fragment" data-fragment-index="1" -->
-- ความเร็วสัญญาณนาฬิกาเปลี่ยนแปลงได้ การนับ cyclew.redd.it/6PIp0RLbdWFGFUOT6tFuufpMlplgWdnXWOmjuqkpMMU.jpg?auto=webp&s=9bed495f3dbb994d7cdda33cc114aba1cock-cycles/
+- ความเร็วสัญญาณนาฬิกาเปลี่ยนแปลงได้ การนับ cycle จึงมีประโยชน์สำหรับการวิเคราะห์มากกว่า <!-- .element: class="fragment" data-fragment-index="1" -->
+
+----
+
+![](https://external-preview.redd.it/6PIp0RLbdWFGFUOT6tFuufpMlplgWdnXWOmjuqkpMMU.jpg?auto=webp&s=9bed495f3dbb994d7cdda33cc114aba1cebd30e2 =400x)
+
+http://ithare.com/infographics-operation-costs-in-cpu-clock-cycles/
 
 ----
 
 ### Asymptotic complexity
 
-![](https://en.algorithmica.org/hpc/complexity/ =400x)
+![](https://en.algorithmica.org/hpc/complexity/img/complexity.jpg =400x)
 
 เมื่อ $n$ ใหญ่พอ เราสนใจเฉพาะ asymptotic complexity: $O(n) = O(1000 \cdot n)$
 
-$\implies$ costs ของ basic ops ไม่สำคัญ เพราะไม่ส่งผลต่อ complexity <!-- .element: cหรือไม่? <!-- .element: class="fragment" data-fragment-index="2" -->
+$\implies$ costs ของ basic ops ไม่สำคัญ เพราะไม่ส่งผลต่อ complexity <!-- .element: class="fragment" data-fragment-index="1" -->
+
+แต่เราจัดการกับ "sufficiently large" $n$ ได้จริงไหม? <!-- .element: class="fragment" data-fragment-index="2" -->
 
 ---
-e/Eniac.jpg/640px-Eniac.jpg =500x)
+
+เมื่อ complexity theory ถูกพัฒนาขึ้น คอมพิวเตอร์ก็แตกต่างไปจากปัจจุบัน
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Eniac.jpg/640px-Eniac.jpg =500x)
 
 เทอะทะ มีราคาแพง และโดยพื้นฐานช้า (เนื่องจากจำกัดความเร็วของแสง)
 
 ----
 
-![](https://researchresearch-news-wordpress-media-live.s3.eu-west-1.amazonaws.com/2022ร่กระจายเร็วขึ้น
+![](https://researchresearch-news-wordpress-media-live.s3.eu-west-1.amazonaws.com/2022/02/microchip_fingertip-738x443.jpg =500x)
+
+วงจรระดับไมโครช่วยให้สัญญาณเดินทางได้เร็วขึ้น
 
 ----
 
@@ -85,7 +100,7 @@ e/Eniac.jpg/640px-Eniac.jpg =500x)
 
 <div style="flex: 1; margin-top: -30px">
 
-![](https://en.algorithmica.org/hpc/complexity/ =450x)    
+![](https://en.algorithmica.org/hpc/complexity/img/lithography.png =450x)
 
 </div>
 
@@ -99,7 +114,15 @@ e/Eniac.jpg/640px-Eniac.jpg =500x)
 4. กัด [etch](https://en.wikipedia.org/wiki/Etching_(microfabrication)) ส่วนที่เปิดเผยทางเคมี
 5. นำ photoresist ที่เหลือออก
 
-(ยังมีอีก 40-50 ขั้นตอนตลอดหลายเดือนเพื่อทำography ทำให้เกิด:
+(ยังมีอีก 40-50 ขั้นตอนตลอดหลายเดือนเพื่อทำส่วนที่เหลือของ CPU ให้เสร็จ)
+
+</div>
+
+</div>
+
+----
+
+การพัฒนาไมโครชิปและ photolithography ช่วยให้เกิด:
 
 - ความถี่สัญญาณนาฬิกาที่สูงขึ้น
 - ความสามารถในการขยายกำลังการผลิต
@@ -128,7 +151,11 @@ MOS Technology 6502 (1975), Atari 2600 (1977), Apple II (1977), Commodore 64 (19
 
 $\implies$ แต่ละ "generation" ใหม่ควรมี total cost โดยประมาณเท่าเดิม แต่มีความถี่สูงขึ้น 40% และทรานซิสเตอร์สองเท่า
 
-(ซึ่งอาจใช้ เช่น เพื่อเพิ่ม instructions ใหม่หรือเพิ่ม word size) <!-- .element: class="fragm หยุดลง — เนื่องจากปัญหา *leakage*:
+(ซึ่งอาจใช้ เช่น เพื่อเพิ่ม instructions ใหม่หรือเพิ่ม word size) <!-- .element: class="fragment" data-fragment-index="1" -->
+
+----
+
+Around 2005, Dennard scaling หยุดลง — เนื่องจากปัญหา *leakage*:
 
 - ทรานซิสเตอร์มีขนาดเล็กมาก
 - $\implies$ สนามแม่เหล็กของพวกมันเริ่มรบกวนวงจรข้างเคียง
@@ -138,7 +165,7 @@ $\implies$ แต่ละ "generation" ใหม่ควรมี total cost �
 
 ----
 
-![](https://en.algorithmica.org/hpc/complexity/ =600x)
+![](https://en.algorithmica.org/hpc/complexity/img/dennard.ppm =600x)
 
 ขีดจำกัดของความเร็วสัญญาณนาฬิกา
 
@@ -149,7 +176,7 @@ $\implies$ แต่ละ "generation" ใหม่ควรมี total cost �
 - **Pipelining:** ซ้อนการทำงานของ sequential instructions เพื่อให้ส่วนต่าง ๆ ของ CPU ยุ่งอยู่เสมอ
 - **Out-of-order execution:** ไม่ต้องรอให้ instructions ก่อนหน้าทำงานเสร็จ
 - **Superscalar processing:** เพิ่มหน่วยประมวลผลที่ซ้ำกัน
-- *M
+- **Caching:** เพิ่มชั้นของหน่วยความจำที่เร็วขึ้นบนชิป เพื่อเร่งการเข้าถึง RAM
 - **SIMD:** เพิ่ม instructions ที่จัดการข้อมูล block ละ 128, 256 หรือ 512 bits
 - **Parallel computing:** เพิ่มหลาย cores ที่เหมือนกันบนชิป
 - **Distributed computing:** หลายชิปในเมนบอร์ดหรือหลายคอมพิวเตอร์
@@ -157,7 +184,7 @@ $\implies$ แต่ละ "generation" ใหม่ควรมี total cost �
 
 ----
 
-![](https://en.algorithmica.org/hpc/complexity/ =500x)
+![](https://en.algorithmica.org/hpc/complexity/img/die-shot.jpg =500x)
 
 สำหรับคอมพิวเตอร์สมัยใหม่ วิธี "นับการดำเนินการทั้งหมด" เพื่อทำนายประสิทธิภาพของอัลกอริทึมคลาดเคลื่อนหลาย order of magnitude
 
@@ -183,7 +210,7 @@ c = [[0
 for i in range(n):
     for j in range(n):
         for k in range(n):
-            c[i][j] += a[i][k] * b[k][j]
+            c[i][j] += a[i][k] * b[k][j];
 ```
 
 ใช้ 630 วินาทีหรือ 10.5 นาทีเพื่อคูณ matrices ขนาด $1024 \times 1024$ ด้วย plain Python
@@ -240,7 +267,7 @@ int main() {
         for (int j = 0; j < n; j++)
             for (int k = 0; k < n; k++)
                 c[i][j] += a[i][k] * b[k][j];
-    
+
     return 0;
 }
 ```
@@ -267,7 +294,7 @@ print(duration)
 ```
 
 BLAS ใช้ประมาณ 0.12 วินาที
-(เร็วกว่า auto-vectorized C ประมาณ 5 เท่า และเร็วกว่า plain Python ประมาณ 5250 เท่า)
+(เร็วกว่า auto-vectorized Cประมาณ 5 เท่า และเร็วกว่า plain Python ประมาณ 5250 เท่า)
 
 ## ที่มา
 

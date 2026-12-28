@@ -9,6 +9,6 @@ part: อื่นๆ
 
 วิธีหาคำตอบโดยประมาณมีประโยชน์เมื่อการคำนวณคำตอบที่แน่นอนทำได้ยากหรือไม่คุ้มค่า หรือเมื่อข้อมูลนำเข้าไม่แน่นอน คุณภาพของคำตอบสามารถประเมินได้จากการเปรียบเทียบกับคำตอบที่แน่นอน หากมี หรือจากการประเมินขอบเขตความคลาดเคลื่อน โดยเกณฑ์ทั่วไป ได้แก่ ประสิทธิภาพในการคำนวณและความแม่นยำที่จำเป็นต่อการนำไปใช้
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/numerical/_index.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/numerical/_index.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/numerical/_index.md

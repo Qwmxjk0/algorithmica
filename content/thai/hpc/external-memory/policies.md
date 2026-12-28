@@ -33,6 +33,8 @@ $$
 
 main idea ของ proof คือพิจารณา worst case scenario สำหรับ LRU มันจะ repeating series ของ $\frac{M}{B}$ distinct blocks: แต่ละ block เป็น new และดังนั้น LRU มี 100% cache misses ในขณะที่ $OPT_{M/2}$ สามารถ cache ครึ่งหนึ่งของพวกมัน (แต่ไม่ more เพราะมันมีเพียง half memory) ดังนั้น $LRU_M$ ต้อง fetch double จำนวน blocks ที่ $OPT_{M/2}$ does ซึ่ง basically สิ่งที่ inequality express และ anything better สำหรับ LRU จะ only weaken มัน
 
+![Dimmed blocks are cached by OPT but not LRU](../img/opt.png)
+
 นี่เป็น very relieving result มันหมายความว่า อย่างน้อยใน terms ของ asymptotic I/O complexity คุณแค่ assume ว่า eviction policy เป็น either LRU หรือ OPT — แล้วแต่สิ่งที่ easy สำหรับคุณ — do complexity analysis กับมัน และ result ที่คุณได้โดยปกติ transfer ไปทุก other reasonable cache replacement policy
 
 ### Implementing Caching
@@ -55,7 +57,3 @@ main idea ของ proof คือพิจารณา worst case scenario ส
 
 ## ที่มาและใบอนุญาต
 แปลจากบทความภาษาอังกฤษ “Eviction Policies” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/policies.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/opt.png)

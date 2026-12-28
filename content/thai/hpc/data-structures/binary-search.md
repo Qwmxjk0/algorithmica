@@ -23,7 +23,7 @@ first algorithm achieves สิ่งนี้โดยการ removing [branc
 
 -->
 
-the usual disclaimer: CPU เป็น [Zen 2](https://www.7-cpu.com/cpu/Zen2.html), RAM เป็น [DDR4-2666](/hpc/cpu-cache/) และ compiler ที่เรจะใช้โดย default เป็น Clang 10 performance บนเครื่องของคุณอาจแตกต่าง ดังนั้นฉัน highly encourage [ไปและทดสอบ](https://godbolt.org/z/14rd5Pnve) ด้วยตัวเอง
+the usual disclaimer: CPU เป็น [Zen 2](https://www.7-cpu.com/cpu/Zen2.html), RAM เป็น [DDR4-2666](/hpc/cpu-cache) และ compiler ที่เรจะใช้โดย default เป็น Clang 10 performance บนเครื่องของคุณอาจแตกต่าง ดังนั้นฉัน highly encourage [ไปและทดสอบ](https://godbolt.org/z/14rd5Pnve) ด้วยตัวเอง
 
 <!--
 
@@ -100,6 +100,14 @@ __lower_bound(_ForwardIterator __first, _ForwardIterator __last, const _Tp& __va
 }
 ```
 
+If the compiler is successful in removing the abstractions, it compiles to roughly the same machine code and yields roughly the same average latency, which [expectedly](/hpc/cpu-cache/latency) grows with the array size:
+
+![](../img/search-std.svg)
+
+Since most people don't implement binary search by hand, we will use `std::lower_bound` from Clang as the baseline.
+
+### The Bottleneck
+
 Before jumping to the optimized implementations, let's briefly discuss why binary search is slow in the first place.
 
 If you run `std::lower_bound` with [perf](/hpc/profiling/events), you'll see that it spends most of its time on a [conditional jump](/hpc/architecture/loops) instruction:
@@ -117,10 +125,10 @@ If you run `std::lower_bound` with [perf](/hpc/profiling/events), you'll see tha
   1.11 │    ↑ jg     35
 ```
 
-This [pipeline stall](/hpc/) stops the search from progressing, and it is mainly caused by two [factors](/hpc/pipelining/hazards):
+This [pipeline stall](/hpc) stops the search from progressing, and it is mainly caused by two [factors](/hpc/pipelining/hazards):
 
 - We suffer a *control hazard* because we have a [branch](/hpc/pipelining/branching) that is impossible to predict (queries and keys are drawn independently at random), and the processor has to halt for 10-15 cycles to flush the pipeline and fill it back on each branch mispredict.
-- We suffer a *data hazard* because we have to wait for the preceding comparison to complete, which in turn waits for one of its operands to be fetched from the memory — and it [may take](/hpc/cpu-cache/latency) anywhere between 0 and 300 cycles, depending on how it is located.
+- We suffer a *data hazard* because we have to wait for the preceding comparison to complete, which in turn waits for one of its operands to be fetched from the memory — and it [may take](/hpc/cpu-cache/latency) anywhere between 0 and 300 cycles, depending on where it is located.
 
 Now, let's try to get rid of these obstacles one by one.
 
@@ -159,7 +167,7 @@ int lower_bound(int x) {
 }
 ```
 
-This way, we only need to update the first element of the search interval with a [conditional move](/hpc/pipelining/branchless/) and halve its size on each iteration:
+This way, we only need to update the first element of the search interval with a [conditional move](/hpc/pipelining/branchless) and halve its size on each iteration:
 
 ```c++
 int lower_bound(int x) {
@@ -173,54 +181,104 @@ int lower_bound(int x) {
 }
 ```
 
-```c++
-int lower_bound(int x) {
-    int *base = t, len = n;
-    while (len > 1) {
-        int half = len / 2;
-        if (base[half - 1] < x) {
-            base += half;
-            len = len - half;
-        } else {
-            len = half;
-        }
-    }
-    return *base;
-}
-```
-
-```c++
-int lower_bound(int x) {
-    int *base = t, len = n;
-    while (len > 1) {
-        int half = len / 2;
-        if (base[half - 1] < x)
-            base += half;
-        len -= half; // = ceil(len / 2)
-    }
-    return *base;
-}
-```
-
 <!-- pre-compute base pointer for next iteration? -->
 
 สังเกตว่า loop นี้ไม่ always equivalent ให้ standard binary search เนื่องจากมัน always rounds *up* ขนาดของ search interval มัน accesses slightly different elements และอาจ pกว่าที่ต้องการ นอกจาก simplifying computations บนแต่ละ iteration มันยังทำให้จำนวน iterations constant หาก array size คงที่ removing branch mispredictions ทั้งหมด
 
 As typical สำหรับ predication trick นี้ very fragile ไป compiler optimizations — Depending บน compiler และ how function ถูก invoked มันอาจ still leave branch หรือ generate suboptimal code มัน works ดีบน Clang 10 yielding 2.5odo: update numbers -->
 
+<!-- todo: update numbers -->
+
+![](../img/search-branchless.svg)
+
 one interesting detail คือ มัน performs แย่กว่าบน large arrays มัน seems weird: total delay ถูก dominated โดย RAM latency และเนื่องจากมัน does roughly same memory accesses เป็น standard binary search มันควร roughly same หรือแม้ slightly ดีกว่า
 
-real question ที่คุณต้องถามไม่ใช่ทำไม branchless implementation แย่กว่า แต่ทำไม branchy version ดีกวave branching CPU สามารถ [speculate](/hpc/pipelining/branching/) บนหนึ่งของ branches และ start fetching หรือ left หรืd elements ด้วยกัน ตัวอย่างเช่น เร likely store element $\lfloor n/2 \rfloor$ ซึ่งเร request แรกสิ่งบนแต่ละ query ใน same cache line กับ $\lfloor n/2 \rfloor + 1$ ซึ่งเร almost never request
+The real question you need to ask is not why the branchless implementation is worse but why the branchy version is better. It happens because when you have branching, the CPU can [speculate](/hpc/pipelining/branching) on one of the branches and start fetching either the left or the right key before it can even confirm that it is the right one — which effectively acts as implicit [prefetching](/hpc/cpu-cache/prefetching).
+
+For the branchless implementation, this doesn't happen, as `cmov` is treated as every other instruction, and the branch predictor doesn't try to peek into its operands to predict the future. To compensate for this, we can prefetch the data in software by explicitly requesting the left and right child key:
+
+```c++
+int lower_bound(int x) {
+    int *base = t, len = n;
+    while (len > 1) {
+        int half = len / 2;
+        len -= half;
+        __builtin_prefetch(&base[len / 2 - 1]);
+        __builtin_prefetch(&base[half + len / 2 - 1]);
+        base += (base[half - 1] < x) * half;
+    }
+    return *base;
+}
+```
+
+<!-- todo: rerun this too -->
+
+With prefetching, the performance on large arrays becomes roughly the same:
+
+![](../img/search-branchless-prefetch.svg)
+
+The graph still grows faster as the branchy version also prefetches "grandchildren," "great-grandchildren," and so on — although the usefulness of each new speculative read diminishes exponentially as the prediction is less and less likely to be correct.
+
+In the branchless version, we could also fetch ahead by more than one layer, but the number of fetches we'd need also grows exponentially. Instead, we will try a different approach to optimize memory operations.
+
+## Optimizing the Layout
+
+The memory requests we perform during binary search form a very specific access pattern:
+
+![](../img/binary-search.png)
+
+How likely is it that the elements on each request are cached? How good is their [data locality](/hpc/external-memory/locality)?
+
+- *Spatial locality* seems to be okay for the last 3 to 4 requests that are likely to be on the same [cache line](/hpc/cpu-cache/cache-lines) — but all the previous requests require huge memory jumps.
+- *Temporal locality* seems to be okay for the first dozen or so requests — there aren't that many different comparison sequences of this length, so we will be comparing against the same middle elements over and over, which are likely to be cached.
+
+To illustrate how important the second type of cache sharing is, let's try to pick the element we will compare to on each iteration randomly among the elements of the search interval, instead of the middle one:
+
+```c++
+int lower_bound(int x) {
+    int l = 0, r = n - 1;
+    while (l < r) {
+        int m = l + rand() % (r - l);
+        if (t[m] >= x)
+            r = m;
+        else
+            l = m + 1;
+    }
+    return t[l];
+}
+```
+
+[Theoretically](#appendix-random-binary-search), this randomized binary search is expected to do 30-40% more comparisons than the normal one, but on a real computer, the running time goes ~6x on large arrays:
+
+![](../img/search-random.svg)
+
+This isn't just caused by the `rand()` call being slow. You can clearly see the point on the L2-L3 boundary where memory latency outweighs the random number generation and [modulo](/hpc/arithmetic/division). The performance degrades because all of the fetched elements are unlikely to be cached and not just some small suffix of them.
+
+Another potential negative effect is that of [cache associativity](/hpc/cpu-cache/associativity). If the array size is a multiple of a large power of two, then the indices of these "hot" elements will also be divisible by some large powers of two and map to the same cache line, kicking each other out. For example, binary searching over arrays of size $2^{20}$ takes about ~360ns per query while searching over arrays of size $(2^{20} + 123)$ takes ~300ns — a 20% difference. There are [ways](https://en.wikipedia.org/wiki/Fibonacci_search_technique) to fix this problem, but to not get distracted from more pressing matters, we are just going to ignore it: all array sizes we use are in the form of $\lfloor 1.17^k \rfloor$ for integer $k$ so that any cache side effects are unlikely.
+
+real question ที่คุณต้องถามไม่ใช่ทำไม branchless implementation แย่กว่า แต่ทำไม branchy version ดีกวave branching CPU สามารถ [speculate](/hpc/pipelining/branching) บนหนึ่งของ branches และ start fetching หรือ left หรืd elements ด้วยกัน ตัวอย่างเช่น เร likely store element $\lfloor n/2 \rfloor$ ซึ่งเร request แรกสิ่งบนแต่ละ query ใน same cache line กับ $\lfloor n/2 \rfloor + 1$ ซึ่งเร almost never request
 
 <!--  (sometimes literally never — if it is the first element in a search range of three, and it is indeed the lower bound, we just compare against the middle and deduce it has to be the first element without ever even fetching it) — this is not true -->
 
 นี่คือ heatmap ที่ visualizing expected frequency ของ comparisons สำหรับ 31-element array:
+
+![](../img/binary-heat.png)
+
+So, ideally, we'd want a memory layout where hot elements are grouped with hot elements, and cold elements are grouped with cold elements. And we can achieve this if we permute the array in a more cache-friendly way by renumbering them. The numeration we will use is actually half a millennium old, and chances are, you already know it.
+
+### Eytzinger Layout
+
+**Michaël Eytzinger** is a 16th-century Austrian nobleman known for his work on genealogy, particularly for a system for numbering ancestors called *ahnentafel* (German for "ancestor table").
+
+Ancestry mattered a lot back then, but writing down that data was expensive. *Ahnentafel* allows displaying a person's genealogy compactly, without wasting extra space by drawing diagrams.
 
 น lists คน direct ancestors ใน fixed sequence ของ ascent แรก คนเอง list เป็นหมายเลข 1 และจากนั้น recursively สำหรับแต่ละคน numbered $k$ father ของพวกเข list เป็น $2k$ และ mother เป็น $(2k+1)$
 
 นี่คือ example สำหรับ [Paul I](https://en.wikipedia.org/wiki/Paul_I_of_Russia) great-grandson ของ [Peter the Great](https://en.wikipedia.org/wiki/Peter_the_Great):
 
 1. Paul I
+2. Peter III (Paul's father)
+3. [Catherine II](https://en.wikipedia.org/wiki/Catherine_the_Great) (Paul's mother)
 4. Charles Frederick (Peter's father, Paul's paternal grandfather)
 5. Anna Petrovna (Peter's mother, Paul's paternal grandmother)
 6. Christian August (Catherine's father, Paul's maternal grandfather)
@@ -232,9 +290,17 @@ Apart จาก being compact มันมี nice properties บางอย่
 
 นี่คือ how layout นี้ looks เมื่อ applied กับ binary search:
 
+![Note that the tree is slightly imbalanced (because of the last layer is continuous)](../img/eytzinger.png)
+
+When searching in this layout, we just need to start from the first element of the array, and then on each iteration jump to either $2 k$ or $(2k + 1)$, depending on how the comparison went:
+
+![](../img/eytzinger-search.png)
+
 คุณสามารถ immediately see ว่าสิ่ง temporal locality ของมันดีกว่าl) เนื่องจาก elements ที่ closer ไป root ยิ่ง closer ไป beginning ของ array และดังนั้น more likely fetched จาก cache
 
-อีกวิธีที่จะดูมันคือ เร write ทุก even-indexed element ไป end ของ ne-indexed element ของ remaining ones ทันทีก่อนพวกมัน แลป็นแรก element 
+![](../img/eytzinger-heat.png)
+
+อีกวิธีที่จะดูมันคือ เร write ทุก even-indexed element ไป end ของ ne-indexed element ของ remaining ones ทันทีก่อนพวกมัน แลป็นแรก element
 
 ### Construction
 
@@ -299,7 +365,7 @@ eytzinger:  <u>6</u> <u>3</u> 7 <u>1</u> 5 8 9 0 <u>2</u> 4
 
 <!-- do we need the last comparison? -->
 
-ที่นี่เร query array ของ $[0, …, 9]$ สำหรับ lower bound ของ $x=3$ เร compare มันกับ $6$, $3$, $1$ และ $2$ go left-left-right-right และ end up กับ $k = 19$ ซึ่งแม้แต่ไม่ valid array index
+Here we query the array of $[0, …, 9]$ for the lower bound of $x=3$. We compare it against $6$, $3$, $1$, and $2$, go left-left-right-right, and end up with $k = 19$, which isn't even a valid array index.
 
 trick คือ notice ว่า เว้นแต่ answer เป็น last element ของ array เร compare `x` กับมันที่ some point และหลังจาก we've learned ว่ามันไม่ น้อยกว่า `x` เร go left เพียงครั้งเดียว และจากนั้น keep go (เนื่องจากเรจะ only be comparing `x` กับ lesser elements) ดังนั้นเพื่อ restore answer เรแค่ต้อง "cancel" some number ของ right turns และอีกหนึ่ง
 
@@ -315,7 +381,9 @@ int lower_bound(int x) {
 }
 ```
 
-เร run มัน และ… well มัน doesn't look *that* ดี:
+We run it, and… well, it doesn't look *that* good:
+
+![](../img/search-eytzinger.svg)
 
 latency บน smaller arrays บน par กับ branchless binary search impleming เนื่องจากมันแค่สอง lines of code — แต่ starts taking off มาก sooner เหตุผลคือ Eytzinger binary search ไม่ได้รับประโยชน์ของ spatial locality: last 3-4 elements ที่เรา compare กับ ไม่ใน same cache line อีกต่อไป และเรต้อง fetch พวกมันแยกกัน
 
@@ -329,7 +397,7 @@ if you think เกี่ยวกับมันลึกคุณอาจ obj
 
 เพื่อ hide memory latency เรสามารถใช้ software prefetching คล้ายกับ howissue สอง separate prefetch instructions สำหรับ left และ right child nodes เรสามารถ notice ว่าพวกมันเป็น neighbors ใน Eytzinger array: หนึ่งมี index $2 k$ และอีก $(2k + 1)$ ดังนั้น they likely ใน same cache line และเรสามารถใช้เพียงหนึ่ง instruction
 
- observation นี้ extends ไป grand-children ของ node `k` — พวกมันยังเก็บ sequentially: 
+observation นี้ extends ไป grand-children ของ node `k` — พวกมันยังเก็บ sequentially:
 
 ```
 2 * 2 * k           = 4 * k
@@ -347,7 +415,7 @@ if you think เกี่ยวกับมันลึกคุณอาจ obj
 \end{aligned}
 -->
 
-Their cache line can also be fetched with one instruction. Interesting… อะไรถ้าเร continue สิ่งนี้ และแทนที่จะ fetching direct children เร fetch ahead เป็นจำนวน descendants ที่เรสามารถ cramp เข้า one cache line? นี่จะเป็น $\frac{64}{4} = 16$ elements ของเรา great-great-grandchildren ที่มี indices จาก $16k$ ไป $(16k + 15)$
+Their cache line can also be fetched with one instruction. Interesting… what if we continue this, and instead of fetching direct children, we fetch ahead as many descendants as we can cramp into one cache line? That would be $\frac{64}{4} = 16$ elements, our great-great-grandchildren with indices from $16k$ to $(16k + 15)$.
 
 ตอนนี้ หากเร prefetch เพียงหนึ่งใน 16 elements เหล่านั้น เรprobably เพียงได้ some แต่ไม่ all ของพวกมัน เนื่องจากพวกมันอาจ cross cache line boundary เรสามารถ prefetch แรก *and* last element แต่เพื่อ get away กับเพียงหนึ่ง memory request เรต้อง notice ว่า index ของแรก element $16k$ เป็นหารด้วย $16$ ลงตัว ดังนั้น memory address ของมันจะเป็น base address ของ array บวก something ที่หารด้วย $16 \cdot 4 = 64$ ลงตัว ซึ่งเป็น cache line size. หาก array จะ begin บน cache line แล้ว elements เหล่านี้ $16$ great-great-grandchildren จะ guaranteed อยู่บน single cache line ซึ่งเป็น just สิ่งที่เรต้องการ
 
@@ -371,6 +439,12 @@ int lower_bound(int x) {
 }
 ```
 
+The performance on large arrays improves 3-4x from the previous version and ~2x compared to `std::lower_bound`. Not bad for just two more lines of code:
+
+![](../img/search-eytzinger-prefetch.svg)
+
+Essentially, what we do here is hide the latency by prefetching four steps ahead and overlapping memory requests. Theoretically, if the compute didn't matter, we would expect a ~4x speedup, but in reality, we get a somewhat more moderate speedup.
+
 We can also try to prefetch further than that four steps ahead, and we don't even have to use more than one prefetch instruction for that: we can try to request only the first cache line and rely on the hardware to prefetch its neighbors. This trick may or may not improve actual performance — depends on the hardware:
 
 ```c++
@@ -381,19 +455,25 @@ Also, note that the last few prefetch requests are actually not needed, and in f
 
 This prefetching technique allows us to read up to four elements ahead, but it doesn't really come for free — we are effectively trading off excess memory [bandwidth](/hpc/cpu-cache/bandwidth) for reduced [latency](/hpc/cpu-cache/latency). If you run more than one instance at a time on separate hardware threads or just any other memory-intensive computation in the background, it will significantly [affect](/hpc/cpu-cache/sharing) the benchmark performance.
 
-But we can do better. Instead of fetching four cache lines at a time, we could fetch four times *fewer* cache lines. And in the [next section](../s-tree), we will explore the approach.
+But we can do better. Instead of fetching four cache lines at a time, we could fetch four times *fewer* cache lines. And in the [next section](/hpc/data-structures/s-tree), we will explore the approach.
+
+<!--
+
+But that was a small detour. Let's get back to optimizing for *large* arrays.
+
+[Part 2](https://algorithmica.org/en/b-tree) explores efficient implementation of implicit static B-trees in bandwidth-constrained environment.
+
+-->
 
 ### Removing the Last Branch
 
 Just one finishing touch: did you notice the bumpiness of the Eytzinger search? This isn't random noise — let's zoom in:
 
-The latency is ~10ns higher for the array sizes in the form of $1.5 \\cdot 2^k$. These are mispredicted branches from the loop itself — the last branch, to be exact. When the array size is far from a power of two, it is hard to predict whether the loop will make $\\lfloor \\log_2 n \\rfloor$ or $\\lfloor \\log_2 n \\rfloor + 1$ iterations, so we have a 50% chance to suffer exactly one branch mispredict.
+![](../img/search-eytzinger-small.svg)
+
+The latency is ~10ns higher for the array sizes in the form of $1.5 \cdot 2^k$. These are mispredicted branches from the loop itself — the last branch, to be exact. When the array size is far from a power of two, it is hard to predict whether the loop will make $\lfloor \log_2 n \rfloor$ or $\lfloor \log_2 n \rfloor + 1$ iterations, so we have a 50% chance to suffer exactly one branch mispredict.
 
 One way to address it is to pad the array with infinities to the closest power of two, but this wastes memory. Instead, we get rid of that last branch by always executing a constant minimum number of iterations and then using predication to optionally make the last comparison against some dummy element — that is guaranteed to be less than $x$ so that its comparison will be canceled:
-
-```c++
-__builtin_prefetch(t + k * 32);
-```
 
 ```c++
 t[0] = -1; // an element that is less than x
@@ -414,33 +494,108 @@ int lower_bound(int x) {
 }
 ```
 
-## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Binary Search” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/binary-search.md
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/search-std.svg)
-
-![](../img/search-branchless.svg)
-
-![](../img/search-branchless-prefetch.svg)
-
-![](../img/binary-search.png)
-
-![](../img/search-random.svg)
-
-![](../img/binary-heat.png)
-
-![](../img/eytzinger.png)
-
-![](../img/eytzinger-search.png)
-
-![](../img/eytzinger-heat.png)
-
-![](../img/search-eytzinger.svg)
-
-![](../img/search-eytzinger-prefetch.svg)
-
-![](../img/search-eytzinger-small.svg)
+The graph is now smooth, and on small arrays, it is just a couple of cycles slower than the branchless binary search:
 
 ![](../img/search-eytzinger-branchless.svg)
+
+Interestingly, now GCC fails to replace the branch with `cmov`, but Clang doesn't. 1-1.
+
+### Appendix: Random Binary Search
+
+By the way, finding the exact expected number of comparisons for random binary search is quite an interesting math problem in and of itself. Try solving it yourself first!
+
+The way to compute it *algorithmically* is through dynamic programming. If we denote $f_n$ as the expected number of comparisons to find a random lower bound on a search interval of size $n$, it can be calculated from the previous $f_n$ by considering all the $(n - 1)$ possible splits:
+
+$$
+f_n = \sum_{l = 1}^{n - 1} \frac{1}{n-1} \cdot \left( f_l \cdot \frac{l}{n} + f_{n - l} \cdot \frac{n - l}{n} \right) + 1
+$$
+
+Directly applying this formula gives us an $O(n^2)$ algorithm, but we can optimize it by rearranging the sum like this:
+
+$$
+\begin{aligned}
+f_n &= \sum_{i = 1}^{n - 1} \frac{ f_i \cdot i + f_{n - i} \cdot (n - i) }{ n \cdot (n - 1) } + 1
+\\  &= \frac{2}{n \cdot (n - 1)} \cdot \sum_{i = 1}^{n - 1} f_i \cdot i + 1
+\end{aligned}
+$$
+
+To update $f_n$, we only need to calculate the sum of $f_i \cdot i$ for all $i < n$. To do that, let's introduce two new variables:
+
+$$
+g_n = f_n \cdot n,
+\;\;
+s_n = \sum_{i=1}^{n} g_n
+$$
+
+Now they can be sequentially calculated as:
+
+$$
+\begin{aligned}
+g_n &= f_n \cdot n
+     = \frac{2}{n-1} \cdot \sum_{i = 1}^{n - 1} g_i + n
+     = \frac{2}{n - 1} \cdot s_{n - 1} + n
+\\ s_n &= s_{n - 1} + g_n
+\end{aligned}
+$$
+
+This way we get an $O(n)$ algorithm, but we can do even better. Let's substitute $g_n$ in the update formula for $s_n$:
+
+$$
+\begin{aligned}
+s_n &= s_{n - 1} + \frac{2}{n - 1} \cdot s_{n - 1} + n
+\\  &= (1 + \frac{2}{n - 1}) \cdot s_{n - 1} + n
+\\  &= \frac{n + 1}{n - 1} \cdot s_{n - 1} + n
+\end{aligned}
+$$
+
+<!-- todo: can we simplify the proof and get rid of r? -->
+
+The next trick is more complicated. We define $r_n$ like this:
+
+$$
+\begin{aligned}
+r_n &= \frac{s_n}{n}
+\\  &= \frac{1}{n} \cdot \left(\frac{n + 1}{n - 1} \cdot s_{n - 1} + n\right)
+\\  &= \frac{n + 1}{n} \cdot \frac{s_{n - 1}}{n - 1} + 1
+\\  &= \left(1 + \frac{1}{n}\right) \cdot r_{n - 1} + 1
+\end{aligned}
+$$
+
+We can substitute it into the formula we got for $g_n$ before:
+
+$$
+g_n = \frac{2}{n - 1} \cdot s_{n - 1} + n = 2 \cdot r_{n - 1} + n
+$$
+
+Recalling that $g_n = f_n \cdot n$, we can express $r_{n - 1}$ using $f_n$:
+
+$$
+f_n \cdot n = 2 \cdot r_{n - 1} + n
+\implies
+r_{n - 1} = \frac{(f_n - 1) \cdot n}{2}
+$$
+
+Final step. We've just expressed $r_n$ through $r_{n - 1}$ and $r_{n - 1}$ through $f_n$. This lets us express $f_{n + 1}$ through $f_n$:
+
+$$
+\begin{aligned}
+&&\quad r_n &= \left(1 + \frac{1}{n}\right) \cdot r_{n - 1} + 1
+\\ &\Rightarrow & \frac{(f_{n + 1} - 1) \cdot (n + 1)}{2} &= \left(1 + \frac{1}{n}\right) \cdot \frac{(f_n - 1) \cdot n}{2} + 1
+\\ &&&= \frac{n + 1}{2} \cdot (f_n - 1) + 1
+\\ &\Rightarrow & (f_{n + 1} - 1) &= (f_{n} - 1) + \frac{2}{n + 1}
+\\ &\Rightarrow &f_{n + 1} &= f_{n} + \frac{2}{n + 1}
+\\ &\Rightarrow &f_{n} &= f_{n - 1} + \frac{2}{n}
+\\ &\Rightarrow &f_{n} &= \sum_{k = 2}^{n} \frac{2}{k}
+\end{aligned}
+$$
+
+The last expression is double the [harmonic series](https://en.wikipedia.org/wiki/Harmonic_series_(mathematics)), which is well known to approximate $\ln n$ as $n \to \infty$. Therefore, the random binary search will perform $\frac{2 \ln n}{\log_2 n} = 2 \ln 2 \approx 1.386$ more comparisons compared to the normal one.
+
+### Acknowledgements
+
+Thanks to Marshall Lochbaum for [providing](https://github.com/algorithmica-org/algorithmica/issues/57) the proof for the random binary search. No way I could do it myself.
+
+I also stole these lovely layout visualizations from some blog a long time ago, but I don't remember the name of the blog and what license they had, and inverse image search doesn't find them anymore. If you don't sue me, thank you, whoever you are!
+
+## ที่มาและใบอนุญาต
+แปลจากบทความภาษาอังกฤษ “Binary Search” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/binary-search.md

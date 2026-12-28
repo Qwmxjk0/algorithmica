@@ -105,7 +105,7 @@ StatusType dfs(int v) {
 
 กราฟทั่วไปของเกมแบบมินิมักซ์มีลักษณะดังนี้:
 
-<img width='400px' src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Minimax.svg/400px-Minimax.svg.png'>
+<img width='400px' src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Minimax.svg/330px-Minimax.svg.png'>
 
 ในโหนดที่ไม่ใช่ใบ จะบันทึกค่าของเกมในซับทรีต่าง ๆ เมื่อทั้งคู่แข่งเล่นอย่างเหมาะสมที่สุด
 
@@ -135,7 +135,7 @@ StatusType dfs(int v) {
 
 ### การตัดแบบอัลฟา-เบตา
 
-<img width='500px' src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/AB_pruning.svg/400px-AB_pruning.svg.png">
+<img width='500px' src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/AB_pruning.svg/330px-AB_pruning.svg.png">
 
 ให้พิจารณามินิมักซ์มาตรฐาน บนภาพ ในโหนดที่ไม่ใช่ใบจะเขียนค่าชนะของผู้เล่นที่ได้เดินจากโหนดนั้นก่อน
 
@@ -314,5 +314,7 @@ int main() {
 ```
 
 แปลจากต้นฉบับภาษารัสเซียของ Algorithmica (Sergey Slotin / Algorithmica) ตามสัญญาอนุญาต CC BY-SA 4.0 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica
+
+รูป Minimax และ AB pruning ใช้ภาพขนาดย่อ 330px จาก Wikimedia Commons แทนลิงก์ภาพขนาดย่อเดิมที่ไม่สามารถเข้าถึงได้
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/games/games-on-graphs.md

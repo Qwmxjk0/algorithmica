@@ -3,7 +3,7 @@ title: Statistical Profiling
 weight: 2
 ---
 
-[Instrumentation](../instrumentation) เป็นวิธี profiling ที่ค่อนข้างน่าเบื่อ โดยเฉพาะหากคุณสนใจหลายส่วนเล็ก ๆ ของโปรแกรม แม้เครื่องมือจะช่วยทำให้บางส่วนเป็นอัตโนมัติ แต่ก็ยังไม่ช่วยเก็บสถิติแบบละเอียดได้เพราะ overhead โดยธรรมชาติ
+[Instrumentation](/hpc/profiling/instrumentation) เป็นวิธี profiling ที่ค่อนข้างน่าเบื่อ โดยเฉพาะหากคุณสนใจหลายส่วนเล็ก ๆ ของโปรแกรม แม้เครื่องมือจะช่วยทำให้บางส่วนเป็นอัตโนมัติ แต่ก็ยังไม่ช่วยเก็บสถิติแบบละเอียดได้เพราะ overhead โดยธรรมชาติ
 
 อีกแนวทางหนึ่งที่รบกวนน้อยกว่าคือหยุดการทำงานของโปรแกรมเป็นช่วงสุ่ม แล้วดูตำแหน่งของ instruction pointer จำนวนครั้งที่ pointer หยุดอยู่ในแต่ละฟังก์ชันจะแปรผันโดยประมาณกับเวลารวมที่ใช้ประมวลผลฟังก์ชันเหล่านั้น คุณยังได้ข้อมูลมีประโยชน์อื่น เช่น ฟังก์ชันใดเรียกฟังก์ชันใด จากการตรวจ [call stack](/hpc/architecture/functions)
 
@@ -124,7 +124,7 @@ Overhead  Command  Shared Object        Symbol
 
 คอลัมน์ซ้ายคือเศษส่วนของครั้งที่ instruction pointer หยุดบนบรรทัดเฉพาะ คุณเห็นว่าเราใช้เวลาประมาณ 65% บน jump instruction เพราะมี comparison operator ก่อนหน้า ซึ่งบ่งชี้ว่า control flow รอที่นั่นเพื่อตัดสิน comparison
 
-เนื่อง [pipelining](/hpc/pipelining) และ out-of-order execution มีความซับซ้อน "now" จึงไม่ใช่ concept ที่กำหนดได้ดีใน modern CPUs ข้อมูลจึงไม่แม่นยำเล็กน้อยเมื่อ instruction pointer เคลื่อนไปข้างหน้าหน่อย ข้อมูลระดับ instruction ยังมีประโยชน์ แต่ที่ระดับแต่ละ cycle เราต้องเปลี่ยนไปใช้ [b sesuatu ที่แม่นยำกว่า](../simulation)
+เนื่อง [pipelining](/hpc/pipelining) และ out-of-order execution มีความซับซ้อน "now" จึงไม่ใช่ concept ที่กำหนดได้ดีใน modern CPUs ข้อมูลจึงไม่แม่นยำเล็กน้อยเมื่อ instruction pointer เคลื่อนไปข้างหน้าหน่อย ข้อมูลระดับ instruction ยังมีประโยชน์ แต่ที่ระดับแต่ละ cycle เราต้องเปลี่ยนไปใช้ [b sesuatu ที่แม่นยำกว่า](/hpc/profiling/simulation)
 
 <!-- flame graphs -->
 

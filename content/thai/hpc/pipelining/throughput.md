@@ -5,10 +5,10 @@ weight: 4
 
 Optimizing สำหรับ *latency* มักต่างจาก optimizing สำหรับ *throughput* มาก:
 
-- เมื่อ optimizing data structure queries หรือ small one-time หรือ branchy algorithms คุณต้อง [look up latencies](../tables) ของ instructions ของมัน mentally construct execution graph ของ computation แล้วพยายาม reorganize มันเพื่อให้ critical path สั้นลง
+- เมื่อ optimizing data structure queries หรือ small one-time หรือ branchy algorithms คุณต้อง [look up latencies](/hpc/pipelining/tables) ของ instructions ของมัน mentally construct execution graph ของ computation แล้วพยายาม reorganize มันเพื่อให้ critical path สั้นลง
 - เมื่อ optimizing hot loops และ large-dataset algorithms คุณต้อง look up throughputs ของ instructions ของมัน นับว่ามันถูกใช้กี่ครั้งต่อ iteration กำหนดว่าใด bottleneck แล้วพยายาม restructure loop เพื่อให้ใช้น้อยลง
 
-คำแนะนำสุดท้ายใช้ได้เฉพาะกับ *data-parallel* loops ซึ่งแต่ละ iteration เป็นอิสระอย่างสมบูรณ์จาก previous one เมื่อมี interdependency บางอย่างระหว่าง consecutive iterations อาจมี pipeline stall ที่เกิดจาก [data hazard](../hazards) เนื่องจาก next iteration รอ previous one ให้ complete
+คำแนะนำสุดท้ายใช้ได้เฉพาะกับ *data-parallel* loops ซึ่งแต่ละ iteration เป็นอิสระอย่างสมบูรณ์จาก previous one เมื่อมี interdependency บางอย่างระหว่าง consecutive iterations อาจมี pipeline stall ที่เกิดจาก [data hazard](/hpc/pipelining/hazards) เนื่องจาก next iteration รอ previous one ให้ complete
 
 ### Example
 

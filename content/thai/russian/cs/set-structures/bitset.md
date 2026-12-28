@@ -135,6 +135,6 @@ t gauss(matrix a) {
 
 การดำเนินการกับบิตเซ็ต (bitset) สามารถนำไปใช้งานได้อย่างค่อนข้างตรงไปตรงมา เพียงใช้ลูปที่มีตรรกะค่อนข้างเรียบง่าย และสุดท้ายคอมไพเลอร์ก็จะจัดการทุกอย่างให้เอง โดยไม่ต้องอาศัย “เวทมนตร์มืด” ใด ๆ
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/set-structures/bitset.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/set-structures/bitset.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/set-structures/bitset.md

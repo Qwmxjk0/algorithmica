@@ -1,5 +1,9 @@
+{{- $destination := .Destination -}}
+{{- if and (strings.HasPrefix $destination "/") (not (strings.HasPrefix $destination "//")) -}}
+  {{- $destination = relURL $destination -}}
+{{- end -}}
 <figure class="article-figure">
-  <img src="{{ .Destination | safeURL }}"
+  <img src="{{ $destination | safeURL }}"
     {{- with .PlainText }} alt="{{ . }}"{{ end -}}
     {{- with .Title }} title="{{ . }}"{{ end -}}
     loading="lazy">

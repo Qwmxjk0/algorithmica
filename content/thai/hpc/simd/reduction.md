@@ -22,7 +22,7 @@ $$
 s_i = \sum_{j=0}^{n / 8} a_{8 \cdot j + i }
 $$
 
-หากเรา store 8 accumulators เหล่านี้ใน single 256-bit vector เราสามารถ update ทั้งหมดพร้อมกันโดย adding consecutive 8-element segments ของ array ด้วย [vector extensions](../x86-simd) สิ่งนี้ straightforward:
+หากเรา store 8 accumulators เหล่านี้ใน single 256-bit vector เราสามารถ update ทั้งหมดพร้อมกันโดย adding consecutive 8-element segments ของ array ด้วย [vector extensions](https://github.com/algorithmica-org/algorithmica/search?q=..%2Fx86-simd) สิ่งนี้ straightforward:
 
 ```c++
 int sum_simd(v8si *a, int n) {
@@ -50,7 +50,7 @@ int sum_simd(v8si *a, int n) {
 
 ### Instruction-Level Parallelism
 
-Implementation ของเร match สิ่งที่คอมไพเลอร์ผลิตโดยอัตโนมัติ แต่จริง ๆ suboptimal: เมื่อเราใช้เพียงหนึ่ง accumulator [เราต้องรอ](/hpc/pipelining/throughput) หนึ่ง cycle ระหว่าง loop iterations เพื่อ vector addition ให้ complete ขณะที่ [throughput](/hpc/pipelining/tables/) ของ corresponding instruction คือ 2 บน microarchitecture นี้
+Implementation ของเร match สิ่งที่คอมไพเลอร์ผลิตโดยอัตโนมัติ แต่จริง ๆ suboptimal: เมื่อเราใช้เพียงหนึ่ง accumulator [เราต้องรอ](/hpc/pipelining/throughput) หนึ่ง cycle ระหว่าง loop iterations เพื่อ vector addition ให้ complete ขณะที่ [throughput](/hpc/pipelining/tables) ของ corresponding instruction คือ 2 บน microarchitecture นี้
 
 หากเราอีกครั้ง divide array ใน $B \geq 2$ parts และใช้ *separate* accumulator แต่ละ มันช่วย saturate throughput ของ vector addition และเพิ่ม performance เป็นสองเท่า:
 
@@ -90,6 +90,8 @@ int sum_simd(v8si *a, int n) {
 
 แม้ว่าการ extract และบวกทุก scalar หนึ่งต่อหนึ่งใช้เพียง constant number ของ cycles แต่มันคำนวณเร็วกว่าเล็กน้อยด้วย [special instruction](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#techs=AVX,AVX2&text=_mm256_hadd_epi32&expand=2941) ที่บวก pairs ของ adjacent elements ใน register
 
+![Horizontal summation in SSE/AVX โดย note ว่า output ถูกเก็บ: การ interleave (a b a b) ทั่วไปสำหรับ reducing operations](../img/hsum.png)
+
 เนื่องจากเป็น very specific operation มันทำได้เฉพาะด้วย SIMD intrinsics — แม้ว่าคอมไพเลอร์น่าจะ emits approximately same procedure สำหรับ scalar code อยู่แล้ว:
 
 ```c++
@@ -109,9 +111,5 @@ int hsum(__m256i x) {
 ## ที่มา
 
 บทความต้นฉบับภาษาอังกฤษ: [Reductions](https://en.algorithmica.org/hpc/simd/reduction) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
-
-## ภาพประกอบต้นฉบับ
-
-![](../img/hsum.png)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/simd/reduction.md

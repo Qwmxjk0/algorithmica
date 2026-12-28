@@ -14,14 +14,14 @@ set<int> s;
 
 s.insert(3); // s = {3}
 s.insert(2); // s = {2, 3}
-s.size();    // вернет |s| = 2
+s.size();    // คืนค่า |s| = 2
 
-s.insert(3); // 3 не будет добавлено ещё раз, так как уже присутствует в множестве
+s.insert(3); // 3 จะไม่ถูกเพิ่มอีกครั้ง เพราะมีอยู่ในเซตแล้ว
 s.size();    // |s| = 2
 
-// присутствует ли в множестве элемент:
-s.count(3);  // вернет 1
-s.count(5);  // вернет 0
+// มีองค์ประกอบนี้อยู่ในเซตหรือไม่:
+s.count(3);  // คืนค่า 1
+s.count(5);  // คืนค่า 0
 
 s.erase(3);  // s = {2}
 s.insert(6); // s = {2, 6}
@@ -33,23 +33,23 @@ s.insert(6); // s = {2, 6}
 
 สามารถหาจุดเริ่มต้นของ `set` (องค์ประกอบที่น้อยที่สุด) ได้ผ่าน `.begin()` และจุดสิ้นสุดได้ผ่าน `.end()` โปรดสังเกตว่า `.end()` เช่นเดียวกับตัววนซ้ำทั้งหมด ชี้ไปยังปลายของช่วงครึ่งเปิด นั่นคือ ชี้ไปยังองค์ประกอบที่ไม่มีอยู่จริงซึ่งอยู่ถัดจากองค์ประกอบสุดท้าย
 ```cpp
-auto it = s.find(2); // возвращает итератор на элемент или `end`, если элемента нет
-++it;                // найти следующий элемент
+auto it = s.find(2); // คืน iterator ไปยังองค์ประกอบหรือ `end` หากไม่มีองค์ประกอบ
+++it;                // หาองค์ประกอบถัดไป
 int x = *it;         // x = 6 
 
-s.lower_bound(1); // вернет 2, так как это первый элемент >= 1
-s.upper_bound(2); // вернет 6, так как это первый элемент > 2
+s.lower_bound(1); // คืน 2 เพราะเป็นองค์ประกอบแรกที่ >= 1
+s.upper_bound(2); // คืน 6 เพราะเป็นองค์ประกอบแรกที่ > 2
 
 auto it = s.upper_bound(10);
 if (it == s.end()) {
-    // аккуратно: если разыменуете it, получите undefined behavior!
+    // ระวัง: หากยกตัวแปร it จะเกิด undefined behavior!
 }
 
-// вывод всех элементов сета в порядке возрастания с использованием итераторов
+// แสดงองค์ประกอบทั้งหมดของเซตตามลำดับจากน้อยไปมากโดยใช้ iterator
 for (auto it = s.begin(); it != s.end(); ++it)
     cout << *it << " ";
 
-// но для таких целей лучше использовать range-based for loop
+// แต่สำหรับวัตถุประสงค์นี้ range-based for loop ดีกว่า
 for (int x : s)
     cout << x << " ";
 ```
@@ -64,6 +64,4 @@ for (int x : s)
 
 นอกจากนี้ยังมีเวอร์ชันของคอนเทนเนอร์ทั้งหมดเหล่านี้ที่ใช้ฮีชเทเบิลแทนต้นไม้ ได้แก่ `unordered_set`, `unordered_map`, `unordered_multiset` และ `unordered_multimap` ในคอนเทนเนอร์เหล่านี้ การค้นหา การลบ และการแทรกใช้เวลาแบบเฉลี่ยคงที่ แต่ไม่มี `lower_bound` และไม่รองรับการวนซ้ำตามลำดับ
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/tree-structures/stl-trees.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
-ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/tree-structures/stl-trees.md
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/tree-structures/stl-trees.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

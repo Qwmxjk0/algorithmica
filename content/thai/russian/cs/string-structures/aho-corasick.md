@@ -12,7 +12,7 @@ published: true
 
 อย่างเป็นทางการ กำหนดชุดสตริง $s_1,s_2,\ldots,s_m$ จากอักษร $k$ โดยมีความยาวรวม $n$ เรียกชุดนี้ว่า *พจนานุกรม* และกำหนดข้อความยาว $t$ ต้องตรวจว่ามีคำใดจากพจนานุกรมปรากฏในข้อความอย่างน้อยหนึ่งครั้งหรือไม่ และหากมี ปรากฏที่ตำแหน่งใดบ้าง
 
-เราสามารถแก้ปัญหานี้ได้ เช่น ในเวลา $O(n\cdot|t|)$ โดยตรวจคำแต่ละคำ หรือในเวลา $O(\max|s_i|\cdot|t|)$ โดย [แฮช](../../hashing) สตรึงย่อยทั้งหมดที่มีความยาวสั้น แต่ต้องการวิธีที่ขยายขนาดได้ในเวลา $O(|t|)$ และเราจะสร้าง *ออโตมาตา* ที่แก้ปัญหานี้
+เราสามารถแก้ปัญหานี้ได้ เช่น ในเวลา $O(n\cdot|t|)$ โดยตรวจคำแต่ละคำ หรือในเวลา $O(\max|s_i|\cdot|t|)$ โดย [แฮช](/russian/cs/hashing) สตรึงย่อยทั้งหมดที่มีความยาวสั้น แต่ต้องการวิธีที่ขยายขนาดได้ในเวลา $O(|t|)$ และเราจะสร้าง *ออโตมาตา* ที่แก้ปัญหานี้
 
 อัลกอริทึม Aho–Corasick ตั้งชื่อตามผู้สร้าง Alfred Aho และ Margaret Corasick ใช้เวลาและหน่วยความจำ $O(nk)$ ในการสร้าง *ไทรเอ* สำหรับชุดสตริง แล้วสร้าง *ออโตมาตา* จากไทรเอนั้น เพื่อนำไปใช้กับงานสตริงอื่น ๆ อีกมาก อัลกอริทึมนี้คิดค้นในปี 1975 และถูกใช้อย่างแพร่หลายในการประมวลผลข้อความแบบสตรีมมิ่ง เช่น ยูทิลิตี [grep](https://en.wikipedia.org/wiki/Grep)
 
@@ -130,6 +130,6 @@ Vertex* go(Vertex *v, int c) {
 
 การสร้างออโตมาตาผ่าน `bfs` มีประสิทธิภาพและ “สะอาด” กว่า — สถานะของสตริงที่ยาวกว่าขึ้นอยู่กับสตริงที่สั้นกว่าเท่านั้น จึงสามารถปล่อยคลื่นจากโหนดรากได้ — แต่วิธีนี้เข้าใจและนำไปใช้งานได้ยากกว่า
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/string-structures/aho-corasick.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/string-structures/aho-corasick.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/string-structures/aho-corasick.md

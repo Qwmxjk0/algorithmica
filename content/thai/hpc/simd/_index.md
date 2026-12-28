@@ -39,18 +39,17 @@ int main() {
 
 [^avx512]: เริ่มจาก AVX512 backward compatibility ไม่ถูก maintain อีกต่อไป: มี "flavors" หลายแบบ tailored ให้ความต้องการเฉพาะ เช่น data compression, encryption หรือ machine learning
 
-คอมไพเลอร์มักทำงานได้ดีในการ rewrite simple loops ด้วย SIMD instructions เหมือนกรณีข้างบน Optimization นี้เรียกว่า [auto-vectorization](auto-vectorization) และเป็นวิธีที่นิยมที่สุดในการใช้ SIMD
+คอมไพเลอร์มักทำงานได้ดีในการ rewrite simple loops ด้วย SIMD instructions เหมือนกรณีข้างบน Optimization นี้เรียกว่า [auto-vectorization](/hpc/simd/auto-vectorization) และเป็นวิธีที่นิยมที่สุดในการใช้ SIMD
 
 ปัญหาคือมันใช้ได้เฉพาะ loops บางประเภท และแม้ในกรณีนั้นมักได้ผลลัพธ์ suboptimal เพื่อเข้าใจ limitations ของมันเราต้องลงมือและสำรวจเทคโนโลยีนี้ในระดับที่ต่ำกว่า ซึ่งเป็นสิ่งที่เราจะทำในบทนี้
+
+![SIMD](img/simd.png)
+
+![ส่วนขยาย Intel SIMD extensions](img/intel-extensions.webp)
 
 ## ที่มา
 
 บทความต้นฉบับภาษาอังกฤษ: [SIMD Parallelism](https://en.algorithmica.org/hpc/simd/) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
 
-## ภาพประกอบต้นฉบับ
-
-![](img/simd.png)
-
-![](img/intel-extensions.webp)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/simd/_index.md

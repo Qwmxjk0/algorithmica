@@ -65,6 +65,6 @@ $$
 $$
 เห็นได้ชัดว่าใน $0$ นาที จะไม่สามารถพิมพ์ $n$ แผ่นได้ และใน $x \cdot n$ นาที เครื่องพิมพ์เครื่องแรกจะพิมพ์ได้เพียง $n$ แผ่นเท่านั้น ดังนั้น $0$ และ $xn$ จึงเป็นขอบเขตเริ่มต้นที่เหมาะสมสำหรับการค้นหาทวิภาค
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/interactive/answer-search.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/interactive/answer-search.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/interactive/answer-search.md

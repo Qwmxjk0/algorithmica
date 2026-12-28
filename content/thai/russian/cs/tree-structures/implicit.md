@@ -17,7 +17,7 @@ weight: 2
 ```c++
 struct Node {
     int prior, size = 1;
-    //         ^ размер поддерева
+    //         ^ ขนาดของซับทรี
     // ...
 };
 ```
@@ -37,7 +37,7 @@ pair<Node*, Node*> split(Node *p, int k) {
     if (!p) return {0, 0};
     if (size(p->l) + 1 <= k) {
         auto [l, r] = split(p->r, k - size(p->l) - 1);
-        //                        ^ правый сын не знает количество вершин слева от него
+        //                        ^ ลูกขวาไม่ทราบจำนวนโหนดที่อยู่ทางซ้ายของมัน
         p->r = l;
         upd(p);
         return {p, r};
@@ -82,7 +82,7 @@ struct Node {
 };
 ```
 
-ให้ทำแบบเดียวกับเทคนิคการดำเนินการแบบเลื่อนเวลาใน [ต้นไม้ช่วง](/cs/segment-tree) — เมื่อเราเจอโหนดเช่นนี้ในภายหลัง เราจะสลับลิงก์ไปยังโหนดลูกของมัน และส่งแฟลกนี้ไปยังโหนดลูกด้วย:
+ให้ทำแบบเดียวกับเทคนิคการดำเนินการแบบเลื่อนเวลาใน [ต้นไม้ช่วง](/russian/cs/segment-tree) — เมื่อเราเจอโหนดเช่นนี้ในภายหลัง เราจะสลับลิงก์ไปยังโหนดลูกของมัน และส่งแฟลกนี้ไปยังโหนดลูกด้วย:
 ```c++
 void push(node *v) {
     if (v->rev) {
@@ -108,6 +108,4 @@ void reverse(int l, int r) {
 }
 ```
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/tree-structures/implicit.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
-ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/tree-structures/implicit.md
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/tree-structures/implicit.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

@@ -60,6 +60,6 @@ for (int i = 0; i < n; i++) {
 - กราฟจำนวนมากมาจากปัญหาอื่น ซึ่งธรรมชาติของปัญหานั้นกำหนดข้อจำกัดต่อลักษณะของกราฟไว้ด้วย ตัวอย่างเช่น ในปัญหาเกี่ยวกับตารางกริด (เมื่อมีอาร์เรย์สองมิติและเซลล์ที่อยู่ติดกันเชื่อมกัน) กราฟจะเป็นกราฟสองฝั่ง แต่ดีกรีของแต่ละโหนดมีขนาดเล็ก และกราฟมีโครงสร้างเฉพาะตัวมาก บนกราฟลักษณะนี้ อัลกอริทึมของ Kusz มักทำงานเร็วกว่าที่สูตร $n \times m$ คาดไว้ แม้เกือบจะสามารถสร้างกรณีที่พิสูจน์ขีดจำกัดนี้ได้เสมอ แต่ผู้เขียนปัญหามักไม่ค่อยใส่ใจเรื่องนี้
 รายละเอียดเพิ่มเติมเกี่ยวกับการเพิ่มประสิทธิภาพสามารถอ่านได้ในการอภิปราย [ที่นี่](https://codeforces.com/blog/entry/17023?locale=ru) แต่โดยทั่วไปแล้วไม่ควรทุ่มเทกับการเร่งอัลกอริทึมของ Kuhn มากเกินไป เนื่องจากมีอัลกอริทึมที่เร็วกว่าในเชิงอซิมโทติกอยู่แล้ว ปัญหาการหาการจัดคู่ที่มีขนาดสูงสุดเป็นกรณีพิเศษของปัญหาการไหลสูงสุด และหากนำ [อัลกอริทึมของ Dinic](http://e-maxx.ru/algo/dinic) มาใช้กับกราฟสองส่วนที่มีความจุเท่ากับ 1 อัลกอริทึมจะทำงานในเวลา $O(m \sqrt n)$.
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/matching/kuhn.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/matching/kuhn.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/matching/kuhn.md

@@ -11,7 +11,7 @@ SIMD parallelism ส่วนใหญ่มักใช้สำหรับ *e
 
 ### Potential Problems
 
-พิจารณา "a + b" example ที่เรา [เริ่มกับ](../intrinsics/#simd-intrinsics):
+พิจารณา "a + b" example ที่เรา [เริ่มกับ](/hpc/simd/intrinsics/#simd-intrinsics):
 
 ```c++
 void sum(int *a, int *b, int *c, int n) {
@@ -45,7 +45,7 @@ for (int i = 0; i < n; i++)
     // ...
 ```
 
-**Alignment.** คอมไพเลอร์ยังไม่รู้อะไรเกี่ยวกับ alignment ของ arrays เหล่านี้ และต้องเพียงประมวลผล elements บางส่วนที่ต้น arrays ก่อนเริ่ม vectorized section หรือ potentially lost some performance ด้วยการใช้ [unaligned memory accesses](../moving)
+**Alignment.** คอมไพเลอร์ยังไม่รู้อะไรเกี่ยวกับ alignment ของ arrays เหล่านี้ และต้องเพียงประมวลผล elements บางส่วนที่ต้น arrays ก่อนเริ่ม vectorized section หรือ potentially lost some performance ด้วยการใช้ [unaligned memory accesses](/hpc/simd/moving)
 
 เพื่อช่วยคอมไพเลอร์ eliminate corner case นี้ เราสามารถใช้ specifier `alignas` บน static arrays และฟังก์ชัน `std::assume_aligned` เพื่อ mark pointers aligned
 

@@ -93,6 +93,6 @@ vector<int> prefix_function(string s) {
 **พฤติกรรมเมื่อขนาดข้อมูลเพิ่มขึ้น (ความซับซ้อนเชิงเวลา).** ในกรณีแย่ที่สุด `while` นี้อาจทำงาน $O(n)$ ครั้งต่อหนึ่งรอบการวนซ้ำ แต่ *โดยเฉลี่ย* การทำงานของทุก `while` จะอยู่ที่ $O(1)$.
 ฟังก์ชัน prefix จะเพิ่มค่าขึ้นได้ไม่เกินหนึ่งหน่วยในแต่ละขั้น และลดค่าลงอย่างน้อยหนึ่งหน่วยหลังจากวนซ้ำ `while` แต่ละรอบ ดังนั้นจำนวนการดำเนินการทั้งหมดจะต้องไม่เกิน $O(n)$.
 
-ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/thai/russian/cs/string-searching/prefix-function.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+ที่มา: [Algorithmica ฉบับรัสเซีย](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/string-searching/prefix-function.md) โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/string-searching/prefix-function.md
