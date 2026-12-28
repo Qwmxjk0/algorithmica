@@ -1,7 +1,9 @@
 # Follow-up for upstream PR #407
 
-Draft only. Not posted. Intended destination:
-https://github.com/algorithmica-org/algorithmica/pull/407
+Posted on 2026-12-29 with the fork maintainer's approval:
+https://github.com/algorithmica-org/algorithmica/pull/407#issuecomment-8161801952
+
+Status: awaiting an upstream response; posting this request does not establish permission.
 
 Subject: Thai translation — published link and licensing clarification
 
