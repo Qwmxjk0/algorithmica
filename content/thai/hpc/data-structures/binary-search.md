@@ -598,4 +598,4 @@ Thanks to Marshall Lochbaum for [providing](https://github.com/algorithmica-org/
 I also stole these lovely layout visualizations from some blog a long time ago, but I don't remember the name of the blog and what license they had, and inverse image search doesn't find them anymore. If you don't sue me, thank you, whoever you are!
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Binary Search” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/binary-search.md
+แปลจากบทความภาษาอังกฤษ “Binary Search” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/binary-search.md

@@ -10,4 +10,4 @@ Distributed computing แบ่งงานออกเป็นหลายโ�
 หัวข้อในส่วนนี้ครอบคลุม actor model, distributed algorithms, MapReduce, MPI และ cloud computing แต่ละแบบให้มุมมองต่างกันต่อการแบ่งงาน การสื่อสาร และการทนต่อความผิดพลาด
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “Distributed Computing” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/distributed/_index.md
+แปลและขยายจากบทความภาษาอังกฤษ “Distributed Computing” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/distributed/_index.md

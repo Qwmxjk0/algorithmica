@@ -11,4 +11,4 @@ draft: true
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Slides](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/slides/_index.md/tree/master/content/english/hpc/slides) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Slides](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/slides/_index.md/tree/master/content/english/hpc/slides) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)

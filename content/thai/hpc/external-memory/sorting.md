@@ -208,4 +208,4 @@ def join(a, b):
 อีก method คือใช้ alternative sorting algorithms เช่น radix sort โดยเฉพาะ radix sort จะทำงานใน $O(\frac{N}{B} \cdot w)$ block reads หากมี enough memory เพื่อ maintain buffers สำหรับทุก possible keys และมัน could faster ในกรณีของ small keys และ large datasets
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “External Sorting” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/sorting.md
+แปลจากบทความภาษาอังกฤษ “External Sorting” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/sorting.md

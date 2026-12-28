@@ -11,4 +11,4 @@ draft: true
 ส่วน virtual memory และ paging จะซ่อนรายละเอียดทางกายภาพโดยทำให้แต่ละโปรเซสเห็นพื้นที่ที่อยู่ต่อเนื่อง แต่การทำ page fault และการย้ายเพจยังมีต้นทุน I/O ดังนั้นการออกแบบอัลกอริทึมที่มีประสิทธิภาพจึงต้องพิจารณาทั้งโครงสร้างข้อมูลและพฤติกรรมการเข้าถึงหน่วยความจำ
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Memory Management” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/management.md
+แปลจากบทความภาษาอังกฤษ “Memory Management” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/management.md

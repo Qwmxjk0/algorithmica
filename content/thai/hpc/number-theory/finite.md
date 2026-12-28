@@ -101,4 +101,4 @@ char div(char x, char y) {
 field เฉพาะนี้เป็นรากฐานของ many cryptographic และ data compression ในความเป็นจริง เมื่อคุณโหลดหน้านี้ คอมพิวเตอร์ของคุณ did a transform ของทุกอย่างที่ถูกสื่อสารเข้าสู่ form นี้
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “Finite Fields” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/finite.md
+แปลและขยายจากบทความภาษาอังกฤษ “Finite Fields” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/finite.md

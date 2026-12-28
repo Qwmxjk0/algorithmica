@@ -246,4 +246,4 @@ $$
 สำหรับ solid theoretical viewpoint พิจารณาอ่าน [Cache-Oblivious Algorithms and Data Structures](https://erikdemaine.org/papers/BRICS2002/paper.pdf) โดย Erik Demaine
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Cache-Oblivious Algorithms” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/oblivious.md
+แปลจากบทความภาษาอังกฤษ “Cache-Oblivious Algorithms” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/oblivious.md

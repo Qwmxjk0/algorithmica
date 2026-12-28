@@ -10,4 +10,4 @@ weight: 12
 แนะนำอย่างยิ่งให้อ่านทบทวน [ระบบ CPU cache](/hpc/cpu-cache) ก่อน
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Data Structures Case Studies” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/_index.md
+แปลจากบทความภาษาอังกฤษ “Data Structures Case Studies” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/_index.md

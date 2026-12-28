@@ -67,4 +67,4 @@ printf("%d\n", sum);
 สังเกตว่า ใน most cases operating systems ทำ buffering นี้โดยอัตโนมัติ แม้ data จะ redirected ไป standard input จาก normal file operating system ก็ buffers stream ของมันและ reads มันใน blocks ของ ~4KB (โดย default)
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “External Memory Model” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/model.md
+แปลจากบทความภาษาอังกฤษ “External Memory Model” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/model.md

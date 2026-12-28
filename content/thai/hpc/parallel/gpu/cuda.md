@@ -8,6 +8,6 @@ CUDA เป็นแพลตฟอร์มและ programming model ขอ�
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [CUDA](https://en.algorithmica.org/hpc/parallel/gpu/cuda) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [CUDA](https://en.algorithmica.org/hpc/parallel/gpu/cuda) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/parallel/gpu/cuda.md

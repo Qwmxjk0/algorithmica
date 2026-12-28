@@ -49,4 +49,4 @@ JWT เป็นเทคโนโลยีใหม่ คุณสามาร
 Proof-of-work มี smarter blockchains ที่จริง ๆ แล้วทำอะไรที่มีประโยชน์สำหรับ proof of work
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “Hashing” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/hashing.md
+แปลและขยายจากบทความภาษาอังกฤษ “Hashing” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/hashing.md

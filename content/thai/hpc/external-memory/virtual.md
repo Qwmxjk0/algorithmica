@@ -42,4 +42,4 @@ std::sort(data, data + 1024);
 integration ที่ seamless นี้ของ main และ external memory essentially turns RAM เป็น “L4 cache” สำหรับ external memory ซึ่งเป็น convenient way ที่จะคิดเกี่ยวกับมันจาก algorithm design perspective
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Virtual Memory” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/virtual.md
+แปลจากบทความภาษาอังกฤษ “Virtual Memory” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/virtual.md

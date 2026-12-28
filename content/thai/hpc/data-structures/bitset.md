@@ -13,4 +13,4 @@ undefined
 ข้อดีคือการใช้งาน $O(1)$ และหน่วยความจำประมาณ $n/8$ ไบต์ การรวม sets ทำได้ด้วย bitwise OR, การตัดกันด้วย AND และส่วนต่างด้วย AND NOT ส่วนการนับสมาชิกสามารถใช้ `popcount` กับแต่ละคำได้
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “Bitmaps” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/bitset.md
+แปลและขยายจากบทความภาษาอังกฤษ “Bitmaps” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/bitset.md

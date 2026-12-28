@@ -619,4 +619,4 @@ I stole some pictures from blogs and I can't find the originals.
 -->
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Static B-Trees” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/s-tree.md
+แปลจากบทความภาษาอังกฤษ “Static B-Trees” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/s-tree.md

@@ -63,4 +63,4 @@ Caching บน CPU level เกิดขึ้นโดยอัตโนมั�
 ต่างจาก CPU caches external memory สามารถ control โดย explicit สิ่งนี้มีประโยชน์ในหลายกรณี แต่ most programmers แค่ want abstract ออกจากมันและใช้เป็น extension ของ main memory และ operating systems มี capability ที่จะทำเช่นนั้นผ่าน [virtual memory](/hpc/external-memory/virtual)
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Memory Hierarchy” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/hierarchy.md
+แปลจากบทความภาษาอังกฤษ “Memory Hierarchy” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/hierarchy.md

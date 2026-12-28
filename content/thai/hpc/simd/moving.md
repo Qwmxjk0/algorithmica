@@ -217,6 +217,6 @@ for (int i = 0; i < Q; i += 8) {
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Moving Data](https://en.algorithmica.org/hpc/simd/moving) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Moving Data](https://en.algorithmica.org/hpc/simd/moving) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/simd/moving.md

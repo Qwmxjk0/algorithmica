@@ -9,6 +9,6 @@ Mutual exclusion (mutex) เป็นกลไกที่อนุญาตใ�
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Mutual Exclusion](https://en.algorithmica.org/hpc/parallel/synchronization/mutex) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Mutual Exclusion](https://en.algorithmica.org/hpc/parallel/synchronization/mutex) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/parallel/synchronization/mutex.md

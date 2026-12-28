@@ -14,4 +14,4 @@ MapReduce แบ่งการประมวลผลข้อมูลขน�
 ข้อดีคือ simple data-parallel model และ scale ได้ดี ข้อเสียคือ shuffle อาจเป็นคอขวดและงานที่ต้องการ state ต่อเนื่องทำได้ยาก
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “MapReduce” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/distributed/mapreduce/_index.md
+แปลและขยายจากบทความภาษาอังกฤษ “MapReduce” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/distributed/mapreduce/_index.md

@@ -7,6 +7,6 @@ weight: 4
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Parallel Algorithms](https://en.algorithmica.org/hpc/parallel/algorithms/) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Parallel Algorithms](https://en.algorithmica.org/hpc/parallel/algorithms/) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/parallel/algorithms/_index.md

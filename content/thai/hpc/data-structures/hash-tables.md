@@ -60,4 +60,4 @@ struct hashmap {
 ข้อเสียเพียงอย่างเดียวคือต้อง rehash บ่อยขึ้นเมื่อ load factor เพิ่มขึ้น
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Hash Tables” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/hash-tables.md
+แปลจากบทความภาษาอังกฤษ “Hash Tables” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/data-structures/hash-tables.md

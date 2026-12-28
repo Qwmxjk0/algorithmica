@@ -270,4 +270,4 @@ LLVM IR, การปรับแต่งคอมไพลเลอร์แ�
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Algorithms for Modern Hardware](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/_index.md) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Algorithms for Modern Hardware](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/_index.md) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)

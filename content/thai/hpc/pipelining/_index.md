@@ -56,7 +56,7 @@ CPI ของ processor ที่ pipelined อย่างสมบูรณ์
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Instruction-Level Parallelism](https://en.algorithmica.org/hpc/pipelining/) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Instruction-Level Parallelism](https://en.algorithmica.org/hpc/pipelining/) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/pipelining/_index.md

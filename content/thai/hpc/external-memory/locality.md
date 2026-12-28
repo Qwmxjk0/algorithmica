@@ -166,4 +166,4 @@ difference in design นี้สำคัญใน data processing applications
 Columnar formats มี additional advantage ที่คุณสามารถ read เพียง fields ที่คุณต้องการ เนื่องจาก different fields เก็บใน separate external memory regions
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Spatial and Temporal Locality” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/locality.md
+แปลจากบทความภาษาอังกฤษ “Spatial and Temporal Locality” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/external-memory/locality.md

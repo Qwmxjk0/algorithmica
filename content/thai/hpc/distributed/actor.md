@@ -10,4 +10,4 @@ Actor model เป็นแบบจำลองการคำนวณแบ�
 ข้อดีคือ ง่ายต่อการ reason และขยายออกไปยังหลายเครื่อง ข้อเสียคือ messages อาจถูกหน่วงหรือส่งซ้ำ ดังนั้นระบบต้องมี timeout, idempotency และกลไก recovery
 
 ## ที่มาและใบอนุญาต
-แปลและขยายจากบทความภาษาอังกฤษ “Actor Model” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/distributed/actor.md
+แปลและขยายจากบทความภาษาอังกฤษ “Actor Model” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/distributed/actor.md

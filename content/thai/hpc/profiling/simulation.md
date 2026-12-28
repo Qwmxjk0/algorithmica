@@ -107,6 +107,6 @@ Dr         D1mr      DLmr Bc         Bcm
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Program Simulation](https://en.algorithmica.org/hpc/profiling/simulation) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Program Simulation](https://en.algorithmica.org/hpc/profiling/simulation) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/profiling/simulation.md

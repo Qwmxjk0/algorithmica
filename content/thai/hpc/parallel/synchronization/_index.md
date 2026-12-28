@@ -30,6 +30,6 @@ for (int i = 0; i < n; i++) {
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Synchronization Primitives](https://en.algorithmica.org/hpc/parallel/synchronization/) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Synchronization Primitives](https://en.algorithmica.org/hpc/parallel/synchronization/) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/parallel/synchronization/_index.md

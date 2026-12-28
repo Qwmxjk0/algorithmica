@@ -81,4 +81,4 @@ for (int i = 0; i < 100; i++)
 
 ## ที่มาของเนื้อหา
 
-ที่มาของเนื้อหา: บทความต้นฉบับภาษาอังกฤษ [Precomputation](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/compilation/precalc.md) — Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+ที่มาของเนื้อหา: บทความต้นฉบับภาษาอังกฤษ [Precomputation](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/compilation/precalc.md) — Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)

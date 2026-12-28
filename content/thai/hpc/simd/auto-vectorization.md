@@ -67,6 +67,6 @@ pr Programming experience โดยทั่วไปเหมือนเดิ
 
 ## ที่มา
 
-บทความต้นฉบับภาษาอังกฤษ: [Auto-Vectorization and SPMD](https://en.algorithmica.org/hpc/simd/auto-vectorization) — Sergey Slotin / Algorithmica, CC BY-NC 4.0
+บทความต้นฉบับภาษาอังกฤษ: [Auto-Vectorization and SPMD](https://en.algorithmica.org/hpc/simd/auto-vectorization) — Sergey Slotin / Algorithmica — เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)
 
 ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/simd/auto-vectorization.md

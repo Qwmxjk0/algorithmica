@@ -215,4 +215,4 @@ Digit จริง ๆ แล้วก็เป็นคำศัพท์ทา
 
 ## ที่มาของเนื้อหา
 
-ที่มาของเนื้อหา: บทความต้นฉบับภาษาอังกฤษ [Rounding Errors](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/arithmetic/errors.md) — Sergey Slotin / Algorithmica เผยแพร่ภายใต้ [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+ที่มาของเนื้อหา: บทความต้นฉบับภาษาอังกฤษ [Rounding Errors](https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/arithmetic/errors.md) — Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/)

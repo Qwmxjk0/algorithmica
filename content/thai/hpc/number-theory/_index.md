@@ -14,4 +14,4 @@ weight: 7
 อย่างประชดประชัน คำกล่าวนี้ถูกพิสูจน์ว่าผิดไปในอีก 5 ปีต่อมา เมื่อมีการพัฒนาระเบิดปรมาณู ซึ่งจะไม่เกิดขึ้นได้หากไม่มี [ความเข้าใจ](https://en.wikipedia.org/wiki/Einstein%E2%80%93Szil%C3%A1rd_letter) ในทฤษฎีสัมพัทธ์ และความถือกำเนิดของ cryptography ในยุคคอมพิวเตอร์ ซึ่งอาศัย number theory อย่างกว้างขวาง — และด้านการคำนวณของมันคือหัวข้อหลักของบทนี้
 
 ## ที่มาและใบอนุญาต
-แปลจากบทความภาษาอังกฤษ “Number Theory” โดย Sergey Slotin / Algorithmica เผยแพร่ภายใต้สัญญาอนุญาต CC BY-NC 4.0 — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/_index.md
+แปลจากบทความภาษาอังกฤษ “Number Theory” โดย Sergey Slotin / Algorithmica เงื่อนไขการเผยแพร่ส่วนภาษาอังกฤษอยู่ระหว่างขอยืนยัน ดู [สถานะสิทธิ์และเครดิต](/rights/) — ต้นฉบับ: https://github.com/algorithmica-org/algorithmica/blob/master/content/english/hpc/number-theory/_index.md
