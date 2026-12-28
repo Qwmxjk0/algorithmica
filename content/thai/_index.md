@@ -10,4 +10,8 @@ Algorithmica ภาษาไทยเป็นหนังสือออนไ�
 
 เนื้อหาภาษาไทยฉบับนี้เรียบเรียงใหม่จาก [Algorithmica ฉบับภาษาอังกฤษ](https://en.algorithmica.org/) โดย Sergey Slotin และทีมงาน Algorithmica เพื่อเผยแพร่ความรู้ให้ผู้ที่ไม่ถนัดภาษาอังกฤษ เนื้อหาต้นฉบับเผยแพร่ภายใต้ [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
-หากพบข้อผิดพลาดหรือต้องการร่วมเขียน สามารถสร้าง issue ใน [GitHub](https://github.com/algorithmica-org/algorithmica) หรืออ่าน [คู่มือสำหรับผู้ร่วมเขียน](contributing/) ได้
+หากพบข้อผิดพลาดหรือต้องการร่วมเขียน สามารถสร้าง issue ใน [GitHub ของ Thai edition](https://github.com/Qwmxjk0/algorithmica) หรืออ่าน [คู่มือสำหรับผู้ร่วมเขียน](contributing/) ได้
+
+## เกี่ยวกับเวอร์ชันภาษาไทย
+
+Thai edition นี้เรียบเรียงและดูแลโดย [Qwmxjk0](https://github.com/Qwmxjk0) บน fork [Qwmxjk0/algorithmica](https://github.com/Qwmxjk0/algorithmica) เนื้อหาต้นฉบับยังคง credit และ license ของ Sergey Slotin / Algorithmica ตามที่ระบุในแต่ละบทความ

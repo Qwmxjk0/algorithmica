@@ -1,4 +1,7 @@
-<figure>
-  <img src="{{ .Destination | safeURL }}">
-  <figcaption>{{ .Text }}</figcaption>
+<figure class="article-figure">
+  <img src="{{ .Destination | safeURL }}"
+    {{- with .PlainText }} alt="{{ . }}"{{ end -}}
+    {{- with .Title }} title="{{ . }}"{{ end -}}
+    loading="lazy">
+  {{- with .Text }}<figcaption>{{ . }}</figcaption>{{ end -}}
 </figure>

@@ -2,4 +2,8 @@
   {{ T "copyright1" (dateFormat "2006" now) }}
   <br>
   {{ T "copyright2" | safeHTML }}
+  {{ with .Site.Params.editionCredit }}
+    <br>
+    <span class="edition-credit">{{ . | safeHTML }}</span>
+  {{ end }}
 </footer>

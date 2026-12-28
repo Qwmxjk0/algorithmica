@@ -35,6 +35,7 @@ languages:
     weight: 1
 params:
   repo: https://github.com/Qwmxjk0/algorithmica
+  editionCredit: 'Thai edition by <a href="https://github.com/Qwmxjk0">Qwmxjk0</a>'
   reveal_hugo:
     slide_number: true
     transition: none

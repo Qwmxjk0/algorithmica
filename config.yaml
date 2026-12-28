@@ -47,7 +47,8 @@ languages:
     languageCode: "th-th"
     weight: 3
 params:
-  repo: "https://github.com/algorithmica-org/algorithmica"
+  repo: "https://github.com/Qwmxjk0/algorithmica"
+  editionCredit: 'Thai edition by <a href="https://github.com/Qwmxjk0">Qwmxjk0</a>'
   reveal_hugo:
     #theme: white
     slide_number: true

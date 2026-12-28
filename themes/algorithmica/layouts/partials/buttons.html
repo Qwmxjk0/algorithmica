@@ -25,12 +25,12 @@
     <a onClick='window.print()'>
       <img src='{{ $home }}icons/print-solid.svg' title='print'>
     </a>
-    <a href='https://prose.io/#algorithmica-org/algorithmica/edit/master/{{.Site.Params.ContentDir}}/{{$path}}'>
+    <a href='{{.Site.Params.Repo}}/edit/thai-edition/{{.Site.Params.ContentDir}}/{{$path}}'>
       <img src='{{ $home }}icons/edit-solid.svg'
            title='edit'
            style='width: 18px; position: relative; right: -2px; top: -1px'>
     </a>
-    <a href='{{.Site.Params.Repo}}/blob/master/{{.Site.Params.ContentDir}}/{{$path}}' class='github-main'>
+    <a href='{{.Site.Params.Repo}}/blob/thai-edition/{{.Site.Params.ContentDir}}/{{$path}}' class='github-main'>
       <img src='{{ $home }}icons/github-brands.svg' title='view on github'>
     </a>
   </div>
